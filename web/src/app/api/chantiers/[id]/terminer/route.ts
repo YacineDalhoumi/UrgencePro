@@ -25,7 +25,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/chantiers/[
   if (error || !data) return erreurApi("base", error?.message ?? "Clôture impossible.");
   const t = data as { facture_id: string; facture_statut: string; demande_id: string };
   if (t.facture_statut !== "emise") {
-    const r = await envoyerFacture(t.facture_id, origine(request));
+    const r = await envoyerFacture(t.facture_id, origine(request), { artisanId: user.artisanId ?? "", demandeId: t.demande_id });
     if (!r.ok) return erreurApi(r.code, `Chantier terminé et facture créée, mais l’email n’est pas parti : ${r.message}`, { demandeId: t.demande_id });
   }
   return NextResponse.json<ApiReponse>({ ok: true, demandeId: t.demande_id });

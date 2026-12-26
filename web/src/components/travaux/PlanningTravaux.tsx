@@ -92,7 +92,7 @@ export function PlanningTravaux(p: {
     return agir(() => deplacerAffectation({ chantierId: g.chantierId, technicienId: g.technicienId, nouveauTechnicienId: technicienId, debut, fin: ajouter(debut, duree) }));
   }
 
-  const colonnes = `minmax(7rem, 9rem) repeat(${p.jours.length}, minmax(${mois ? "1.9rem" : "4.5rem"}, 1fr))`;
+  const colonnes = `minmax(7rem, 9rem) repeat(${p.jours.length}, minmax(${mois ? "1.6rem" : "4.5rem"}, 1fr))`;
 
   return (
     <>
@@ -161,7 +161,7 @@ export function PlanningTravaux(p: {
       )}
 
       <Card className={cn("overflow-x-auto", enCours && "opacity-70")}>
-        <div className="min-w-max" style={{ display: "grid", gridTemplateColumns: colonnes }} role="grid" aria-label="Planning des chantiers par technicien">
+        <div className="w-full" style={{ display: "grid", gridTemplateColumns: colonnes, minWidth: `${7 + p.jours.length * (mois ? 1.6 : 4.5)}rem` }} role="grid" aria-label="Planning des chantiers par technicien">
           <div className="sticky left-0 z-10 border-b border-border bg-sunken" />
           {p.jours.map((j) => {
             const we = [0, 6].includes(new Date(`${j}T12:00:00Z`).getUTCDay());

@@ -86,8 +86,8 @@ function LigneEdition({ l, modifiable, onChange, onSupprimer, onMonter, onDescen
   const aChiffrer = l.prix_unitaire_ht === 0 || l.designation.startsWith("À chiffrer");
   const total = Math.round((l.quantite || 0) * (l.prix_unitaire_ht || 0) * 100) / 100;
   return (
-    <div className={cn("grid grid-cols-6 gap-2 rounded-md border p-3 sm:grid-cols-12 sm:items-end", aChiffrer ? "border-warn/50 bg-warn-soft/40" : "border-border", l.option && "border-dashed")}>
-      <Field label="Désignation" htmlFor={`${l.id}_d`} className="col-span-6 sm:col-span-5">
+    <div className={cn("grid grid-cols-6 gap-2 rounded-md border p-3 sm:grid-cols-[minmax(0,1fr)_4.5rem_5.75rem_6.5rem_6.25rem_auto] sm:items-end", aChiffrer ? "border-warn/50 bg-warn-soft/40" : "border-border", l.option && "border-dashed")}>
+      <Field label="Désignation" htmlFor={`${l.id}_d`} className="col-span-6 sm:col-span-1">
         <Input id={`${l.id}_d`} value={l.designation} disabled={!modifiable} onChange={(e) => onChange({ ...l, designation: e.target.value })} />
       </Field>
       <Field label="Qté" htmlFor={`${l.id}_q`} className="col-span-2 sm:col-span-1">
@@ -102,7 +102,7 @@ function LigneEdition({ l, modifiable, onChange, onSupprimer, onMonter, onDescen
           ))}
         </Select>
       </Field>
-      <Field label="PU HT" htmlFor={`${l.id}_p`} className="col-span-2 sm:col-span-2">
+      <Field label="PU HT" htmlFor={`${l.id}_p`} className="col-span-2 sm:col-span-1">
         <Input id={`${l.id}_p`} type="number" inputMode="decimal" min={0} step="0.01" value={l.prix_unitaire_ht} disabled={!modifiable} onChange={(e) => onChange({ ...l, prix_unitaire_ht: Number(e.target.value) })} />
       </Field>
       <Field label="TVA" htmlFor={`${l.id}_t`} className="col-span-2 sm:col-span-1">
@@ -112,14 +112,14 @@ function LigneEdition({ l, modifiable, onChange, onSupprimer, onMonter, onDescen
           <option value="5.5">5,5 %</option>
         </Select>
       </Field>
-      <div className="col-span-4 flex items-center justify-between gap-2 sm:col-span-2 sm:flex-col sm:items-end">
+      <div className="col-span-4 flex items-center justify-between gap-2 sm:col-span-1 sm:min-w-[5.5rem] sm:flex-col sm:items-end">
         <span className="font-semibold tnum">{eur(total)}</span>
         <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
           <input type="checkbox" checked={l.option} disabled={!modifiable} onChange={(e) => onChange({ ...l, option: e.target.checked })} className="size-4 accent-[var(--accent)]" /> Option
         </label>
       </div>
       {(l.justification_tva || modifiable) && (
-        <div className="col-span-6 flex items-center justify-between gap-2 text-xs text-muted sm:col-span-12">
+        <div className="col-span-6 flex items-center justify-between gap-2 text-xs text-muted">
           <span className="min-w-0 truncate" title={l.justification_tva ?? ""}>
             {l.justification_tva ? `TVA ${pctFr(l.tva)} : ${l.justification_tva}` : ""}
           </span>

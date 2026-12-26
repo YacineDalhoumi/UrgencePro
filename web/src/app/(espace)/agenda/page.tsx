@@ -107,7 +107,7 @@ async function pageTravaux(user: Awaited<ReturnType<typeof requireArtisan>>, vue
       const debutMois = `${base.slice(0, 7)}-01`;
       const debut = lundi(debutMois);
       const finMois = plusJours(`${(Number(base.slice(5, 7)) === 12 ? `${Number(base.slice(0, 4)) + 1}-01` : `${base.slice(0, 4)}-${String(Number(base.slice(5, 7)) + 1).padStart(2, "0")}`)}-01`, -1);
-      const nb = Math.ceil((Date.parse(`${finMois}T12:00:00Z`) - Date.parse(`${debut}T12:00:00Z`)) / 86_400_000 / 7) * 7 + 7;
+      const nb = Math.ceil((Math.round((Date.parse(`${finMois}T12:00:00Z`) - Date.parse(`${debut}T12:00:00Z`)) / 86_400_000) + 1) / 7) * 7;
       jours = Array.from({ length: Math.min(nb, 42) }, (_, i) => plusJours(debut, i));
     } else {
       const debut = lundi(base);

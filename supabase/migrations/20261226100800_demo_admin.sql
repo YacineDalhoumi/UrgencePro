@@ -54,7 +54,8 @@ declare
 begin
   select * into v_dem from public.demandes where id = p_demande;
   select * into v_a from public.artisans where id = p_art;
-  for v_cat in select distinct ov.categorie from public.ouvrages ov where ov.artisan_id = p_art and ov.code = any(p_codes) order by 1 loop
+  for v_cat in select ov.categorie from public.ouvrages ov where ov.artisan_id = p_art and ov.code = any(p_codes)
+               group by ov.categorie order by min(array_position(p_codes, ov.code)) loop
     v_lignes := '[]'::jsonb;
     for i in 1 .. array_length(p_codes, 1) loop
       select * into o from public.ouvrages where artisan_id = p_art and code = p_codes[i] and categorie = v_cat;

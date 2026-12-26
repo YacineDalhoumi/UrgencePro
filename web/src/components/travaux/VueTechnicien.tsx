@@ -5,6 +5,8 @@ import { UNITE_LABEL, type Unite } from "@/lib/devis-calcul";
 import { Badge, Card, CardTitle } from "@/components/ui";
 import { DemarrerChantier, TerminerChantierForm } from "./actions-projet";
 
+const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
 const gps = (adresse: string) => ({
   maps: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(adresse)}`,
   waze: `https://waze.com/ul?q=${encodeURIComponent(adresse)}&navigate=yes`,
@@ -104,7 +106,7 @@ export function VueTechnicien({ duJour, aVenir, visites, artisanId, jour }: { du
   return (
     <div className="mx-auto max-w-xl">
       <h1 className="font-display text-2xl font-extrabold">Aujourd’hui</h1>
-      <p className="mb-4 mt-1 text-sm capitalize text-muted">{new Date(`${jour}T12:00:00Z`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
+      <p className="mb-4 mt-1 text-sm text-muted">{majuscule(new Date(`${jour}T12:00:00Z`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }))}</p>
       <div className="space-y-4">
         {duJour.length === 0 && visites.length === 0 && <Card className="p-6 text-center text-sm text-muted">Aucun chantier ni visite aujourd’hui.</Card>}
         {visites.map((v) => (

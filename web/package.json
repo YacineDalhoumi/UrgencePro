@@ -10,7 +10,8 @@
     "test:agent": "node scripts/test-agent.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "node scripts/e2e-parcours.mjs"
+    "test:e2e": "node scripts/e2e-parcours.mjs",
+    "test:e2e:travaux": "node scripts/e2e-travaux.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
