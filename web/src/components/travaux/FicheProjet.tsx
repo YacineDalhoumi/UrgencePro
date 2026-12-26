@@ -250,6 +250,7 @@ export function FicheProjet({ p, techniciens, artisanId, cree, envoye }: { p: Pr
                   </li>
                 ))}
               </ul>
+              <p className="border-t border-border px-4 py-2 text-xs text-muted">Factures numérotées en continu, données structurées préparées pour la facturation électronique.</p>
             </Card>
           )}
 

@@ -5,7 +5,9 @@ import { requireGerant } from "@/lib/auth";
 import { createAuthClient } from "@/lib/supabase/server";
 import { dateHeure, eur, FUSEAU, heureFr } from "@/lib/format";
 import { Alert, Card, CardTitle, cn } from "@/components/ui";
-import { GraphiqueCa, GraphiqueTechniciens } from "./graphiques";
+import { GraphiqueCa, GraphiqueCharge, GraphiqueTechniciens } from "./graphiques";
+import { lireEntreprise } from "@/lib/donnees";
+import { vocabulaire } from "@/lib/metier";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
 
@@ -97,6 +99,10 @@ export default async function PageTableauDeBord({ searchParams }: { searchParams
   const db = await createAuthClient();
   const { data, error } = await db.rpc("tableau_de_bord", { p_debut: debut, p_fin: fin });
   const t = data as Tableau | null;
+  const entreprise = await lireEntreprise();
+  const travaux = entreprise?.metier === "travaux";
+  const { data: dt } = travaux ? await db.rpc("tableau_de_bord_travaux", { p_debut: debut, p_fin: fin }) : { data: null };
+  const tt = dt as TableauTravaux | null;
 
   return (
     <>
@@ -106,7 +112,7 @@ export default async function PageTableauDeBord({ searchParams }: { searchParams
           <p className="mt-1 text-sm text-muted">Comparé à la période précédente de même durée.</p>
         </div>
         <Link href="/demandes/nouvelle" className="inline-flex h-11 items-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-accent-fg hover:opacity-90">
-          <Plus className="size-4" /> Nouvelle demande
+          <Plus className="size-4" /> {vocabulaire(entreprise?.metier).nouvelle}
         </Link>
       </div>
 
@@ -129,7 +135,9 @@ export default async function PageTableauDeBord({ searchParams }: { searchParams
         </Alert>
       )}
 
-      {t && (
+      {t && tt && <BlocsTravaux t={t} tt={tt} />}
+
+      {t && !tt && (
         <>
           <section className="mb-6" aria-labelledby="titre-a-traiter">
             <h2 id="titre-a-traiter" className="mb-2 font-display text-lg font-bold">
@@ -231,5 +239,130 @@ function Ligne({ href, titre, detail, pastille }: { href: string; titre: string;
         </span>
       </Link>
     </li>
+  );
+}
+
+interface IndicTravaux {
+  devis_envoyes: number;
+  devis_signes: number;
+  taux_signature: number | null;
+  montant_moyen_signe: number | null;
+  ca_signe: number;
+  ca_facture: number;
+  acomptes_encaisses: number;
+}
+interface TableauTravaux {
+  actuel: IndicTravaux;
+  precedent: IndicTravaux;
+  reste_a_facturer: number;
+  chantiers_en_cours: number;
+  chantiers_a_venir: number;
+  charge: { technicien_id: string; nom: string; couleur: string | null; semaines: { debut: string; jours: number }[] }[];
+  a_traiter: {
+    devis_sans_reponse: { demande_id: string; numero: string; client: string | null; total_ttc: number | null; envoye_at: string }[];
+    visites_a_planifier: { demande_id: string; reference: string; client: string | null; type_travaux: string | null }[];
+    devis_a_envoyer: { demande_id: string; reference: string; client: string | null; type_travaux: string | null }[];
+    chantiers_a_planifier: { demande_id: string; reference: string; client: string | null; type_travaux: string | null }[];
+    chantiers_a_facturer: { demande_id: string; titre: string; termine_at: string }[];
+    chantiers_du_jour: { demande_id: string; titre: string; adresse: string | null; equipe: string | null }[];
+  };
+}
+
+/** Tableau de bord du mode travaux : même page, indicateurs et listes propres aux projets et chantiers. */
+function BlocsTravaux({ t, tt }: { t: Tableau; tt: TableauTravaux }) {
+  const a = tt.a_traiter;
+  return (
+    <>
+      <section className="mb-6" aria-labelledby="titre-a-traiter">
+        <h2 id="titre-a-traiter" className="mb-2 font-display text-lg font-bold">
+          À traiter
+        </h2>
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+          <Card>
+            <CardTitle>
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarClock className="size-4 text-muted" /> Chantiers du jour
+              </span>
+            </CardTitle>
+            <ListeVide vide={!a.chantiers_du_jour.length} texte="Aucun chantier aujourd’hui.">
+              {a.chantiers_du_jour.map((c) => (
+                <Ligne key={c.demande_id} href={`/demandes/${c.demande_id}`} titre={c.titre} detail={[c.equipe, c.adresse].filter(Boolean).join(" · ")} />
+              ))}
+            </ListeVide>
+          </Card>
+          <Card>
+            <CardTitle>
+              <span className="inline-flex items-center gap-1.5">
+                <TriangleAlert className="size-4 text-warn" /> À planifier
+              </span>
+            </CardTitle>
+            <ListeVide vide={!a.chantiers_a_planifier.length && !a.visites_a_planifier.length} texte="Rien à planifier.">
+              {a.chantiers_a_planifier.map((d) => (
+                <Ligne key={d.demande_id} href={`/demandes/${d.demande_id}`} titre={`Chantier · ${d.client ?? d.reference}`} detail={d.type_travaux ?? "Devis signé"} />
+              ))}
+              {a.visites_a_planifier.map((d) => (
+                <Ligne key={d.demande_id} href={`/demandes/${d.demande_id}`} titre={`Visite · ${d.client ?? d.reference}`} detail={d.type_travaux ?? "Visite technique conseillée"} />
+              ))}
+            </ListeVide>
+          </Card>
+          <Card>
+            <CardTitle>
+              <span className="inline-flex items-center gap-1.5">
+                <FileClock className="size-4 text-muted" /> Devis et factures
+              </span>
+            </CardTitle>
+            <ListeVide vide={!a.devis_sans_reponse.length && !a.devis_a_envoyer.length && !a.chantiers_a_facturer.length} texte="Aucun devis ni facture en attente.">
+              {a.devis_a_envoyer.map((d) => (
+                <Ligne key={d.demande_id} href={`/demandes/${d.demande_id}/devis`} titre={`Devis à relire · ${d.client ?? d.reference}`} detail={d.type_travaux ?? "Brouillon prêt"} />
+              ))}
+              {a.devis_sans_reponse.map((d) => (
+                <Ligne key={d.numero} href={`/demandes/${d.demande_id}`} titre={`Non signé depuis 5 jours · ${d.client ?? ""}`} detail={`${d.numero} · ${eur(d.total_ttc)}, envoyé le ${dateHeure(d.envoye_at)}`} />
+              ))}
+              {a.chantiers_a_facturer.map((c) => (
+                <Ligne key={c.demande_id} href={`/demandes/${c.demande_id}`} titre={`À facturer · ${c.titre}`} detail="Chantier terminé, facture de solde non envoyée" />
+              ))}
+            </ListeVide>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicateurs">
+        <Tuile label="Devis envoyés" valeur={String(tt.actuel.devis_envoyes)}>
+          <Variation actuel={tt.actuel.devis_envoyes} precedent={tt.precedent.devis_envoyes} />
+        </Tuile>
+        <Tuile label="Taux de signature" valeur={pctTxt(tt.actuel.taux_signature)}>
+          <Variation actuel={tt.actuel.taux_signature} precedent={tt.precedent.taux_signature} />
+        </Tuile>
+        <Tuile label="Montant moyen signé" valeur={tt.actuel.montant_moyen_signe == null ? "—" : eur(tt.actuel.montant_moyen_signe)}>
+          <Variation actuel={tt.actuel.montant_moyen_signe} precedent={tt.precedent.montant_moyen_signe} />
+        </Tuile>
+        <Tuile label="CA signé TTC" valeur={eur(tt.actuel.ca_signe)}>
+          <Variation actuel={tt.actuel.ca_signe} precedent={tt.precedent.ca_signe} />
+        </Tuile>
+        <Tuile label="CA facturé TTC" valeur={eur(tt.actuel.ca_facture)}>
+          <Variation actuel={tt.actuel.ca_facture} precedent={tt.precedent.ca_facture} />
+        </Tuile>
+        <Tuile label="Acomptes encaissés" valeur={eur(tt.actuel.acomptes_encaisses)}>
+          <Variation actuel={tt.actuel.acomptes_encaisses} precedent={tt.precedent.acomptes_encaisses} />
+        </Tuile>
+        <Tuile label="Reste à facturer" valeur={eur(tt.reste_a_facturer)}>
+          <p className="text-xs text-muted">sur les devis signés</p>
+        </Tuile>
+        <Tuile label="Chantiers" valeur={`${tt.chantiers_en_cours} en cours`}>
+          <p className="text-xs text-muted">{tt.chantiers_a_venir} à venir</p>
+        </Tuile>
+      </section>
+
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Card className="p-4">
+          <h2 className="font-display font-bold">CA facturé TTC par {t.periode.pas === "month" ? "mois" : "semaine"}</h2>
+          <GraphiqueCa points={t.ca_par_periode} pas={t.periode.pas} />
+        </Card>
+        <Card className="p-4">
+          <h2 className="font-display font-bold">Charge de l’équipe sur 4 semaines</h2>
+          <GraphiqueCharge lignes={tt.charge} />
+        </Card>
+      </section>
+    </>
   );
 }

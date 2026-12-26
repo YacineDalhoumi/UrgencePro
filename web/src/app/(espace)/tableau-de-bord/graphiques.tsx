@@ -131,3 +131,47 @@ export function GraphiqueTechniciens({ lignes }: { lignes: { technicien_id: stri
     </ul>
   );
 }
+
+/** Charge de chaque technicien : jours de chantier par semaine sur 4 semaines (5 jours = semaine pleine). */
+export function GraphiqueCharge({ lignes }: { lignes: { technicien_id: string; nom: string; couleur: string | null; semaines: { debut: string; jours: number }[] }[] }) {
+  if (!lignes.length) return <p className="mt-6 text-sm text-muted">Aucun technicien.</p>;
+  const semaines = lignes[0]?.semaines ?? [];
+  const libelle = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-xs text-muted">
+            <th className="pb-2 text-left font-semibold">Technicien</th>
+            {semaines.map((s) => (
+              <th key={s.debut} className="pb-2 text-center font-semibold">
+                Sem. du {libelle(s.debut)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {lignes.map((l, i) => (
+            <tr key={l.technicien_id} className="border-t border-border">
+              <td className="py-2 pr-2 font-semibold">
+                <span className="mr-1.5 inline-block size-2.5 rounded-full" style={{ background: couleurTech(l.couleur, i) }} />
+                {l.nom}
+              </td>
+              {l.semaines.map((s) => {
+                const taux = Math.min(1, s.jours / 5);
+                return (
+                  <td key={s.debut} className="px-1 py-2" title={`${s.jours} jour(s) de chantier`}>
+                    <div className="h-2.5 overflow-hidden rounded-full bg-sunken">
+                      <div className="h-full rounded-r-full" style={{ width: `${taux * 100}%`, background: couleurTech(l.couleur, i) }} />
+                    </div>
+                    <p className="mt-0.5 text-center text-[11px] text-muted tnum">{s.jours} j</p>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
