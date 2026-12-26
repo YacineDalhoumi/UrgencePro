@@ -5,19 +5,23 @@ import { usePathname } from "next/navigation";
 import { CalendarDays, ClipboardList, LayoutDashboard, Settings, Users } from "lucide-react";
 import { cn } from "@/components/ui";
 import type { Role } from "@/lib/auth";
+import { vocabulaire, type Metier } from "@/lib/metier";
 
-const LIENS = [
-  { href: "/tableau-de-bord", label: "Tableau de bord", court: "Accueil", icone: LayoutDashboard, roles: ["gerant"] },
-  { href: "/demandes", label: "Demandes", court: "Demandes", icone: ClipboardList, roles: ["gerant"] },
-  { href: "/agenda", label: "Agenda", court: "Agenda", icone: CalendarDays, roles: ["gerant", "technicien"] },
-  { href: "/techniciens", label: "Techniciens", court: "Équipe", icone: Users, roles: ["gerant"] },
-  { href: "/parametres", label: "Paramètres", court: "Réglages", icone: Settings, roles: ["gerant", "technicien"] },
-] as const;
+const liensPour = (metier: Metier) => {
+  const v = vocabulaire(metier);
+  return [
+    { href: "/tableau-de-bord", label: "Tableau de bord", court: "Accueil", icone: LayoutDashboard, roles: ["gerant"] },
+    { href: "/demandes", label: v.Demandes, court: v.Demandes, icone: ClipboardList, roles: ["gerant"] },
+    { href: "/agenda", label: v.agenda, court: v.agenda, icone: CalendarDays, roles: ["gerant", "technicien"] },
+    { href: "/techniciens", label: v.equipe, court: "Équipe", icone: Users, roles: ["gerant"] },
+    { href: "/parametres", label: "Paramètres", court: "Réglages", icone: Settings, roles: ["gerant", "technicien"] },
+  ] as const;
+};
 
 /** Menu principal (5 entrées au plus) : en haut sur ordinateur, en bas sur téléphone. */
-export function NavLiens({ role, variante }: { role: Role; variante: "haut" | "bas" }) {
+export function NavLiens({ role, metier, variante }: { role: Role; metier: Metier; variante: "haut" | "bas" }) {
   const pathname = usePathname();
-  const liens = LIENS.filter((l) => (l.roles as readonly string[]).includes(role));
+  const liens = liensPour(metier).filter((l) => (l.roles as readonly string[]).includes(role));
   if (variante === "haut") {
     return (
       <nav className="ml-4 hidden gap-1 md:flex" aria-label="Menu principal">

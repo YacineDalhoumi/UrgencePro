@@ -125,15 +125,25 @@ export async function creerCompteTechnicien(_: Etat, f: FormData): Promise<Etat>
 // ——— Paramètres de l'entreprise ———
 
 const url = z.union([z.literal(""), z.string().trim().url("Adresse web invalide (elle doit commencer par https://).").max(500)]);
+const texteFacultatif = (max: number) => z.string().trim().max(max).default("");
 const EntrepriseSchema = z.object({
   entreprise: z.string().trim().min(2, "Indiquez le nom de l’entreprise.").max(160),
-  telephone: z.string().trim().max(30).default(""),
+  telephone: texteFacultatif(30),
   email: z.union([z.literal(""), z.string().trim().email("Email invalide.")]).default(""),
-  adresse: z.string().trim().max(240).default(""),
-  siret: z.string().trim().max(30).default(""),
+  adresse: texteFacultatif(240),
+  siret: texteFacultatif(30),
+  tva_intracom: texteFacultatif(30),
   lien_avis_google: url.default(""),
   logo_url: url.default(""),
   validite_devis_jours: z.coerce.number().int().min(1, "Validité : 1 jour minimum.").max(365, "Validité : 365 jours maximum."),
+  metier: z.enum(["urgence", "travaux"]).default("urgence"),
+  corps_metier: z.union([z.literal(""), z.enum(["serrurerie", "plomberie", "electricite", "chauffage", "multi_services"])]).default(""),
+  couleur_principale: z.union([z.literal(""), z.string().regex(/^#[0-9a-fA-F]{6}$/, "Couleur invalide.")]).default(""),
+  assurance_assureur: texteFacultatif(120),
+  assurance_numero: texteFacultatif(60),
+  assurance_zone: texteFacultatif(160),
+  conditions_paiement: texteFacultatif(1000),
+  acompte_pct_defaut: z.coerce.number().min(0, "Acompte : entre 0 et 100 %.").max(100, "Acompte : entre 0 et 100 %.").default(30),
 });
 
 export async function enregistrerEntreprise(_: Etat, f: FormData): Promise<Etat> {
@@ -151,12 +161,21 @@ export async function enregistrerEntreprise(_: Etat, f: FormData): Promise<Etat>
       email: vide(p.data.email),
       adresse: vide(p.data.adresse),
       siret: vide(p.data.siret),
+      tva_intracom: vide(p.data.tva_intracom),
       lien_avis_google: vide(p.data.lien_avis_google),
       logo_url: vide(p.data.logo_url),
       validite_devis_jours: p.data.validite_devis_jours,
+      metier: p.data.metier,
+      corps_metier: vide(p.data.corps_metier),
+      couleur_principale: vide(p.data.couleur_principale),
+      assurance_assureur: vide(p.data.assurance_assureur),
+      assurance_numero: vide(p.data.assurance_numero),
+      assurance_zone: vide(p.data.assurance_zone),
+      conditions_paiement: vide(p.data.conditions_paiement),
+      acompte_pct_defaut: p.data.acompte_pct_defaut,
     })
     .eq("id", u.artisanId!);
   if (error) return { ok: false, message: texteErreur(error) };
-  revalidatePath("/parametres");
+  revalidatePath("/", "layout");
   return { ok: true, message: "Paramètres enregistrés." };
 }

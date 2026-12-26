@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createAuthClient } from "./supabase/server";
 import type { Etape } from "./format";
 
@@ -190,10 +191,24 @@ export interface Entreprise {
   lien_avis_google: string | null;
   logo_url: string | null;
   validite_devis_jours: number | null;
+  metier: "urgence" | "travaux";
+  corps_metier: string | null;
+  couleur_principale: string | null;
+  tva_intracom: string | null;
+  assurance_assureur: string | null;
+  assurance_numero: string | null;
+  assurance_zone: string | null;
+  conditions_paiement: string | null;
+  acompte_pct_defaut: number;
+  onboarding_termine: boolean;
 }
 
-export async function lireEntreprise(): Promise<Entreprise | null> {
+const COLONNES_ENTREPRISE =
+  "id, entreprise, gerant, telephone, email, siret, adresse, lien_avis_google, logo_url, validite_devis_jours, metier, corps_metier, couleur_principale, tva_intracom, assurance_assureur, assurance_numero, assurance_zone, conditions_paiement, acompte_pct_defaut, onboarding_termine";
+
+/** Entreprise du compte connecté (une seule lecture par requête). */
+export const lireEntreprise = cache(async (): Promise<Entreprise | null> => {
   const db = await createAuthClient();
-  const { data } = await db.from("artisans").select("id, entreprise, gerant, telephone, email, siret, adresse, lien_avis_google, logo_url, validite_devis_jours").maybeSingle();
+  const { data } = await db.from("artisans").select(COLONNES_ENTREPRISE).maybeSingle();
   return (data as Entreprise | null) ?? null;
-}
+});

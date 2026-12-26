@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { NOM_PRODUIT } from "@/lib/metier";
 
 export const metadata: Metadata = {
-  title: { default: "UrgencePro", template: "%s · UrgencePro" },
-  description: "Gestion des interventions de dépannage d'urgence et agents IA.",
+  title: { default: NOM_PRODUIT, template: `%s · ${NOM_PRODUIT}` },
+  description: "Demandes, devis signés en ligne, planning, factures et agents IA pour les artisans.",
   robots: { index: false, follow: false },
 };
 

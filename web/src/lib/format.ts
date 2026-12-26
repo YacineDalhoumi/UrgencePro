@@ -25,20 +25,31 @@ export const heureFr = (iso: string) => {
   return `${Number(h)} h ${m}`;
 };
 
-export const ETAPES = ["nouvelle", "devis_envoye", "devis_signe", "planifiee", "terminee", "refusee", "annulee"] as const;
+export const ETAPES = [
+  "nouvelle", "visite_planifiee", "devis_en_preparation", "devis_envoye", "devis_signe",
+  "planifiee", "en_cours", "terminee", "refusee", "annulee",
+] as const;
 export type Etape = (typeof ETAPES)[number];
 
-export const ETAPE: Record<Etape, { label: string; tone: Tone }> = {
-  nouvelle: { label: "Nouvelle", tone: "info" },
+/** Libellés des étapes, selon le métier de l'entreprise (mêmes codes en base). */
+export const ETAPE: Record<Etape, { label: string; travaux?: string; tone: Tone }> = {
+  nouvelle: { label: "Nouvelle", travaux: "Nouveau", tone: "info" },
+  visite_planifiee: { label: "Visite planifiée", travaux: "Visite technique planifiée", tone: "info" },
+  devis_en_preparation: { label: "Devis en préparation", tone: "warn" },
   devis_envoye: { label: "Devis envoyé", tone: "accent" },
   devis_signe: { label: "Devis signé", tone: "warn" },
-  planifiee: { label: "Planifiée", tone: "info" },
-  terminee: { label: "Terminée", tone: "ok" },
-  refusee: { label: "Refusée", tone: "bad" },
-  annulee: { label: "Annulée", tone: "neutral" },
+  planifiee: { label: "Planifiée", travaux: "Chantier planifié", tone: "info" },
+  en_cours: { label: "En cours", tone: "accent" },
+  terminee: { label: "Terminée", travaux: "Terminé", tone: "ok" },
+  refusee: { label: "Refusée", travaux: "Refusé", tone: "bad" },
+  annulee: { label: "Annulée", travaux: "Annulé", tone: "neutral" },
 };
 
-export const etapeInfo = (e: string | null | undefined) => ETAPE[(e ?? "nouvelle") as Etape] ?? { label: e ?? "—", tone: "neutral" as Tone };
+export const etapeInfo = (e: string | null | undefined, metier: "urgence" | "travaux" = "urgence") => {
+  const x = ETAPE[(e ?? "nouvelle") as Etape];
+  if (!x) return { label: e ?? "—", tone: "neutral" as Tone };
+  return { label: metier === "travaux" ? (x.travaux ?? x.label) : x.label, tone: x.tone };
+};
 
 export const AUTEUR: Record<string, string> = { gerant: "Gérant", technicien: "Technicien", client: "Client", systeme: "Automatique" };
 
