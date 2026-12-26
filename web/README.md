@@ -97,6 +97,13 @@ npm run typecheck && npm run lint
   3. `npm run test:e2e -- --journal /tmp/serveur.log` ;
   4. éditeur SQL : `../supabase/tests/e2e_nettoyer.sql`.
 - **Webhook n8n réel** : `npm run test:agent` (sans effet) ou `npm run test:agent -- --complet devis`.
+- **Mode travaux, sécurité en base** : coller `../supabase/tests/rls_travaux.sql` (bibliothèque, chantiers, photos et
+  leurs fichiers, devis sans prix pour le technicien, administration de la démo). Attendu : « TESTS TRAVAUX OK (41 vérifications) ».
+- **Mode travaux, parcours complet** (entreprise de démonstration, n8n simulé) : réinitialiser la démo depuis
+  *Paramètres → Administration*, puis `DEMO_MDP='<mot de passe affiché>' npm run test:e2e:travaux -- --url http://localhost:3000`.
+  Réinitialisez la démo après le test.
+
+Mode travaux : voir `../docs/MODE-TRAVAUX.md` (démonstration, n8n, ce qui reste à faire) et `../docs/n8n/CONTRAT.md`.
 
 ## Mise en place Supabase
 
@@ -128,6 +135,7 @@ npm run typecheck && npm run lint
 
 - **SMS** : le champ `canal` existe (`email`/`sms`) mais seul l’email est envoyé aujourd’hui.
 - **Limite d’appels en mémoire** : comptée par instance de serveur (prévoir Redis ou Postgres sur Vercel).
-- **PDF** : joint à l’email par n8n, pas encore téléchargeable depuis l’application.
+- **PDF (mode urgence)** : produit et joint à l’email par n8n. En mode travaux, l’application produit elle-même les PDF
+  (devis, factures d’acompte et de solde), téléchargeables depuis la fiche du projet.
 - **Délai dépassé** : si n8n met plus de 60 s, l’application affiche une erreur alors que l’email a pu partir ;
   la fiche permet de relancer (même numéro de devis ou de facture).
