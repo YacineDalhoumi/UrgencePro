@@ -23,24 +23,26 @@ Le mode démo est conservé. Avec `mode_demo: true` dans le nœud « Normaliser 
 ## 1. Importer (10 minutes)
 
 1. **Sauvegarde.** Dans n8n, ouvrez le workflow actuel, puis menu ⋯ → *Download*. Gardez ce fichier : c'est votre retour arrière.
-2. **Import dans le même workflow**, pour conserver l'URL du webhook :
-   1. Dans le workflow actuel, menu ⋯ → *Import from File…*.
-   2. Choisissez `AgentMultiUrgence-v3.json` : les nœuds sont remplacés.
-3. **Adresse de test.** Ouvrez le nœud « Normaliser entree ». À la ligne `email_test: 'adresse-de-test@exemple.fr'`, remettez votre adresse de réception des emails de démo. Le fichier du dépôt ne contient volontairement aucune adresse personnelle.
-4. **Identifiants.** Ouvrez une fois chaque nœud marqué d'un triangle rouge et choisissez le compte déjà existant :
+2. **Dépublier l'ancien workflow** (bouton *Unpublish*, ou interrupteur *Active* sur off selon la version de n8n). Ne le supprimez pas : c'est votre retour arrière immédiat.
+3. **Importer dans un workflow NEUF** : *Workflows → Create Workflow*, puis menu ⋯ → *Import from File…* → `AgentMultiUrgence-v3.json`.
+   N'importez pas dans l'ancien workflow : n8n y **ajoute** les nœuds à côté des anciens (« Normaliser entree1 »…) au lieu de les remplacer, et ce sont les anciens qui continuent de répondre.
+   Le nœud Webhook du fichier garde le même chemin : l'URL de production (`N8N_WEBHOOK_URL`) ne change pas.
+4. **Adresse de test.** Ouvrez le nœud « Normaliser entree ». À la ligne `email_test: 'adresse-de-test@exemple.fr'`, remettez votre adresse de réception des emails de démo. Le fichier du dépôt ne contient volontairement aucune adresse personnelle.
+5. **Identifiants.** Ouvrez une fois chaque nœud marqué d'un triangle rouge et choisissez le compte déjà existant :
    - « Envoyer document client » : Gmail ;
    - « Anthropic Chat Model6 » et « Anthropic Chat Model7 » : Anthropic.
 
-   Les autres nœuds gardent leurs identifiants habituels (Header Auth, Supabase, Google Calendar).
-5. **Enregistrer** (*Save*) et vérifier que le workflow est toujours **actif**.
-6. **Tester.**
+   Les autres nœuds gardent leurs identifiants habituels (Header Auth, Supabase, Google Calendar) ; vérifiez qu'aucun n'a de triangle rouge.
+6. **Enregistrer puis Publier** (*Save*, puis *Publish* ; ou *Active* sur on selon la version).
+7. **Vérifier** dans *Executions* après une nouvelle demande travaux : l'exécution doit passer par « AgentQualificationProjet », et non par « Router ».
+8. **Tester.**
    1. Dans l'application, ouvrez Paramètres → Diagnostic (aucun envoi).
    2. Retirez `AGENT_MOCK=1` (sur Vercel ou en local).
    3. Créez un projet travaux : l'analyse doit apparaître.
    4. Cliquez sur « Préparer le devis » : le brouillon arrive.
    5. Validez et envoyez : l'email de démo arrive avec le PDF joint.
 
-En cas de souci, réimportez le fichier de sauvegarde de l'étape 1 de la même façon.
+En cas de souci : dépubliez le nouveau workflow et republiez l'ancien.
 
 ---
 

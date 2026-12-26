@@ -100,11 +100,11 @@ Les migrations sont **déjà appliquées** sur le projet Supabase. Elles n'ont a
 
 La procédure complète, avec le retour arrière, est dans [`n8n/CONTRAT.md`](./n8n/CONTRAT.md#1-importer-10-minutes). En bref :
 
-1. Téléchargez le workflow actuel (sauvegarde).
-2. Importez `AgentMultiUrgence-v3.json` dans le même workflow, pour garder l'URL du webhook.
+1. Téléchargez le workflow actuel (sauvegarde), puis dépubliez-le.
+2. Créez un workflow **neuf** et importez-y `AgentMultiUrgence-v3.json`. Importé dans l'ancien, n8n ajouterait les nœuds à côté des anciens au lieu de les remplacer. L'URL du webhook ne change pas.
 3. Dans « Normaliser entree », remplacez `adresse-de-test@exemple.fr` par votre adresse de démo.
 4. Choisissez vos comptes Gmail et Anthropic sur les 3 nœuds nouveaux.
-5. Enregistrez et vérifiez que le workflow est actif.
+5. Enregistrez, publiez, et vérifiez dans *Executions* qu'une demande travaux passe par « AgentQualificationProjet ».
 
 Les deux nouveaux agents IA :
 - `qualification_projet` : analyse sans prix, visite conseillée ou non, questions à poser, TVA probable.
