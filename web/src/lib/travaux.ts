@@ -221,3 +221,83 @@ export async function preparerBrouillon(demandeId: string): Promise<Issue & { de
   if (e) return { ok: true, demandeId, devisId, avertissement: `Brouillon de l'IA non enregistré (${e.message}). Le devis est à remplir à la main.` };
   return { ok: true, demandeId, devisId };
 }
+
+// ——— Planning des chantiers ———
+
+export interface AffectationPlanning {
+  chantier_id: string;
+  technicien_id: string;
+  date_debut: string;
+  date_fin: string;
+  chantier: { id: string; titre: string; statut: string; demande_id: string; adresse: string | null; date_debut: string; date_fin: string } | null;
+}
+export interface VisitePlanning {
+  id: string;
+  technicien_id: string;
+  debut: string;
+  fin: string;
+  statut: string;
+  demande_id: string;
+  demande: { client_nom: string | null; reference: string | null } | null;
+}
+export interface AFixer {
+  id: string;
+  reference: string | null;
+  client_nom: string | null;
+  type_travaux: string | null;
+  updated_at: string;
+}
+
+/** Affectations et visites qui touchent la période [debut, fin] (dates AAAA-MM-JJ), et projets signés à planifier. */
+export async function planning(debut: string, fin: string, avecAPlanifier: boolean) {
+  const db = await createAuthClient();
+  const [aff, vis, ap] = await Promise.all([
+    db
+      .from("chantier_techniciens")
+      .select("chantier_id, technicien_id, date_debut, date_fin, chantier:chantiers!inner(id, titre, statut, demande_id, adresse, date_debut, date_fin)")
+      .lte("date_debut", fin)
+      .gte("date_fin", debut)
+      .neq("chantier.statut", "annule"),
+    db
+      .from("interventions")
+      .select("id, technicien_id, debut, fin, statut, demande_id, demande:demandes(client_nom, reference)")
+      .eq("nature", "visite")
+      .neq("statut", "annulee")
+      .lte("debut", `${fin}T23:59:59Z`)
+      .gte("fin", `${debut}T00:00:00Z`),
+    avecAPlanifier
+      ? db.from("demandes").select("id, reference, client_nom, type_travaux, updated_at").eq("etape", "devis_signe").eq("type_demande", "travaux").order("updated_at")
+      : Promise.resolve({ data: [] as AFixer[] }),
+  ]);
+  if (aff.error) throw new Error(`Lecture du planning impossible : ${aff.error.message}`);
+  return {
+    affectations: (aff.data ?? []) as unknown as AffectationPlanning[],
+    visites: (vis.data ?? []) as unknown as VisitePlanning[],
+    aPlanifier: (ap.data ?? []) as AFixer[],
+  };
+}
+
+export interface ChantierDetail {
+  chantier: { id: string; titre: string; adresse: string | null; date_debut: string; date_fin: string; statut: string; notes: string | null; constat: string | null; reserves: string | null };
+  projet: { id: string; reference: string; message: string | null; type_travaux: string | null; client_nom: string | null; client_telephone: string | null };
+  equipe: { id: string; nom: string; couleur: string | null; date_debut: string; date_fin: string }[];
+  travaux: { section: string | null; designation: string; quantite: number; unite: string }[];
+  photos: PhotoProjet[];
+}
+
+/** Détail d'un chantier pour le technicien affecté (sans aucun prix) ou le gérant. */
+export async function chantierDetail(id: string): Promise<ChantierDetail | null> {
+  const db = await createAuthClient();
+  const { data, error } = await db.rpc("chantier_detail", { p_chantier_id: id });
+  if (error || !data) return null;
+  const d = data as Omit<ChantierDetail, "photos"> & { photos: Omit<PhotoProjet, "url">[] };
+  return { ...d, photos: await photosAvecUrl(d.photos) };
+}
+
+/** Chantiers du technicien connecté (RLS : uniquement les siens) entre deux dates. */
+export async function mesChantiers(debut: string, fin: string): Promise<ChantierDetail[]> {
+  const db = await createAuthClient();
+  const { data } = await db.from("chantiers").select("id").in("statut", ["planifie", "en_cours"]).lte("date_debut", fin).gte("date_fin", debut).order("date_debut");
+  const details = await Promise.all((data ?? []).map((c) => chantierDetail(c.id)));
+  return details.filter((d): d is ChantierDetail => !!d);
+}
