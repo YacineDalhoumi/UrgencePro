@@ -154,7 +154,7 @@ function ActionPrincipale({ p, techniciens, artisanId }: { p: Projet; technicien
   }
 }
 
-export function FicheProjet({ p, techniciens, artisanId, cree, envoye }: { p: Projet; techniciens: Technicien[]; artisanId: string; cree: boolean; envoye: boolean }) {
+export function FicheProjet({ p, techniciens, artisanId, cree, envoye, apercu }: { p: Projet; techniciens: Technicien[]; artisanId: string; cree: boolean; envoye: boolean; apercu?: string }) {
   const d = p.demande;
   const c = d.client as { type_client?: string; siren?: string | null; tva_intracom?: string | null; adresse_facturation?: string | null } | null;
   const e = etapeInfo(d.etape, "travaux");
@@ -177,6 +177,11 @@ export function FicheProjet({ p, techniciens, artisanId, cree, envoye }: { p: Pr
       {envoye && devis?.statut === "envoye" && (
         <Alert tone="ok" className="mb-4" title="Devis envoyé">
           Le client a reçu le devis {devis.numero} par email, avec son lien de signature.
+          {apercu && /^[A-Za-z0-9_-]{20,}$/.test(apercu) && (
+            <a href={`/devis/${apercu}`} target="_blank" rel="noreferrer" className="mt-2 block font-semibold underline">
+              Démonstration : ouvrir le devis comme le client
+            </a>
+          )}
         </Alert>
       )}
 

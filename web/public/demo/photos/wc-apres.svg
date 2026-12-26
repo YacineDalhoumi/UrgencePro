@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="WC après travaux">
+<rect width="800" height="600" fill="#ecfdf5"/>
+<rect x="0" y="380" width="800" height="160" fill="#d1fae5"/><rect x="330" y="120" width="140" height="160" rx="12" fill="#fff" stroke="#64748b" stroke-width="6"/><path d="M300 290 h200 v40 q0 120 -100 120 q-100 0 -100 -120 z" fill="#fff" stroke="#64748b" stroke-width="6"/><rect x="360" y="440" width="80" height="60" fill="#fff" stroke="#64748b" stroke-width="6"/><path d="M560 200 l30 30 l60 -70" stroke="#16a34a" stroke-width="14" fill="none" stroke-linecap="round"/>
+<rect x="0" y="540" width="800" height="60" fill="#0f172a" opacity=".75"/>
+<text x="24" y="578" font-family="Arial, sans-serif" font-size="24" fill="#fff">WC après travaux — illustration de démonstration</text>
+</svg>

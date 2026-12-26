@@ -31,5 +31,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/devis/[id]/
     return erreurApi(r.code, `Le devis est validé, mais l’email n’est pas parti : ${r.message} Vous pouvez le renvoyer depuis le devis.`, { demandeId: e.demande_id });
   }
   await db.rpc("marquer_devis_email", { p_devis_id: id, p_destinataire: r.destinataire ?? "" });
-  return NextResponse.json<ApiReponse>({ ok: true, demandeId: e.demande_id });
+  // Entreprise de démonstration : le présentateur ouvre lui-même le devis comme le client
+  const demo = e.artisan_id.startsWith("ART-DEMO");
+  return NextResponse.json<ApiReponse>({ ok: true, demandeId: e.demande_id, ...(demo ? { jetonDemo: jeton } : {}) });
 }

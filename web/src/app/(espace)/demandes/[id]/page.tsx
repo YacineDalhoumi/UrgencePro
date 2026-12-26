@@ -133,9 +133,9 @@ function ActionPrincipale({ f, techniciens }: { f: Fiche; techniciens: Awaited<R
   return null;
 }
 
-export default async function PageDemande({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ cree?: string; envoye?: string }> }) {
+export default async function PageDemande({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ cree?: string; envoye?: string; apercu?: string }> }) {
   const { id } = await params;
-  const { cree, envoye } = await searchParams;
+  const { cree, envoye, apercu } = await searchParams;
   const user = await requireGerant(`/demandes/${id}`);
 
   // Projet du mode travaux : fiche dédiée (le parcours urgence ci-dessous reste inchangé)
@@ -145,7 +145,7 @@ export default async function PageDemande({ params, searchParams }: { params: Pr
     if (type?.type_demande === "travaux") {
       const [projet, techniciens] = await Promise.all([lireProjet(id), listerTechniciens()]);
       if (!projet) notFound();
-      return <FicheProjet p={projet} techniciens={techniciens} artisanId={user.artisanId} cree={!!cree} envoye={!!envoye} />;
+      return <FicheProjet p={projet} techniciens={techniciens} artisanId={user.artisanId} cree={!!cree} envoye={!!envoye} apercu={apercu} />;
     }
   }
   let f: Fiche | null;

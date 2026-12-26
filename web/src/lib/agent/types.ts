@@ -180,7 +180,7 @@ export type CodeErreur =
   | "base";
 
 export type ApiReponse =
-  | { ok: true; demandeId: string; avertissement?: string; devisId?: string }
+  | { ok: true; demandeId: string; avertissement?: string; devisId?: string; jetonDemo?: string }
   | { ok: false; code: CodeErreur; message: string; details?: Record<string, string>; demandeId?: string };
 
 // ——— Mode travaux : contrats des nouveaux types (voir docs/n8n/CONTRAT.md) ———

@@ -190,7 +190,7 @@ export function EditeurDevis(p: { devisId: string; demandeId: string; modifiable
       return setMessage({ ok: false, texte: s?.message ?? "Enregistrement impossible." });
     }
     const r = (await appelLong<ApiReponse>(`/api/devis/${p.devisId}/envoyer`)) as ApiReponse;
-    if (r.ok) return router.push(`/demandes/${p.demandeId}?envoye=1`);
+    if (r.ok) return router.push(`/demandes/${p.demandeId}?envoye=1${r.jetonDemo ? `&apercu=${encodeURIComponent(r.jetonDemo)}` : ""}`);
     setEnvoi(false);
     setMessage({ ok: false, texte: `${TITRE_ERREUR[r.code] ?? "Erreur"} : ${r.message}` });
   }

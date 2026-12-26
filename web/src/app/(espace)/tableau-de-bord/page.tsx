@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, CalendarClock, FileClock, Minus, Plus, TriangleAlert } from "lucide-react";
@@ -93,6 +94,7 @@ function Tuile({ label, valeur, children }: { label: string; valeur: string; chi
 
 export default async function PageTableauDeBord({ searchParams }: { searchParams: Promise<{ periode?: string }> }) {
   await requireGerant("/tableau-de-bord");
+  if ((await lireEntreprise())?.onboarding_termine === false) redirect("/bienvenue");
   const { periode: brut } = await searchParams;
   const periode: Periode = brut && brut in PERIODES ? (brut as Periode) : "ce_mois";
   const [debut, fin] = bornes(periode);

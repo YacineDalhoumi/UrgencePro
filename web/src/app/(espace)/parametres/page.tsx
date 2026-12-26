@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KeyRound, Library } from "lucide-react";
+import { KeyRound, Library, Presentation } from "lucide-react";
+import { estAdmin } from "@/lib/admin";
 import { requireArtisan } from "@/lib/auth";
 import { lireEntreprise } from "@/lib/donnees";
 import { Card, CardTitle } from "@/components/ui";
@@ -12,6 +13,7 @@ export const metadata: Metadata = { title: "Paramètres" };
 export default async function PageParametres() {
   const user = await requireArtisan("/parametres");
   const entreprise = user.role === "gerant" ? await lireEntreprise() : null;
+  const admin = await estAdmin();
   return (
     <>
       <h1 className="font-display text-2xl font-extrabold sm:text-3xl">Paramètres</h1>
@@ -31,6 +33,17 @@ export default async function PageParametres() {
               <p className="mb-3 text-sm text-muted">Vos prix de référence pour les devis travaux, utilisés par l’IA pour préparer les brouillons.</p>
               <Link href="/parametres/ouvrages" className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-semibold hover:bg-sunken">
                 <Library className="size-4" /> Gérer la bibliothèque
+              </Link>
+            </div>
+          </Card>
+        )}
+        {admin && (
+          <Card>
+            <CardTitle>Administration</CardTitle>
+            <div className="px-4 pb-4">
+              <p className="mb-3 text-sm text-muted">Démonstration commerciale et création d’entreprises clientes.</p>
+              <Link href="/admin" className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-semibold hover:bg-sunken">
+                <Presentation className="size-4" /> Parcours démo
               </Link>
             </div>
           </Card>

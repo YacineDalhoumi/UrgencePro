@@ -454,7 +454,7 @@ begin
   if v_id is not null then return v_id; end if;
   if coalesce(v_dv.acompte_pct, 0) <= 0 then return null; end if;
   v_calc := app.calculer_devis(v_dv.sections, v_dv.remise_ht, v_dv.options_choisies, v_dv.acompte_pct);
-  for v in select * from jsonb_array_elements(v_calc -> 'acompte' -> 'ventilation_tva') e loop
+  for v in select x.value as e from jsonb_array_elements(v_calc -> 'acompte' -> 'ventilation_tva') x loop
     v_lignes := v_lignes || jsonb_build_object(
       'designation', 'Acompte de ' || trim_scale(v_dv.acompte_pct) || ' % sur le devis ' || v_dv.numero
                      || case when jsonb_array_length(v_calc -> 'acompte' -> 'ventilation_tva') > 1 then ' (travaux à TVA ' || (v.e ->> 'taux') || ' %)' else '' end,
@@ -688,7 +688,7 @@ begin
     select * into v_ac from public.factures where devis_id = v_dv.id and type = 'acompte';
     v_lignes := v_calc -> 'lignes';
     -- Remise (répartie par taux) puis acompte déjà facturé, en lignes négatives
-    for v in select e from jsonb_array_elements(v_calc -> 'ventilation_tva') e loop
+    for v in select x.value as e from jsonb_array_elements(v_calc -> 'ventilation_tva') x loop
       v_base := (v.e ->> 'base_ht')::numeric; v_tva := (v.e ->> 'montant_tva')::numeric;
       if (v.e ->> 'remise_ht')::numeric > 0 then
         v_lignes := v_lignes || jsonb_build_object('designation', 'Remise', 'unite', 'forfait', 'quantite', 1,
