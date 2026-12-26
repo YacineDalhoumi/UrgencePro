@@ -12,6 +12,9 @@ import { BoutonAgent } from "@/components/cycle/BoutonAgent";
 import { TerminerForm } from "@/components/cycle/TerminerForm";
 import { PlanifierForm } from "@/components/cycle/PlanifierForm";
 import { AnnulerForm } from "@/components/cycle/AnnulerForm";
+import { FicheProjet } from "@/components/travaux/FicheProjet";
+import { lireProjet } from "@/lib/travaux";
+import { createAuthClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Demande" };
 
@@ -130,10 +133,21 @@ function ActionPrincipale({ f, techniciens }: { f: Fiche; techniciens: Awaited<R
   return null;
 }
 
-export default async function PageDemande({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ cree?: string }> }) {
+export default async function PageDemande({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ cree?: string; envoye?: string }> }) {
   const { id } = await params;
-  const { cree } = await searchParams;
-  await requireGerant(`/demandes/${id}`);
+  const { cree, envoye } = await searchParams;
+  const user = await requireGerant(`/demandes/${id}`);
+
+  // Projet du mode travaux : fiche dédiée (le parcours urgence ci-dessous reste inchangé)
+  if (/^[0-9a-f-]{36}$/i.test(id)) {
+    const db = await createAuthClient();
+    const { data: type } = await db.from("demandes").select("type_demande").eq("id", id).maybeSingle();
+    if (type?.type_demande === "travaux") {
+      const [projet, techniciens] = await Promise.all([lireProjet(id), listerTechniciens()]);
+      if (!projet) notFound();
+      return <FicheProjet p={projet} techniciens={techniciens} artisanId={user.artisanId} cree={!!cree} envoye={!!envoye} />;
+    }
+  }
   let f: Fiche | null;
   let techniciens: Awaited<ReturnType<typeof listerTechniciens>> = [];
   try {

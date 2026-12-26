@@ -110,7 +110,7 @@ export function NouvelleDemandeForm() {
         <Textarea id="message" value={message} onChange={(e) => setMessage(e.target.value)} rows={5} maxLength={4000} required placeholder="Ex. : remplacer le cylindre de la porte d’entrée, logement de plus de 2 ans…" />
       </Field>
 
-      <div className="sticky bottom-0 -mx-4 border-t border-border bg-bg/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
+      <div className="sticky bottom-16 -mx-4 border-t border-border bg-bg/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
         <Button type="submit" variant="primary" className="h-12 w-full text-base" disabled={message.trim().length < 5}>
           <Send /> Créer et envoyer le devis
         </Button>

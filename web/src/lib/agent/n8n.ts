@@ -1,11 +1,11 @@
 import "server-only";
 import { n8nConfig, ConfigError } from "@/lib/env";
-import { ReponseAgentSchema, type CodeErreur, type ReponseAgent, type TypeDemande } from "./types";
+import { ReponseAgentSchema, type CodeErreur, type ReponseAgent, type TypeAgent } from "./types";
 
 /** Corps attendu par le webhook n8n (cf. nœud « Normaliser entree »). */
 export interface PayloadN8n {
   message: string;
-  type_demande?: TypeDemande;
+  type_demande?: TypeAgent;
   client?: { nom: string; telephone: string; email: string; adresse: string };
   intervention?: { date: string; technicien: string; constat: string; travaux: string[]; materiel: string[] };
   artisan_id: string;
@@ -25,6 +25,40 @@ export interface PayloadN8n {
   creneaux_occupes?: { technicien_id: string; debut: string; fin: string }[];
   /** Techniciens de l'entreprise (utilisé par le mode simulé ; n8n relit les siens en base) */
   techniciens?: { id: string; nom: string; disponible?: boolean }[];
+  // ——— Mode travaux ———
+  /** Détails du projet (qualification_projet, devis_travaux) */
+  projet?: {
+    type_travaux: string | null;
+    type_logement: string | null;
+    anciennete_logement: string | null;
+    quantites: string | null;
+    delai_souhaite: string | null;
+    budget_indicatif: string | null;
+    nb_photos: number;
+    qualification?: unknown;
+  };
+  /** Bibliothèque d'ouvrages de l'entreprise : seuls prix autorisés pour le brouillon de devis */
+  bibliotheque?: {
+    id: string;
+    code: string | null;
+    categorie: string;
+    designation: string;
+    unite: string;
+    prix_unitaire_ht: number;
+    tva_defaut: number;
+    part_fourniture_pct: number;
+  }[];
+  /** Document préparé par l'application, que n8n envoie par email (envoi_document) */
+  document?: {
+    type: "devis" | "facture_acompte" | "facture_solde";
+    numero: string;
+    objet_email: string;
+    message: string;
+    lien_signature?: string | null;
+    lien_avis?: string | null;
+    pdf_nom: string;
+    pdf_base64: string;
+  };
 }
 
 export type ResultatAppel =

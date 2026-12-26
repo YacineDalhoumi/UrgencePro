@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Plus, Search, TriangleAlert } from "lucide-react";
 import { requireGerant } from "@/lib/auth";
-import { listerDemandes, PAGE_TAILLE } from "@/lib/donnees";
+import { lireEntreprise, listerDemandes, PAGE_TAILLE } from "@/lib/donnees";
+import { vocabulaire } from "@/lib/metier";
 import { dateHeure, etapeInfo } from "@/lib/format";
 import { Alert, Badge, Card, cn } from "@/components/ui";
 
@@ -10,13 +11,24 @@ export const metadata: Metadata = { title: "Demandes" };
 
 type Params = { filtre?: string; q?: string; page?: string };
 
-const FILTRES: [string | undefined, string][] = [
-  [undefined, "Toutes"],
-  ["en_cours", "En cours"],
-  ["a_planifier", "À planifier"],
-  ["terminees", "Terminées"],
-  ["closes", "Refusées ou annulées"],
-];
+const FILTRES: Record<"urgence" | "travaux", [string | undefined, string][]> = {
+  urgence: [
+    [undefined, "Toutes"],
+    ["en_cours", "En cours"],
+    ["a_planifier", "À planifier"],
+    ["terminees", "Terminées"],
+    ["closes", "Refusées ou annulées"],
+  ],
+  travaux: [
+    [undefined, "Tous"],
+    ["en_cours", "En cours"],
+    ["devis_a_envoyer", "Devis à envoyer"],
+    ["a_planifier", "Chantiers à planifier"],
+    ["chantiers", "Chantiers en cours"],
+    ["terminees", "Terminés"],
+    ["closes", "Refusés ou annulés"],
+  ],
+};
 
 function lien(p: Params, patch: Partial<Params>) {
   const q = new URLSearchParams();
@@ -39,6 +51,9 @@ function Pastille({ href, actif, children }: { href: string; actif: boolean; chi
 export default async function PageDemandes({ searchParams }: { searchParams: Promise<Params> }) {
   await requireGerant("/demandes");
   const p = await searchParams;
+  const entreprise = await lireEntreprise();
+  const metier = entreprise?.metier ?? "urgence";
+  const v = vocabulaire(metier);
   const page = Math.max(1, Number(p.page) || 1);
 
   let resultat: Awaited<ReturnType<typeof listerDemandes>> | null = null;
@@ -54,11 +69,11 @@ export default async function PageDemandes({ searchParams }: { searchParams: Pro
     <>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold sm:text-3xl">Demandes</h1>
-          <p className="mt-1 text-sm text-muted">Chaque demande suit son parcours : devis, signature, intervention, facture.</p>
+          <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{v.Demandes}</h1>
+          <p className="mt-1 text-sm text-muted">{v.descriptionDemandes}</p>
         </div>
         <Link href="/demandes/nouvelle" className="inline-flex h-11 items-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-accent-fg hover:opacity-90">
-          <Plus className="size-4" /> Nouvelle demande
+          <Plus className="size-4" /> {v.nouvelle}
         </Link>
       </div>
 
@@ -74,8 +89,8 @@ export default async function PageDemandes({ searchParams }: { searchParams: Pro
           />
         </form>
         <div className="flex gap-1.5 overflow-x-auto pb-1" aria-label="Filtrer">
-          {FILTRES.map(([v, l]) => (
-            <Pastille key={l} href={lien(p, { filtre: v, page: undefined })} actif={p.filtre === v}>
+          {FILTRES[metier].map(([f, l]) => (
+            <Pastille key={l} href={lien(p, { filtre: f, page: undefined })} actif={p.filtre === f}>
               {l}
             </Pastille>
           ))}
@@ -83,16 +98,16 @@ export default async function PageDemandes({ searchParams }: { searchParams: Pro
       </div>
 
       {erreur && (
-        <Alert tone="bad" title="Demandes indisponibles">
+        <Alert tone="bad" title={`${v.Demandes} indisponibles`}>
           {erreur}
         </Alert>
       )}
 
       {resultat && resultat.lignes.length === 0 && (
         <Card className="p-8 text-center text-sm text-muted">
-          Aucune demande{p.filtre || p.q ? " pour ces critères" : ""}.{" "}
+          Aucun{metier === "urgence" ? "e" : ""} {v.demande}{p.filtre || p.q ? " pour ces critères" : ""}.{" "}
           <Link href="/demandes/nouvelle" className="font-semibold text-accent hover:underline">
-            Créer une demande
+            {v.nouvelle}
           </Link>
         </Card>
       )}
@@ -101,7 +116,7 @@ export default async function PageDemandes({ searchParams }: { searchParams: Pro
         <Card className="overflow-hidden">
           <ul className="divide-y divide-border">
             {resultat.lignes.map((d) => {
-              const e = etapeInfo(d.etape);
+              const e = etapeInfo(d.etape, metier);
               return (
                 <li key={d.id}>
                   <Link href={`/demandes/${d.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-sunken/60">
@@ -116,7 +131,7 @@ export default async function PageDemandes({ searchParams }: { searchParams: Pro
                         )}
                         {d.statut === "erreur" && <Badge tone="bad">Envoi à refaire</Badge>}
                       </div>
-                      <p className="mt-0.5 truncate text-sm text-muted">{d.message}</p>
+                      <p className="mt-0.5 truncate text-sm text-muted">{d.type_travaux ? `${d.type_travaux} — ${d.message}` : d.message}</p>
                       <p className="text-xs text-muted tnum">
                         {d.reference} · {dateHeure(d.created_at)}
                       </p>
@@ -129,7 +144,7 @@ export default async function PageDemandes({ searchParams }: { searchParams: Pro
           </ul>
           <div className="flex items-center justify-between border-t border-border px-4 py-3 text-sm text-muted">
             <span className="tnum">
-              {resultat.total} demande{resultat.total > 1 ? "s" : ""} · page {page}/{pages}
+              {resultat.total} {resultat.total > 1 ? v.demandes : v.demande} · page {page}/{pages}
             </span>
             <div className="flex gap-2">
               {page > 1 && (

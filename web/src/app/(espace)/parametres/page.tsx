@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KeyRound } from "lucide-react";
+import { KeyRound, Library } from "lucide-react";
 import { requireArtisan } from "@/lib/auth";
 import { lireEntreprise } from "@/lib/donnees";
 import { Card, CardTitle } from "@/components/ui";
@@ -22,6 +22,17 @@ export default async function PageParametres() {
             <h2 className="mb-1 font-display text-lg font-bold">Entreprise</h2>
             <p className="mb-4 text-sm text-muted">Ces informations apparaissent sur les devis, la page de signature et les emails.</p>
             <EntrepriseForm e={entreprise} />
+          </Card>
+        )}
+        {entreprise && (
+          <Card>
+            <CardTitle>Bibliothèque d’ouvrages</CardTitle>
+            <div className="px-4 pb-4">
+              <p className="mb-3 text-sm text-muted">Vos prix de référence pour les devis travaux, utilisés par l’IA pour préparer les brouillons.</p>
+              <Link href="/parametres/ouvrages" className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-semibold hover:bg-sunken">
+                <Library className="size-4" /> Gérer la bibliothèque
+              </Link>
+            </div>
           </Card>
         )}
         <Card>

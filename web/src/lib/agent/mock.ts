@@ -1,6 +1,7 @@
 import "server-only";
 import type { DemandeRow } from "./db";
 import type { PayloadN8n, ResultatAppel } from "./n8n";
+import { resultatTravaux } from "./mock-travaux";
 import type { TypeDemande } from "./types";
 
 /**
@@ -132,9 +133,19 @@ export async function appelerAgentSimule(p: PayloadN8n): Promise<ResultatAppel> 
   if (p.message.includes("#404")) return { ok: false, code: "webhook_introuvable", httpStatus: 404, message: "Webhook introuvable : workflow désactivé ou URL incorrecte (simulation).", dureeMs };
   if (p.message.includes("#500")) return { ok: false, code: "erreur_workflow", httpStatus: 500, message: "Le workflow a échoué (HTTP 500) (simulation).", dureeMs };
 
+  // Mode travaux : qualification, brouillon de devis, envoi de document
+  const travaux = resultatTravaux(p);
+  if (travaux) {
+    return {
+      ok: true,
+      dureeMs,
+      data: { success: true, id: crypto.randomUUID(), reference: p.reference ?? `DEM-${Date.now()}`, type_demande: p.type_demande, resultat: travaux.resultat, actions: travaux.actions, donnees_fictives: true },
+    };
+  }
+
   // Le lien de signature n'est jamais stocké : en simulation, il est écrit dans le journal du serveur (tests)
   if (p.lien_signature) console.log(`[simulation] lien de signature ${p.numero_devis} : ${p.lien_signature}`);
-  const type = p.type_demande ?? classer(p.message);
+  const type = (p.type_demande ?? classer(p.message)) as TypeDemande;
   const reference = `DEM-${Date.now()}`;
   const invalide = p.message.includes("#json");
   const resultat = invalide ? { erreur: "Réponse de l'agent non conforme au format JSON", brut: "Voici le devis demandé : total 145 € HT (texte libre au lieu du JSON attendu)" } : resultatPour(type, p, reference);

@@ -1,0 +1,5 @@
+categorie;code;designation;unite;prix_ht;tva;part_fourniture
+Plomberie;P02;Mitigeur lavabo (fourni-posé);u;185;10;55
+Plomberie;P11;Alimentation eau en multicouche;ml;38;10;45
+Électricité;E06;Prise de courant 16 A (fournie-posée);u;75;10;40
+Électricité;E14;Main d'œuvre électricien;h;58;10;0

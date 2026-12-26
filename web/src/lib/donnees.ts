@@ -19,6 +19,7 @@ export interface DemandeListe {
   a_planifier_manuellement: boolean;
   donnees_fictives: boolean | null;
   type_demande: string | null;
+  type_travaux?: string | null;
   created_at: string;
 }
 
@@ -105,7 +106,9 @@ export interface Fiche {
 export const PAGE_TAILLE = 20;
 
 const ETAPES_FILTRE: Record<string, Etape[]> = {
-  en_cours: ["nouvelle", "devis_envoye", "devis_signe", "planifiee"],
+  en_cours: ["nouvelle", "visite_planifiee", "devis_en_preparation", "devis_envoye", "devis_signe", "planifiee", "en_cours"],
+  devis_a_envoyer: ["devis_en_preparation"],
+  chantiers: ["planifiee", "en_cours"],
   a_planifier: ["devis_signe"],
   terminees: ["terminee"],
   closes: ["refusee", "annulee"],
@@ -116,7 +119,7 @@ export async function listerDemandes(f: { filtre?: string; recherche?: string; p
   const page = Math.max(1, f.page ?? 1);
   let q = db
     .from("demandes")
-    .select("id, reference, client_nom, client_adresse, message, etape, statut, a_planifier_manuellement, donnees_fictives, type_demande, created_at", { count: "exact" })
+    .select("id, reference, client_nom, client_adresse, message, etape, statut, a_planifier_manuellement, donnees_fictives, type_demande, type_travaux, created_at", { count: "exact" })
     .order("created_at", { ascending: false })
     .range((page - 1) * PAGE_TAILLE, page * PAGE_TAILLE - 1);
   const etapes = f.filtre ? ETAPES_FILTRE[f.filtre] : undefined;

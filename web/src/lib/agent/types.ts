@@ -3,6 +3,8 @@
 import { z } from "zod";
 
 export const TYPES_DEMANDE = ["prise_en_charge", "devis", "rapport_facture", "communication", "planning"] as const;
+/** Tous les types acceptés par le workflow n8n (urgence + travaux). */
+export type TypeAgent = (typeof TYPES_DEMANDE)[number] | "qualification_projet" | "devis_travaux" | "envoi_document";
 export type TypeDemande = (typeof TYPES_DEMANDE)[number];
 
 export const TYPE_LABEL: Record<TypeDemande, string> = {
@@ -178,5 +180,72 @@ export type CodeErreur =
   | "base";
 
 export type ApiReponse =
-  | { ok: true; demandeId: string; avertissement?: string }
+  | { ok: true; demandeId: string; avertissement?: string; devisId?: string }
   | { ok: false; code: CodeErreur; message: string; details?: Record<string, string>; demandeId?: string };
+
+// ——— Mode travaux : contrats des nouveaux types (voir docs/n8n/CONTRAT.md) ———
+
+export const TYPES_TRAVAUX = ["qualification_projet", "devis_travaux", "envoi_document"] as const;
+
+/** Réponse de l'agent « qualification_projet ». */
+export const QualificationSchema = z.object({
+  resume: z.string().catch(""),
+  type_travaux: z.string().catch(""),
+  complexite: z.enum(["simple", "moyenne", "complexe"]).catch("moyenne"),
+  visite_recommandee: z.boolean().catch(false),
+  raison_visite: z.string().catch(""),
+  infos_manquantes: strList,
+  questions_client: strList,
+  tva_probable: z.object({ taux: z.coerce.number().catch(10), justification: z.string().catch("") }).nullable().catch(null),
+  points_attention: strList,
+});
+export type Qualification = z.infer<typeof QualificationSchema>;
+
+/** Ligne proposée par l'agent « devis_travaux » (les prix sont toujours repris de la bibliothèque par l'application). */
+export const LigneIaSchema = z.object({
+  ouvrage_id: z.string().nullable().catch(null),
+  code: z.string().nullable().catch(null),
+  designation: z.string().catch(""),
+  unite: z.string().catch("u"),
+  quantite: z.coerce.number().catch(1),
+  prix_unitaire_ht: z.coerce.number().nullable().catch(null),
+  tva: z.coerce.number().catch(10),
+  option: z.boolean().catch(false),
+  justification_tva: z.string().catch(""),
+  hypothese: z.string().catch(""),
+});
+export const DevisTravauxSchema = z.object({
+  objet: z.string().catch(""),
+  sections: z.array(z.object({ titre: z.string().catch("Travaux"), lignes: z.array(LigneIaSchema).catch([]) })).catch([]),
+  infos_manquantes: strList,
+  avertissements: strList,
+  hypotheses: strList,
+  message_artisan: z.string().catch(""),
+});
+export type DevisTravauxIa = z.infer<typeof DevisTravauxSchema>;
+
+/** Nouveau projet (mode travaux) saisi par le gérant. */
+export const NouveauProjetSchema = z.object({
+  message: z.string().trim().min(5, "Décrivez les travaux (5 caractères minimum).").max(4000),
+  client: z
+    .object({
+      nom: z.string().trim().min(2, "Indiquez le nom du client.").max(120),
+      telephone: texte(30).refine((v) => !v || /^[+0-9 ().-]{6,30}$/.test(v), "Numéro de téléphone invalide."),
+      email: texte(160).refine((v) => !v || z.string().email().safeParse(v).success, "Adresse email invalide."),
+      adresse: z.string().trim().min(5, "Indiquez l'adresse du chantier.").max(240),
+      type_client: z.enum(["particulier", "professionnel"]).default("particulier"),
+      siren: texte(20).refine((v) => !v || /^\d{9}$/.test(v.replace(/\s/g, "")), "Le SIREN comporte 9 chiffres."),
+      tva_intracom: texte(30),
+      adresse_facturation: texte(240),
+    })
+    .refine((c) => c.email || c.telephone, { message: "Indiquez l'email ou le téléphone du client.", path: ["email"] }),
+  details: z.object({
+    type_travaux: texte(120),
+    type_logement: z.enum(["", "maison", "appartement", "local_professionnel", "autre"]).default(""),
+    anciennete_logement: z.enum(["", "moins_2_ans", "plus_2_ans", "inconnue"]).default(""),
+    quantites: texte(500),
+    delai_souhaite: texte(120),
+    budget_indicatif: texte(120),
+  }),
+});
+export type NouveauProjet = z.input<typeof NouveauProjetSchema>;
