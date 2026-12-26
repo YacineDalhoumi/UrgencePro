@@ -20,7 +20,7 @@ const MESSAGES: Record<string, string> = {
  * Signature du devis au doigt ou à la souris. L'appel part directement du navigateur vers la base :
  * c'est elle qui relève l'adresse IP et le navigateur du signataire, et calcule l'empreinte du devis.
  */
-export function Signature({ token, totalTtc }: { token: string; totalTtc: number }) {
+export function Signature({ token, totalTtc, options }: { token: string; totalTtc: number; options?: string[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dessin = useRef(false);
   const [aSigne, setASigne] = useState(false);
@@ -83,7 +83,10 @@ export function Signature({ token, totalTtc }: { token: string; totalTtc: number
     if (!accepte || !aSigne || nom.trim().length < 2 || enCours) return;
     setEnCours(true);
     setErreur(null);
-    const { data, error } = await db().rpc("signer_devis", { p_token: token, p_nom: nom.trim(), p_signature: image() });
+    // Devis travaux : les options cochées sont transmises, la base recalcule le total et crée la facture d'acompte
+    const { data, error } = options
+      ? await db().rpc("signer_devis_travaux", { p_token: token, p_nom: nom.trim(), p_signature: image(), p_options: options })
+      : await db().rpc("signer_devis", { p_token: token, p_nom: nom.trim(), p_signature: image() });
     const r = data as { ok: boolean; raison?: string } | null;
     if (error || !r?.ok) {
       setErreur(error ? "La signature n’a pas pu être enregistrée. Vérifiez votre connexion et réessayez." : (MESSAGES[r?.raison ?? ""] ?? "Signature impossible."));

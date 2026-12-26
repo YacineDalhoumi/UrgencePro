@@ -7,13 +7,25 @@ import { LigneSchema } from "@/lib/agent/types";
 import { Alert, Card } from "@/components/ui";
 import { TableLignes } from "@/components/agent/Resultat";
 import { Signature } from "./signature";
+import { DevisTravauxPublic } from "./travaux";
+import { texteSur } from "@/lib/metier";
 
 export const metadata: Metadata = { title: "Votre devis", referrer: "no-referrer", robots: { index: false, follow: false } };
 
 export interface DevisPublic {
   numero: string;
   statut: "envoye" | "signe" | "refuse" | "expire";
-  entreprise: { nom: string; logo_url: string | null; telephone: string | null; email: string | null; adresse: string | null; siret: string | null };
+  entreprise: {
+    nom: string; logo_url: string | null; telephone: string | null; email: string | null; adresse: string | null; siret: string | null;
+    couleur?: string | null; tva_intracom?: string | null; assurance_assureur?: string | null; assurance_numero?: string | null; assurance_zone?: string | null;
+  };
+  metier?: "urgence" | "travaux";
+  sections?: unknown;
+  remise_ht?: number;
+  acompte_pct?: number;
+  montant_acompte_ttc?: number | null;
+  options_choisies?: string[];
+  conditions?: string | null;
   client: { nom: string | null; adresse: string | null };
   objet: string | null;
   lignes: unknown[];
@@ -57,8 +69,10 @@ export default async function PageDevisPublic({ params }: { params: Promise<{ to
   }
 
   const e = d.entreprise;
+  const travaux = d.metier === "travaux";
+  const theme = e.couleur ? ({ "--accent": e.couleur, "--accent-fg": texteSur(e.couleur), "--accent-soft": `color-mix(in srgb, ${e.couleur} 14%, var(--surface))` } as React.CSSProperties) : undefined;
   return (
-    <main className="mx-auto max-w-2xl px-4 py-6 sm:py-10">
+    <main className="mx-auto max-w-2xl px-4 py-6 sm:py-10" style={theme}>
       <header className="mb-5 flex items-center gap-3">
         {e.logo_url ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -86,16 +100,47 @@ export default async function PageDevisPublic({ params }: { params: Promise<{ to
         </Card>
       )}
 
-      <Card className="mb-5 overflow-hidden">
-        <TableLignes lignes={d.lignes.map((l) => LigneSchema.parse(l))} totaux={{ ht: Number(d.total_ht), taux: Number(d.tva_taux), tva: Number(d.montant_tva), ttc: Number(d.total_ttc) }} />
-      </Card>
-
-      {d.statut === "envoye" && (
+      {travaux ? (
         <>
-          <p className="mb-4 flex items-center gap-2 text-sm text-muted">
-            <Clock className="size-4" /> Devis valable jusqu’au {dateLongue(d.valide_jusqu)}.
-          </p>
-          <Signature token={token} totalTtc={Number(d.total_ttc)} />
+          {d.statut === "envoye" && (
+            <p className="mb-4 flex items-center gap-2 text-sm text-muted">
+              <Clock className="size-4" /> Devis valable jusqu’au {dateLongue(d.valide_jusqu)}.
+            </p>
+          )}
+          <DevisTravauxPublic
+            token={token}
+            sections={d.sections}
+            remise={Number(d.remise_ht) || 0}
+            acomptePct={Number(d.acompte_pct) || 0}
+            choisiesInitiales={d.options_choisies ?? []}
+            signable={d.statut === "envoye"}
+          />
+          {(d.conditions || e.assurance_assureur) && (
+            <div className="mt-4 space-y-1 text-xs text-muted">
+              {d.conditions && <p>Conditions : {d.conditions}</p>}
+              {e.assurance_assureur && (
+                <p>
+                  Assurance décennale : {e.assurance_assureur}
+                  {e.assurance_numero ? `, contrat n° ${e.assurance_numero}` : ""}
+                  {e.assurance_zone ? `, zone couverte : ${e.assurance_zone}` : ""}.
+                </p>
+              )}
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          <Card className="mb-5 overflow-hidden">
+            <TableLignes lignes={d.lignes.map((l) => LigneSchema.parse(l))} totaux={{ ht: Number(d.total_ht), taux: Number(d.tva_taux), tva: Number(d.montant_tva), ttc: Number(d.total_ttc) }} />
+          </Card>
+          {d.statut === "envoye" && (
+            <>
+              <p className="mb-4 flex items-center gap-2 text-sm text-muted">
+                <Clock className="size-4" /> Devis valable jusqu’au {dateLongue(d.valide_jusqu)}.
+              </p>
+              <Signature token={token} totalTtc={Number(d.total_ttc)} />
+            </>
+          )}
         </>
       )}
 
@@ -104,7 +149,9 @@ export default async function PageDevisPublic({ params }: { params: Promise<{ to
           <p className="flex items-center gap-1.5">
             <CircleCheck className="size-4" /> Signé par {d.signataire_nom} le {dateHeure(d.signe_at!)}.
           </p>
-          <p className="mt-1">{e.nom} vous contacte pour confirmer la date de l’intervention.</p>
+          <p className="mt-1">
+            {travaux ? `${e.nom} vous envoie la facture d’acompte et revient vers vous pour fixer les dates du chantier.` : `${e.nom} vous contacte pour confirmer la date de l’intervention.`}
+          </p>
           {d.empreinte && <p className="mt-2 break-all font-mono text-[11px] text-muted">Empreinte du document signé : {d.empreinte}</p>}
         </Alert>
       )}
