@@ -127,6 +127,19 @@ export async function appelerAgent(payload: PayloadN8n): Promise<ResultatAppel> 
   if (!parsed.success) {
     return { ok: false, code: "reponse_illisible", httpStatus: res.status, message: "La réponse de n8n ne respecte pas le format attendu.", dureeMs: duree() };
   }
+  // Mode travaux : un workflow n8n antérieur à la v3 ne connaît pas ces types et les confie à un agent urgence
+  // (réponse « devis » de serrurerie). On refuse cette réponse plutôt que de l'afficher.
+  const typesTravaux = ["qualification_projet", "devis_travaux", "envoi_document"];
+  if (payload.type_demande && typesTravaux.includes(payload.type_demande) && parsed.data.type_demande !== payload.type_demande) {
+    return {
+      ok: false,
+      code: "erreur_workflow",
+      httpStatus: res.status,
+      message:
+        "Le workflow n8n en service ne connaît pas encore le mode travaux : importez docs/n8n/AgentMultiUrgence-v3.json dans n8n (procédure : docs/n8n/CONTRAT.md).",
+      dureeMs: duree(),
+    };
+  }
   return { ok: true, data: parsed.data, dureeMs: duree() };
 }
 

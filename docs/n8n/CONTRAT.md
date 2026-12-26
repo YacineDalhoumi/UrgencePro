@@ -10,6 +10,12 @@ Construit à partir de votre export du workflow actuel, il en garde tout le fonc
 | `devis_travaux` | Brouillon de devis à partir de la bibliothèque de prix | oui (nouvel agent) | nouveau |
 | `envoi_document` | Envoi par email d'un PDF préparé par l'application | **non** | nouveau |
 
+Les agents urgence ne sont plus réservés à la serrurerie. La première ligne de leur consigne reprend le corps de métier de l'entreprise (Paramètres → métier) :
+- plomberie, électricité, chauffage ou multi-services selon le réglage ;
+- serrurerie par défaut, à l'identique d'avant.
+
+Si l'application reçoit, pour un type travaux, la réponse d'un autre agent (signe que l'ancien workflow est encore en service), elle l'écarte. Elle affiche alors « Le workflow n8n en service ne connaît pas encore le mode travaux ».
+
 Le mode démo est conservé. Avec `mode_demo: true` dans le nœud « Normaliser entree », tous les emails partent vers `email_test`. L'objet est alors préfixé « [DÉMO – destinataire réel : …] ».
 
 ---
