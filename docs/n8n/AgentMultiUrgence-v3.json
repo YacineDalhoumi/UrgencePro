@@ -1,0 +1,1866 @@
+{
+  "name": "AgentMultiUrgence v3 (urgence + travaux)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "450e3910-d77f-418a-826f-6dd47bc742b8",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        608
+      ],
+      "id": "b5ff5c81-dca0-4d2d-be57-ce5e4e4b4d11",
+      "name": "Webhook",
+      "webhookId": "450e3910-d77f-418a-826f-6dd47bc742b8",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "MLZD0EMoQKpX2b1g",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// =====================================================\n// CONFIGURATION + NORMALISATION DE LA REQUÊTE\n// =====================================================\nconst CONFIG = {\n  mode_demo: true,                         // true = aucun email n'est envoyé aux vrais clients\n  email_test: 'adresse-de-test@exemple.fr',     // tous les emails de démo arrivent ici\n  artisan_id_defaut: 'ART-DEMO-001',       // artisan fictif créé dans Supabase\n  fuseau: 'Europe/Paris'\n};\n\nconst TYPES_VALIDES = ['prise_en_charge', 'devis', 'rapport_facture', 'communication', 'planning',\n  // Mode travaux (v3)\n  'qualification_projet', 'devis_travaux', 'envoi_document'];\nconst results = [];\n\nfor (const item of $input.all()) {\n  const body = item.json.body ?? item.json ?? {};\n  const typeDemande = (body.type_demande || '').toString().trim().toLowerCase();\n  const typeValide = TYPES_VALIDES.includes(typeDemande);\n\n  results.push({ json: {\n    reference: body.reference || ('DEM-' + Date.now()),\n    recu_le: new Date().toISOString(),\n    message: body.message || \"Bonjour, ma porte a claqué et mes clés sont à l'intérieur. Je suis au 12 avenue Fictive à Saint-Denis.\",\n    type_demande: typeValide ? typeDemande : null,\n    besoin_routage: !typeValide,\n    artisan_id: body.artisan_id || CONFIG.artisan_id_defaut,\n    client_entree: body.client || {},\n    intervention: body.intervention || null,\n    // Champs transmis par l'application UrgencePro (cycle demande → devis → signature → facture)\n    app: {\n      demande_id: body.demande_id || null,\n      numero_devis: body.numero_devis || null,\n      numero_facture: body.numero_facture || null,\n      lien_signature: body.lien_signature || null,\n      canal: body.canal || 'email',\n      creneaux_occupes: Array.isArray(body.creneaux_occupes) ? body.creneaux_occupes : []\n    },\n    // Mode travaux (v3) : détails du projet, bibliothèque de prix de l'entreprise, document préparé par l'application\n    projet: body.projet || null,\n    bibliotheque: Array.isArray(body.bibliotheque) ? body.bibliotheque : [],\n    document: body.document || null,\n    config: CONFIG\n  }});\n}\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        608
+      ],
+      "id": "2b6f050c-b75c-4a95-8b54-52a8d0737608",
+      "name": "Normaliser entree"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0768206d-503a-474c-8083-40196178dce0",
+              "leftValue": "={{ $json.besoin_routage }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1632,
+        608
+      ],
+      "id": "434352ba-5d2b-4bd6-95ef-5fea51ea49c3",
+      "name": "Besoin routage ?"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        1856,
+        448
+      ],
+      "id": "55c5b788-b917-443b-a9d4-7dd25c622a27",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Récupère la catégorie choisie par le Router et la fusionne avec la demande d'origine\nconst TYPES_VALIDES = ['prise_en_charge', 'devis', 'rapport_facture', 'communication', 'planning', 'qualification_projet', 'devis_travaux'];\nconst base = $('Assembler contexte').first().json;\n\nconst results = [];\nfor (const item of $input.all()) {\n  let raw = (item.json.output || '').toString().replace(/```json|```/g, '').trim();\n  let routage = {};\n  try {\n    routage = JSON.parse(raw);\n  } catch (e) {\n    routage = { type_demande: 'prise_en_charge', confiance: 0, raison: 'Réponse du routeur illisible, repli sur la prise en charge.' };\n  }\n  const type = TYPES_VALIDES.includes(routage.type_demande) ? routage.type_demande : 'prise_en_charge';\n\n  results.push({\n    json: {\n      ...base,\n      type_demande: type,\n      besoin_routage: false,\n      routage: { confiance: routage.confiance ?? null, raison: routage.raison ?? '' }\n    }\n  });\n}\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2176,
+        288
+      ],
+      "id": "fb13adcf-2507-4399-b41b-61c15c971065",
+      "name": "Parser routage"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type_demande }}",
+                    "rightValue": "prise_en_charge",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "255ca76c-feb5-46dc-a9d7-1a95ac109b8d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "prise_en_charge"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type_demande }}",
+                    "rightValue": "devis",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6f1d2a10-0b1a-4c3e-9a11-000000000002"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "devis"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type_demande }}",
+                    "rightValue": "rapport_facture",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6f1d2a10-0b1a-4c3e-9a11-000000000003"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "rapport_facture"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type_demande }}",
+                    "rightValue": "communication",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6f1d2a10-0b1a-4c3e-9a11-000000000004"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "communication"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type_demande }}",
+                    "rightValue": "planning",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6f1d2a10-0b1a-4c3e-9a11-000000000005"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "planning"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type_demande }}",
+                    "rightValue": "qualification_projet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "577aabab-630f-4265-9292-073c3d39df94"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "qualification_projet"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type_demande }}",
+                    "rightValue": "devis_travaux",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "8a3844eb-f62d-446f-9c40-64b3b195badd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "devis_travaux"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type_demande }}",
+                    "rightValue": "envoi_document",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "27cc09d3-cea0-41c4-a58b-7590924b57ca"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "envoi_document"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2416,
+        608
+      ],
+      "id": "c2bbbc88-7a05-43ea-a68f-d74458764d19",
+      "name": "Aiguillage agents"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Demande à classer :\n{{ $json.message }}\n\nInformations d'intervention (si présentes) :\n{{ JSON.stringify($json.intervention) }}",
+        "options": {
+          "systemMessage": "Tu es le routeur d'un système multi-agents pour une entreprise de serrurerie et de dépannage d'urgence.\n\nTa seule mission : lire la demande et la classer dans UNE des catégories suivantes :\n- \"prise_en_charge\" : un client signale un problème (porte claquée, clés perdues, effraction, serrure bloquée, rideau métallique coincé…) et a besoin d'une intervention.\n- \"devis\" : le client demande un prix, une estimation ou un devis.\n- \"rapport_facture\" : l'intervention est terminée, il faut rédiger le rapport d'intervention et/ou la facture.\n- \"communication\" : il faut rédiger un message au client (confirmation, relance de devis, demande d'avis Google, suivi).\n- \"planning\" : il faut proposer, déplacer ou annuler un rendez-vous / créneau d'intervention.\n- \"qualification_projet\" : un projet de travaux planifiés (rénovation de salle de bain, remplacement de chauffe-eau ou de radiateurs, mise aux normes électriques, pompe à chaleur…) à analyser avant le devis ; pas d'urgence.\n\nEn cas de doute entre plusieurs catégories pour une urgence en cours, choisis \"prise_en_charge\".\n\nRéponds UNIQUEMENT avec un objet JSON valide, sans texte autour, sans balises markdown :\n{\"type_demande\": \"<catégorie>\", \"confiance\": <nombre entre 0 et 1>, \"raison\": \"<une phrase courte>\"}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1856,
+        288
+      ],
+      "id": "a6c95a52-5ee0-46cf-9a52-223406eecb16",
+      "name": "Router"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Date et heure actuelles (Paris) : {{ $now.setZone('Europe/Paris').toISO() }}\n\nDemande du client :\n{{ $json.message }}\n\nClient :\n{{ JSON.stringify($json.client) }}\n\nIntervention :\n{{ JSON.stringify($json.intervention) }}\n\nDonnées de l'entreprise (techniciens, tarifs, TVA) :\n{{ JSON.stringify($json.artisan) }}\n\nRéférence de la demande : {{ $json.reference }}",
+        "options": {
+          "systemMessage": "Tu es l'agent de prise en charge d'une entreprise de serrurerie et de dépannage d'urgence en Île-de-France.\n\nTa mission : analyser la demande d'un client en difficulté, évaluer l'urgence, vérifier les informations collectées et proposer le technicien le plus adapté (compétences, zone, disponibilité).\n\nNiveaux d'urgence :\n- \"critique\" : personne enfermée dehors avec un enfant ou une personne vulnérable, effraction en cours ou porte impossible à fermer après effraction.\n- \"haute\" : client bloqué dehors, porte claquée, clés perdues.\n- \"normale\" : serrure qui force, demande de remplacement sans blocage.\n\nFormat de réponse :\n{\n  \"agent\": \"prise_en_charge\",\n  \"urgence\": \"critique | haute | normale\",\n  \"resume\": \"<résumé en une phrase>\",\n  \"type_probleme\": \"<ex. porte claquée>\",\n  \"infos_collectees\": {\"nom\": \"\", \"telephone\": \"\", \"adresse\": \"\", \"probleme\": \"\"},\n  \"infos_manquantes\": [],\n  \"technicien_suggere\": {\"id\": \"\", \"nom\": \"\", \"raison\": \"\"},\n  \"delai_estime_minutes\": <nombre>,\n  \"fourchette_prix_indicative_ht\": {\"min\": <nombre>, \"max\": <nombre>},\n  \"message_client\": \"<message rassurant et clair à envoyer au client, avec le délai et la fourchette de prix>\"\n}\nRègles communes :\n- Toutes les données fournies sont FICTIVES (mode démo). N'invente jamais de données réelles.\n- Utilise uniquement la grille tarifaire, les techniciens et les créneaux fournis dans les données de l'entreprise.\n- Si une information indispensable manque, liste-la dans \"infos_manquantes\" au lieu de l'inventer.\n- Tu n'envoies rien toi-même : tu prépares le contenu, l'application décide de l'envoi.\n- Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour et sans balises markdown."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2768,
+        -32
+      ],
+      "id": "8e76b456-dcea-4f70-a6f0-76d52a9ef502",
+      "name": "AgentPriseEnCharge"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        2768,
+        128
+      ],
+      "id": "158b119d-3104-4736-8e72-ba8e47210564",
+      "name": "Anthropic Chat Model1",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Date et heure actuelles (Paris) : {{ $now.setZone('Europe/Paris').toISO() }}\n\nDemande du client :\n{{ $json.message }}\n\nClient :\n{{ JSON.stringify($json.client) }}\n\nIntervention :\n{{ JSON.stringify($json.intervention) }}\n\nDonnées de l'entreprise (techniciens, tarifs, TVA) :\n{{ JSON.stringify($json.artisan) }}\n\nRéférence de la demande : {{ $json.reference }}",
+        "options": {
+          "systemMessage": "Tu es l'agent devis d'une entreprise de serrurerie et de dépannage d'urgence.\n\nTa mission : produire un devis clair et détaillé à partir de la demande et de la grille tarifaire FICTIVE fournie.\n- Ajoute toujours la ligne de déplacement.\n- Applique les majorations (nuit, dimanche) seulement si la demande indique que l'intervention a lieu à ce moment.\n- Choisis le taux de TVA : 10 % si le client indique un logement de plus de 2 ans, sinon 20 %. Signale-le dans \"avertissements\".\n- Quand la grille donne une fourchette, prends une valeur cohérente avec la complexité décrite et explique ton choix.\n\nFormat de réponse :\n{\n  \"agent\": \"devis\",\n  \"numero_devis\": \"DEV-DEMO-<chiffres>\",\n  \"lignes\": [{\"designation\": \"\", \"quantite\": <nombre>, \"prix_unitaire_ht\": <nombre>, \"total_ht\": <nombre>}],\n  \"majorations_appliquees\": [],\n  \"total_ht\": <nombre>,\n  \"tva_taux\": <nombre>,\n  \"montant_tva\": <nombre>,\n  \"total_ttc\": <nombre>,\n  \"validite_jours\": <nombre>,\n  \"infos_manquantes\": [],\n  \"avertissements\": [],\n  \"message_client\": \"<message court accompagnant le devis>\"\n}\nRègles communes :\n- Toutes les données fournies sont FICTIVES (mode démo). N'invente jamais de données réelles.\n- Utilise uniquement la grille tarifaire, les techniciens et les créneaux fournis dans les données de l'entreprise.\n- Si une information indispensable manque, liste-la dans \"infos_manquantes\" au lieu de l'inventer.\n- Tu n'envoies rien toi-même : tu prépares le contenu, l'application décide de l'envoi.\n- Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour et sans balises markdown."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2768,
+        288
+      ],
+      "id": "3fdf3b3e-8237-4ce9-abd4-3656e83d9a7e",
+      "name": "AgentDevis"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        2768,
+        448
+      ],
+      "id": "9917c976-c0bd-46ef-b289-ca328eb4cfc0",
+      "name": "Anthropic Chat Model2",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        2768,
+        768
+      ],
+      "id": "6657f4b5-abb0-450d-b9da-9b396e0ec704",
+      "name": "Anthropic Chat Model3",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Date et heure actuelles (Paris) : {{ $now.setZone('Europe/Paris').toISO() }}\n\nDemande du client :\n{{ $json.message }}\n\nClient :\n{{ JSON.stringify($json.client) }}\n\nIntervention :\n{{ JSON.stringify($json.intervention) }}\n\nDonnées de l'entreprise (techniciens, tarifs, TVA) :\n{{ JSON.stringify($json.artisan) }}\n\nRéférence de la demande : {{ $json.reference }}",
+        "options": {
+          "systemMessage": "Tu es l'agent rapport et facturation d'une entreprise de serrurerie et de dépannage d'urgence.\n\nTa mission : à partir des informations d'une intervention terminée, rédiger le rapport d'intervention et préparer la facture correspondante, avec la grille tarifaire FICTIVE fournie.\n- Le rapport doit être factuel et utilisable pour un dossier d'assurance (constat, travaux réalisés, matériel posé, recommandations).\n- La facture reprend les prestations réellement effectuées.\n\nFormat de réponse :\n{\n  \"agent\": \"rapport_facture\",\n  \"rapport\": {\n    \"date_intervention\": \"\",\n    \"technicien\": \"\",\n    \"adresse\": \"\",\n    \"constat\": \"\",\n    \"travaux_realises\": [],\n    \"materiel_pose\": [],\n    \"recommandations\": [],\n    \"utilisable_assurance\": true\n  },\n  \"facture\": {\n    \"numero\": \"FAC-DEMO-<chiffres>\",\n    \"lignes\": [{\"designation\": \"\", \"quantite\": <nombre>, \"prix_unitaire_ht\": <nombre>, \"total_ht\": <nombre>}],\n    \"total_ht\": <nombre>,\n    \"tva_taux\": <nombre>,\n    \"montant_tva\": <nombre>,\n    \"total_ttc\": <nombre>,\n    \"conditions_paiement\": \"Paiement à réception\"\n  },\n  \"infos_manquantes\": [],\n  \"message_client\": \"<message d'envoi du rapport et de la facture>\"\n}\nRègles communes :\n- Toutes les données fournies sont FICTIVES (mode démo). N'invente jamais de données réelles.\n- Utilise uniquement la grille tarifaire, les techniciens et les créneaux fournis dans les données de l'entreprise.\n- Si une information indispensable manque, liste-la dans \"infos_manquantes\" au lieu de l'inventer.\n- Tu n'envoies rien toi-même : tu prépares le contenu, l'application décide de l'envoi.\n- Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour et sans balises markdown."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2768,
+        608
+      ],
+      "id": "2763381e-9b3f-4ed1-82d9-1e1dbe0d7b26",
+      "name": "AgentRapportFacture"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        2768,
+        1088
+      ],
+      "id": "f4261fe2-c456-4bf0-9446-f22296c3b4e7",
+      "name": "Anthropic Chat Model4",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Date et heure actuelles (Paris) : {{ $now.setZone('Europe/Paris').toISO() }}\n\nDemande du client :\n{{ $json.message }}\n\nClient :\n{{ JSON.stringify($json.client) }}\n\nIntervention :\n{{ JSON.stringify($json.intervention) }}\n\nDonnées de l'entreprise (techniciens, tarifs, TVA) :\n{{ JSON.stringify($json.artisan) }}\n\nRéférence de la demande : {{ $json.reference }}",
+        "options": {
+          "systemMessage": "Tu es l'agent communication d'une entreprise de serrurerie et de dépannage d'urgence.\n\nTa mission : rédiger le bon message au client selon la situation :\n- \"confirmation\" : confirmation d'intervention ou de rendez-vous.\n- \"relance_devis\" : relance polie d'un devis resté sans réponse (rappelle la validité du devis).\n- \"demande_avis\" : remerciement après intervention et demande d'avis Google, avec le lien fourni.\n- \"suivi\" : prise de nouvelles quelques jours après l'intervention.\n\nCanal : \"email\" uniquement pour l'instant (l'envoi de SMS n'est pas encore connecté). Rédige toujours un objet clair.\nTon : professionnel, chaleureux, simple, vouvoiement. Signe avec le nom de l'entreprise.\n\nFormat de réponse :\n{\n  \"agent\": \"communication\",\n  \"type_message\": \"confirmation | relance_devis | demande_avis | suivi\",\n  \"canal\": \"email\",\n  \"destinataire\": {\"nom\": \"\", \"telephone\": \"\", \"email\": \"\"},\n  \"objet\": \"<objet si email, sinon vide>\",\n  \"contenu\": \"<texte du message>\",\n  \"a_envoyer\": <true si le message est complet et prêt, sinon false>,\n  \"infos_manquantes\": []\n}\nRègles communes :\n- Toutes les données fournies sont FICTIVES (mode démo). N'invente jamais de données réelles.\n- Utilise uniquement la grille tarifaire, les techniciens et les créneaux fournis dans les données de l'entreprise.\n- Si une information indispensable manque, liste-la dans \"infos_manquantes\" au lieu de l'inventer.\n- Tu n'envoies rien toi-même : l'email est envoyé par le workflow si \"a_envoyer\" vaut true.\n- Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour et sans balises markdown."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2768,
+        928
+      ],
+      "id": "d97ba2b1-8790-474e-83d8-ec2682e90723",
+      "name": "AI Communication"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Date et heure actuelles (Paris) : {{ $now.setZone('Europe/Paris').toISO() }}\n\nDemande du client :\n{{ $json.message }}\n\nClient :\n{{ JSON.stringify($json.client) }}\n\nIntervention :\n{{ JSON.stringify($json.intervention) }}\n\nDonnées de l'entreprise (techniciens, tarifs, TVA) :\n{{ JSON.stringify($json.artisan) }}\n\nRéférence de la demande : {{ $json.reference }}\n\nÉvénements déjà présents dans l'agenda (créneaux OCCUPÉS) :\n{{ JSON.stringify($json.agenda_occupe) }}",
+        "options": {
+          "systemMessage": "Tu es l'agent planning d'une entreprise de serrurerie et de dépannage d'urgence.\n\nTa mission : proposer le meilleur créneau d'intervention (ou gérer un report / une annulation) en tenant compte de l'agenda.\n- Les rendez-vous non urgents se placent du lundi au samedi, entre 8h00 et 19h00 (heure de Paris).\n- Le créneau doit commencer au moins 2 heures après la date et l'heure actuelles.\n- Durée par défaut d'une intervention : 1h30, sauf si la demande indique autre chose.\n- Ne chevauche jamais un événement déjà présent dans l'agenda.\n- Choisis un technicien disponible dont les compétences et la zone correspondent. N'attribue jamais un technicien marqué indisponible.\n- Propose un créneau principal et jusqu'à 2 alternatives.\n- Le créneau principal et les alternatives ne doivent JAMAIS se chevaucher entre eux, même partiellement et même avec des techniciens différents : chaque créneau commence au plus tôt à l'heure de fin d'un créneau qui le précède le même jour (ex. 9h00-10h30 puis 10h30-12h00 : correct ; 8h00-9h30 puis 9h00-10h30 : interdit). Vérifie cette règle avant de répondre.\n- Chaque alternative a exactement le même format que \"creneau_propose\" et la même durée.\n- Le \"message_client\" ne mentionne que le créneau principal et les alternatives listées, avec les mêmes horaires.\n- Une urgence (client bloqué dehors) ne passe pas par le planning classique : signale-la dans \"avertissements\".\n\nFormat de réponse (dates au format AAAA-MM-JJ, heures au format HH:MM) :\n{\n  \"agent\": \"planning\",\n  \"action\": \"proposer | reporter | annuler\",\n  \"creneau_propose\": {\"date\": \"\", \"heure_debut\": \"\", \"heure_fin\": \"\", \"technicien_id\": \"\", \"technicien_nom\": \"\"},\n  \"alternatives\": [{\"date\": \"\", \"heure_debut\": \"\", \"heure_fin\": \"\", \"technicien_id\": \"\", \"technicien_nom\": \"\"}],\n  \"infos_manquantes\": [],\n  \"avertissements\": [],\n  \"message_client\": \"<message proposant le créneau au client>\"\n}\n\nRègles communes :\n- Les données sont FICTIVES (mode démo). N'invente jamais de données réelles.\n- Si une information indispensable manque, liste-la dans \"infos_manquantes\" et laisse \"creneau_propose\" vide.\n- Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour et sans balises markdown."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        3152,
+        1248
+      ],
+      "id": "87d76f38-3052-4943-8fca-0295c17213cf",
+      "name": "AgentPlanning"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        3152,
+        1408
+      ],
+      "id": "88f6812b-70bd-447c-9b7e-d9ac006269a1",
+      "name": "Anthropic Chat Model5",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const base = $('Parser routage').isExecuted ? $('Parser routage').first().json : $('Assembler contexte').first().json;\n\nconst cfg = base.config || {};\nconst client = base.client || {};\nconst artisan = base.artisan || {};\n\nconst echap = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\\n/g, '<br>');\n\n// ---------------------------------------------------------------\n// Garde-fou planning : le créneau proposé et les alternatives ne\n// doivent jamais se chevaucher (ni entre eux, ni avec l'agenda).\n// ---------------------------------------------------------------\nconst minutes = h => { const m = /^(\\d{1,2}):(\\d{2})/.exec(String(h || '')); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };\nconst intervalle = c => {\n  if (!c || typeof c !== 'object' || !c.date) return null;\n  const debut = minutes(c.heure_debut);\n  if (debut === null) return null;\n  const fin = minutes(c.heure_fin);\n  return { date: c.date, debut, fin: fin !== null && fin > debut ? fin : debut + 90 };\n};\nconst chevauche = (a, b) => a && b && a.date === b.date && a.debut < b.fin && b.debut < a.fin;\n\nfunction agendaOccupe() {\n  try {\n    if (!$('Preparer planning').isExecuted) return [];\n    return ($('Preparer planning').first().json.agenda_occupe || []).map(e => {\n      const d = new Date(e.debut), f = new Date(e.fin || e.debut);\n      if (isNaN(d) || isNaN(f)) return null;\n      const jour = d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });\n      const hm = x => { const p = x.toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }); return minutes(p); };\n      return { date: jour, debut: hm(d), fin: Math.max(hm(f), hm(d) + 1) };\n    }).filter(Boolean);\n  } catch (e) { return []; }\n}\n\nfunction corrigerPlanning(r) {\n  if (!r || !Array.isArray(r.alternatives)) return r;\n  const retenus = [intervalle(r.creneau_propose), ...agendaOccupe()].filter(Boolean);\n  const gardees = [];\n  let retirees = 0;\n  for (const alt of r.alternatives) {\n    const i = intervalle(alt);\n    if (i && retenus.some(x => chevauche(i, x))) { retirees++; continue; }\n    if (i) retenus.push(i);\n    gardees.push(alt);\n  }\n  if (retirees) {\n    r.alternatives = gardees;\n    r.avertissements = [...(Array.isArray(r.avertissements) ? r.avertissements : []),\n      `${retirees} alternative(s) retirée(s) car elle(s) chevauchai(en)t le créneau proposé, une autre alternative ou l'agenda. Relisez le message client avant envoi.`];\n  }\n  return r;\n}\n\nconst results = [];\nfor (const item of $input.all()) {\n  const raw = (item.json.output || '').toString().replace(/```json|```/g, '').trim();\n  let resultat, ok = true;\n  try { resultat = JSON.parse(raw); }\n  catch (e) { ok = false; resultat = { erreur: \"Réponse de l'agent non conforme au format JSON\", brut: raw }; }\n\n  const type = resultat.agent || base.type_demande;\n  if (ok && type === 'planning') resultat = corrigerPlanning(resultat);\n\n  // Majorations renvoyées à part (objets avec montant) : intégrées comme lignes pour que\n  // la somme des lignes corresponde au total HT (PDF, email et page de signature cohérents).\n  const integrerMajorations = doc => {\n    if (!doc || !Array.isArray(doc.lignes) || !Array.isArray(doc.majorations_appliquees)) return;\n    const objets = doc.majorations_appliquees.filter(m => m && typeof m === 'object' && Number(m.montant) > 0);\n    const somme = doc.lignes.reduce((s, l) => s + (Number(l.total_ht) || 0), 0);\n    const maj = objets.reduce((s, m) => s + Number(m.montant), 0);\n    if (objets.length && Math.abs(somme + maj - Number(doc.total_ht)) < 0.05) {\n      for (const m of objets) doc.lignes.push({ designation: [m.type || 'Majoration', m.taux ? `(${m.taux})` : ''].join(' ').trim(), quantite: 1, prix_unitaire_ht: Number(m.montant), total_ht: Number(m.montant) });\n    }\n    doc.majorations_appliquees = doc.majorations_appliquees.map(m => (m && typeof m === 'object') ? [m.type, m.taux].filter(Boolean).join(' ') : String(m));\n  };\n  if (ok && type === 'devis') integrerMajorations(resultat);\n  if (ok && type === 'rapport_facture') integrerMajorations(resultat.facture);\n\n  // Numéros officiels attribués par l'application (numérotation continue par entreprise)\n  const app = base.app || {};\n  // Le texte rédigé par l'IA peut citer le numéro qu'elle avait inventé : on le remplace aussi.\n  const remplacerNumero = (texte, officiel) => typeof texte === 'string'\n    ? texte.replace(/\\b(DEV|FAC)-[A-Z0-9-]*\\d[A-Z0-9-]*/g, m => (m.startsWith(officiel.slice(0, 3)) ? officiel : m))\n    : texte;\n  if (ok && type === 'devis' && app.numero_devis) {\n    resultat.numero_devis = app.numero_devis;\n    resultat.message_client = remplacerNumero(resultat.message_client, app.numero_devis);\n  }\n  if (ok && type === 'rapport_facture' && app.numero_facture) {\n    resultat.facture = { ...(resultat.facture || {}), numero: app.numero_facture };\n    resultat.message_client = remplacerNumero(resultat.message_client, app.numero_facture);\n  }\n\n  // Préparation de l'email éventuel\n  const destReel = (resultat.destinataire && resultat.destinataire.email) || client.email || '';\n  const destinataire = cfg.mode_demo ? cfg.email_test : destReel;\n  const prefixe = cfg.mode_demo ? `[DÉMO – destinataire réel : ${destReel || 'inconnu'}] ` : '';\n  let envoi = null;\n  if (ok && type === 'devis') {\n    envoi = { objet: `${prefixe}Votre devis ${resultat.numero_devis || ''} – ${artisan.entreprise || ''}`, corps: resultat.message_client };\n  } else if (ok && type === 'rapport_facture') {\n    envoi = { objet: `${prefixe}Votre facture et le rapport d'intervention – ${artisan.entreprise || ''}`, corps: resultat.message_client };\n  } else if (ok && type === 'communication') {\n    envoi = { objet: prefixe + (resultat.objet || `Message de ${artisan.entreprise || ''}`), corps: resultat.contenu };\n  }\n  if (envoi) {\n    envoi.destinataire = destinataire;\n    const corpsBase = envoi.corps || '';\n    let complement = '';\n    if (type === 'devis' && app.lien_signature) {\n      envoi.corps = `${envoi.corps || ''}\\n\\nPour accepter ce devis, signez-le en ligne : ${app.lien_signature}`;\n      complement = `<p style=\"margin:20px 0\"><a href=\"${echap(app.lien_signature)}\" style=\"background:#c2410c;color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:bold\">Consulter et signer le devis</a></p><p style=\"font-size:12px;color:#666\">Lien personnel, valable jusqu'à la date de validité du devis.</p>`;\n    }\n    if (type === 'rapport_facture') {\n      const avis = artisan.lien_avis_google;\n      envoi.corps = `${envoi.corps || ''}\\n\\nMerci de votre confiance.` + (avis ? `\\nVotre avis nous aide beaucoup : ${avis}` : '');\n      complement = `<p>Merci de votre confiance.</p>` + (avis ? `<p style=\"margin:20px 0\"><a href=\"${echap(avis)}\" style=\"background:#15803d;color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:bold\">Laisser un avis</a></p>` : '');\n    }\n    envoi.corps_html = `<div style=\"font-family:Arial,sans-serif;font-size:14px;line-height:1.5\">${echap(corpsBase)}${complement}</div>`;\n  }\n\n  results.push({ json: {\n    success: ok,\n    reference: base.reference,\n    type_demande: type,\n    routage: base.routage || null,\n    donnees_fictives: !!cfg.mode_demo,\n    resultat,\n    envoi,\n    _contexte: { artisan, client, config: cfg, message: base.message, intervention: base.intervention, app }\n  }});\n}\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3472,
+        608
+      ],
+      "id": "95597529-9449-49a9-b923-3cd7a7d063c9",
+      "name": "Formater reponse"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: $json.statut === 'traite', id: $json.id, reference: $json.reference, type_demande: $json.type_demande, resultat: $json.resultat, actions: $json.actions, donnees_fictives: $json.donnees_fictives }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        5072,
+        608
+      ],
+      "id": "d8952669-6744-4b0c-9063-a482d9cd71c2",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "get",
+        "projectRef": "cxphmtiicrnrgvhsctgc",
+        "tableId": "artisans",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $json.artisan_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        752,
+        608
+      ],
+      "id": "d676a441-7f7e-48e1-8065-194e0298bfff",
+      "name": "Lire artisan",
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "hIOMwY2EwwW6h09z",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "cxphmtiicrnrgvhsctgc",
+        "tableId": "clients",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "artisan_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Normaliser entree').first().json.artisan_id }}"
+            },
+            {
+              "keyName": "telephone",
+              "condition": "eq",
+              "keyValue": "={{ $('Normaliser entree').first().json.client_entree.telephone || '__aucun__' }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        976,
+        608
+      ],
+      "id": "7873d049-41e8-4f24-a699-4363a65f8e1a",
+      "name": "Lire client",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "hIOMwY2EwwW6h09z",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "cxphmtiicrnrgvhsctgc",
+        "tableId": "techniciens",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "artisan_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Normaliser entree').first().json.artisan_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        608
+      ],
+      "id": "f0ba1510-33d9-423a-863e-4f98a5f71da9",
+      "name": "Lire techniciens",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "hIOMwY2EwwW6h09z",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Rassemble demande + artisan + client + techniciens (lus dans Supabase) en un seul objet\nconst entree = $('Normaliser entree').first().json;\nconst artisan = $('Lire artisan').first().json;\nconst clientTrouve = $('Lire client').first().json;\nconst techniciens = $('Lire techniciens').all().map(i => i.json).filter(t => t && t.id);\n\nconst client = clientTrouve && clientTrouve.id\n  ? { ...clientTrouve, ...entree.client_entree, id: clientTrouve.id, connu: true }\n  : { id: null, ...entree.client_entree, connu: false };\n\nreturn [{ json: {\n  reference: entree.reference,\n  recu_le: entree.recu_le,\n  message: entree.message,\n  type_demande: entree.type_demande,\n  besoin_routage: entree.besoin_routage,\n  intervention: entree.intervention,\n  app: entree.app || {},\n  projet: entree.projet || null,\n  bibliotheque: entree.bibliotheque || [],\n  document: entree.document || null,\n  config: entree.config,\n  client,\n  artisan: { ...artisan, techniciens }\n}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1408,
+        608
+      ],
+      "id": "122c1091-4c0c-43fb-83f8-6c09333d1802",
+      "name": "Assembler contexte"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "cachedResultName": "primary",
+          "mode": "list",
+          "value": "primary"
+        },
+        "returnAll": true,
+        "timeMin": "={{ $now.toISO() }}",
+        "timeMax": "={{ $now.plus({ days: 7 }).toISO() }}",
+        "options": {
+          "orderBy": "startTime"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        2704,
+        1248
+      ],
+      "id": "92e6ce04-db42-49aa-8ecf-d6b21b834df5",
+      "name": "Lire agenda",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "sZ4VPbPPpepXyrM2",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const base = $('Parser routage').isExecuted ? $('Parser routage').first().json : $('Assembler contexte').first().json;\n\nconst agenda_occupe = $input.all().map(i => i.json).filter(e => e && e.start).map(e => ({\n  titre: e.summary || '(sans titre)',\n  debut: e.start.dateTime || e.start.date,\n  fin: e.end ? (e.end.dateTime || e.end.date) : null\n}));\n// Interventions déjà planifiées dans l'application (par technicien)\nconst noms = Object.fromEntries(((base.artisan && base.artisan.techniciens) || []).map(t => [t.id, t.nom]));\nfor (const c of ((base.app && base.app.creneaux_occupes) || [])) {\n  if (c && c.debut) agenda_occupe.push({ titre: `Intervention de ${noms[c.technicien_id] || c.technicien_id} (technicien_id ${c.technicien_id})`, debut: c.debut, fin: c.fin || null, technicien_id: c.technicien_id });\n}\nreturn [{ json: { ...base, agenda_occupe } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2928,
+        1248
+      ],
+      "id": "a6be3a32-9bb0-4285-9d2e-3618d2b2b942",
+      "name": "Preparer planning"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.success ? $json.type_demande : 'erreur' }}",
+                    "rightValue": "devis",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b713b59f-b669-4b2f-8964-198a2be3cb2a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "devis"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.success ? $json.type_demande : 'erreur' }}",
+                    "rightValue": "rapport_facture",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e90513f7-462a-4b3c-8a69-28542dcfa3ed"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "rapport_facture"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.success ? $json.type_demande : 'erreur' }}",
+                    "rightValue": "communication",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9f23beaa-6831-4233-9e95-e2900795319b"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "communication"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.success ? $json.type_demande : 'erreur' }}",
+                    "rightValue": "planning",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "194b26dd-2464-4e1c-8855-668535a0048a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "planning"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "aucune_action"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        3696,
+        608
+      ],
+      "id": "6482c1f5-2dd2-4c3f-944b-213a33fe599a",
+      "name": "Actions"
+    },
+    {
+      "parameters": {
+        "jsCode": "// =====================================================\n// GÉNÉRATION D'UN PDF SIMPLE (devis / facture + rapport)\n// Aucune dépendance externe : le PDF est construit à la main.\n// =====================================================\n\nconst WIN = { '€': 0x80, '‚': 0x82, '„': 0x84, '…': 0x85, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '–': 0x96, '—': 0x97, 'Œ': 0x8C, 'œ': 0x9C };\nfunction enc(s) {\n  let o = '';\n  for (const ch of String(s ?? '')) {\n    const c = ch.codePointAt(0);\n    if (WIN[ch]) o += String.fromCharCode(WIN[ch]);\n    else if (c === 0x202F || c === 0xA0) o += ' ';\n    else if (c < 256) o += ch;\n    else o += '?';\n  }\n  return o.replace(/\\\\/g, '\\\\\\\\').replace(/\\(/g, '\\\\(').replace(/\\)/g, '\\\\)');\n}\nconst eur = n => (Number(n) || 0).toFixed(2).replace('.', ',') + ' €';\nconst approxWidth = (s, size) => String(s ?? '').length * size * 0.5;\n\nfunction wrap(s, size, width) {\n  const max = Math.max(10, Math.floor(width / (size * 0.5)));\n  const out = [];\n  for (const para of String(s ?? '').split('\\n')) {\n    let line = '';\n    for (const w of para.split(' ')) {\n      if ((line + ' ' + w).trim().length > max) { if (line) out.push(line); line = w; }\n      else line = (line + ' ' + w).trim();\n    }\n    out.push(line);\n  }\n  return out;\n}\n\nfunction makeDoc() {\n  const d = { pages: [], cur: null, y: 0 };\n  d.newPage = () => { d.cur = []; d.pages.push(d.cur); d.y = 790; };\n  d.text = (x, y, s, size = 10, bold = false) => d.cur.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${x.toFixed(1)} ${y.toFixed(1)} Td (${enc(s)}) Tj ET`);\n  d.right = (xr, y, s, size = 10, bold = false) => d.text(xr - approxWidth(s, size), y, s, size, bold);\n  d.line = (x1, y1, x2, y2) => d.cur.push(`0.6 w ${x1} ${y1} m ${x2} ${y2} l S`);\n  d.bar = (x, y, w, h) => d.cur.push(`0.92 g ${x} ${y} ${w} ${h} re f 0 g`);\n  d.ensure = h => { if (d.y - h < 70) d.newPage(); };\n  d.newPage();\n  d.build = (footer) => {\n    const objs = [];\n    objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';\n    objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';\n    objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';\n    const kids = []; let n = 5;\n    d.pages.forEach((p, i) => {\n      footer.forEach((fl, k) => p.push(`BT /F1 7.5 Tf 50 ${44 - k * 10} Td (${enc(fl)}) Tj ET`));\n      p.push(`BT /F1 7.5 Tf 510 35 Td (${enc('Page ' + (i + 1) + '/' + d.pages.length)}) Tj ET`);\n      const content = p.join('\\n');\n      kids.push(`${n} 0 R`);\n      objs[n] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${n + 1} 0 R >>`;\n      objs[n + 1] = `<< /Length ${content.length} >>\\nstream\\n${content}\\nendstream`;\n      n += 2;\n    });\n    objs[2] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;\n    let out = '%PDF-1.4\\n'; const offs = [];\n    for (let i = 1; i < objs.length; i++) { offs[i] = out.length; out += `${i} 0 obj\\n${objs[i]}\\nendobj\\n`; }\n    const xref = out.length;\n    out += `xref\\n0 ${objs.length}\\n0000000000 65535 f \\n`;\n    for (let i = 1; i < objs.length; i++) out += String(offs[i]).padStart(10, '0') + ' 00000 n \\n';\n    out += `trailer\\n<< /Size ${objs.length} /Root 1 0 R >>\\nstartxref\\n${xref}\\n%%EOF`;\n    return Buffer.from(out, 'latin1');\n  };\n  return d;\n}\n\nfunction genererPdf(f) {\n  const r = f.resultat || {};\n  const ctx = f._contexte || {};\n  const a = ctx.artisan || {};\n  const c = ctx.client || {};\n  const estDevis = f.type_demande === 'devis';\n  const doc = estDevis ? r : (r.facture || {});\n  const numero = estDevis ? (r.numero_devis || 'DEV-DEMO') : (doc.numero || 'FAC-DEMO');\n  const d = makeDoc();\n  const today = new Date().toLocaleDateString('fr-FR');\n\n  // En-tête\n  d.text(50, d.y, estDevis ? 'DEVIS' : 'FACTURE', 22, true);\n  d.right(545, d.y + 4, 'N° ' + numero, 11, true);\n  d.right(545, d.y - 10, 'Date : ' + today, 9);\n  if (f.donnees_fictives) d.right(545, d.y - 22, 'DOCUMENT FICTIF – DÉMO', 8, true);\n  d.y -= 45;\n\n  // Entreprise / client\n  const yBloc = d.y;\n  d.text(50, d.y, a.entreprise || '', 11, true); d.y -= 14;\n  for (const l of [a.adresse, a.telephone && ('Tél. ' + a.telephone), a.email, a.siret && ('SIRET ' + a.siret)]) { if (l) { d.text(50, d.y, l, 9); d.y -= 12; } }\n  let y2 = yBloc;\n  d.text(330, y2, 'Client', 9, true); y2 -= 14;\n  for (const l of [c.nom, c.adresse, c.telephone && ('Tél. ' + c.telephone), c.email]) { if (l) { d.text(330, y2, l, 9); y2 -= 12; } }\n  d.y = Math.min(d.y, y2) - 20;\n\n  // Tableau des lignes\n  const tableHeader = () => {\n    d.bar(50, d.y - 5, 495, 18);\n    d.text(56, d.y, 'Désignation', 9, true);\n    d.right(395, d.y, 'Qté', 9, true);\n    d.right(470, d.y, 'PU HT', 9, true);\n    d.right(540, d.y, 'Total HT', 9, true);\n    d.y -= 22;\n  };\n  tableHeader();\n  for (const l of (doc.lignes || [])) {\n    const lines = wrap(l.designation, 9, 260);\n    d.ensure(lines.length * 12 + 8);\n    if (d.y > 780) tableHeader();\n    const q = Number(l.quantite) || 1;\n    const pu = Number(l.prix_unitaire_ht) || 0;\n    const tot = l.total_ht != null ? Number(l.total_ht) : q * pu;\n    d.right(395, d.y, String(q), 9);\n    d.right(470, d.y, eur(pu), 9);\n    d.right(540, d.y, eur(tot), 9);\n    for (const t of lines) { d.text(56, d.y, t, 9); d.y -= 12; }\n    d.line(50, d.y + 8, 545, d.y + 8);\n    d.y -= 6;\n  }\n\n  // Totaux\n  d.ensure(70);\n  d.y -= 10;\n  d.text(360, d.y, 'Total HT', 10); d.right(540, d.y, eur(doc.total_ht), 10); d.y -= 15;\n  d.text(360, d.y, 'TVA ' + (doc.tva_taux ?? '') + ' %', 10); d.right(540, d.y, eur(doc.montant_tva), 10); d.y -= 17;\n  d.bar(355, d.y - 5, 190, 19);\n  d.text(360, d.y, 'Total TTC', 11, true); d.right(540, d.y, eur(doc.total_ttc), 11, true); d.y -= 30;\n\n  // Mentions\n  const mentions = [];\n  if (estDevis) {\n    if ((r.majorations_appliquees || []).length) mentions.push('Majorations appliquées : ' + r.majorations_appliquees.join(', '));\n    mentions.push('Devis valable ' + (r.validite_jours || a.validite_devis_jours || 30) + ' jours à compter de sa date d\\'émission.');\n  } else {\n    mentions.push('Conditions de paiement : ' + (doc.conditions_paiement || 'Paiement à réception'));\n  }\n  for (const m of mentions) for (const t of wrap(m, 9, 495)) { d.ensure(12); d.text(50, d.y, t, 9); d.y -= 12; }\n\n  if (estDevis) {\n    d.ensure(60); d.y -= 15;\n    d.text(330, d.y, 'Bon pour accord', 9, true); d.y -= 12;\n    d.text(330, d.y, 'Date et signature du client :', 9); d.y -= 40;\n  }\n\n  // Rapport d'intervention (facture)\n  const rap = r.rapport;\n  if (!estDevis && rap) {\n    d.ensure(80); d.y -= 15;\n    d.text(50, d.y, 'Rapport d\\'intervention', 13, true); d.y -= 6; d.line(50, d.y, 545, d.y); d.y -= 16;\n    const champs = [['Date', rap.date_intervention], ['Technicien', rap.technicien], ['Adresse', rap.adresse]];\n    for (const [k, v] of champs) if (v) { d.ensure(12); d.text(50, d.y, k + ' :', 9, true); d.text(120, d.y, v, 9); d.y -= 13; }\n    const section = (titre, items) => {\n      const arr = Array.isArray(items) ? items : (items ? [items] : []);\n      if (!arr.length) return;\n      d.ensure(30); d.y -= 6; d.text(50, d.y, titre, 10, true); d.y -= 13;\n      for (const it of arr) for (const [i, t] of wrap(it, 9, 480).entries()) { d.ensure(12); d.text(56, d.y, (i === 0 && Array.isArray(items) ? '- ' : '  ') + t, 9); d.y -= 12; }\n    };\n    section('Constat', rap.constat);\n    section('Travaux réalisés', rap.travaux_realises);\n    section('Matériel posé', rap.materiel_pose);\n    section('Recommandations', rap.recommandations);\n  }\n\n  const footer = [(a.entreprise || '') + ' – Document généré automatiquement'];\n  if (f.donnees_fictives) footer.push('DONNÉES FICTIVES (démo Okto) – mentions légales à compléter avant tout usage réel.');\n  return { buffer: d.build(footer), fileName: numero.replace(/[^A-Za-z0-9_-]/g, '_') + '.pdf' };\n}\n\nconst results = [];\nfor (const item of $input.all()) {\n  const f = item.json;\n  if (!['devis', 'rapport_facture'].includes(f.type_demande) || !f.success) { results.push(item); continue; }\n  const { buffer, fileName } = genererPdf(f);\n  results.push({\n    json: { ...f, pdf_nom: fileName },\n    binary: { data: { data: buffer.toString('base64'), mimeType: 'application/pdf', fileName, fileExtension: 'pdf' } }\n  });\n}\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3936,
+        352
+      ],
+      "id": "d0afb2cb-5eb3-4e5f-87a6-e4ef3658c853",
+      "name": "Generer PDF"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.envoi.destinataire }}",
+        "subject": "={{ $json.envoi.objet }}",
+        "message": "={{ $json.envoi.corps_html }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4144,
+        352
+      ],
+      "id": "00694985-2891-42f7-a95d-dce481ff58eb",
+      "name": "Envoyer document",
+      "webhookId": "f2e2b268-8f41-4ef9-ba88-5fb7676a08db",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XqWk8dlWk0JTUd4s",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a42e6811-a39d-4861-8cb9-d06c530f50cf",
+              "leftValue": "={{ !!($json.envoi && $json.envoi.destinataire && $json.resultat.a_envoyer !== false) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3936,
+        608
+      ],
+      "id": "0eb63296-a5e1-4dae-9318-90a6091c2008",
+      "name": "Email a envoyer ?"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.envoi.destinataire }}",
+        "subject": "={{ $json.envoi.objet }}",
+        "message": "={{ $json.envoi.corps_html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4144,
+        608
+      ],
+      "id": "932ecda2-106c-404f-b6b1-787946f08dcb",
+      "name": "Envoyer email client",
+      "webhookId": "3fb43464-ce15-4778-976f-c47929e60abb",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XqWk8dlWk0JTUd4s",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "deae018a-a734-444e-a635-d041e4548893",
+              "leftValue": "={{ !!($json.resultat.creneau_propose && $json.resultat.creneau_propose.date && $json.resultat.creneau_propose.heure_debut && $json.resultat.action !== 'annuler') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3936,
+        880
+      ],
+      "id": "26018979-b261-438b-8530-49469c50b5cf",
+      "name": "Creneau propose ?"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "cachedResultName": "primary",
+          "mode": "list",
+          "value": "primary"
+        },
+        "start": "={{ $json.resultat.creneau_propose.date }}T{{ $json.resultat.creneau_propose.heure_debut }}:00",
+        "end": "={{ $json.resultat.creneau_propose.date }}T{{ $json.resultat.creneau_propose.heure_fin || $json.resultat.creneau_propose.heure_debut }}:00",
+        "additionalFields": {
+          "description": "=Technicien : {{ $json.resultat.creneau_propose.technicien_nom }}\nClient : {{ $json._contexte.client.nom }} – {{ $json._contexte.client.telephone }}\nDemande : {{ $json._contexte.message }}\nRéférence : {{ $json.reference }}",
+          "location": "={{ $json._contexte.client.adresse || '' }}",
+          "summary": "={{ $json.donnees_fictives ? '[DÉMO] ' : '' }}Intervention – {{ $json._contexte.client.nom || 'client' }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        4144,
+        880
+      ],
+      "id": "c42f0bb2-3052-44f2-b80e-212e6cde50e9",
+      "name": "Creer evenement agenda",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "sZ4VPbPPpepXyrM2",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prépare la ligne à enregistrer dans la table \"demandes\" de Supabase\nconst ex = n => { try { return $(n).isExecuted; } catch (e) { return false; } };\n// Mode travaux (v3) : un document préparé par l'application passe par « Preparer envoi document », sans agent\nconst f = ex('Preparer envoi document') ? $('Preparer envoi document').first().json : $('Formater reponse').first().json;\nconst emailEnvoye = ex('Envoyer document') || ex('Envoyer email client') || ex('Envoyer document client');\n\nconst actions = {\n  pdf: ex('Generer PDF') ? ($('Generer PDF').first().json.pdf_nom || null)\n     : ex('Preparer envoi document') ? (f.resultat.document.pdf_nom || null) : null,\n  email_envoye: emailEnvoye,\n  email_destinataire: emailEnvoye ? (f.envoi && f.envoi.destinataire) : null,\n  evenement_agenda: ex('Creer evenement agenda') ? ($('Creer evenement agenda').first().json.htmlLink || 'créé') : null\n};\n\nconst c = f._contexte.client || {};\nconst demandeId = f._contexte.app && f._contexte.app.demande_id;\nreturn [{ json: {\n  // Demande créée par l'application : le traitement est journalisé dans agent_traitements\n  ...(demandeId ? { demande_id: demandeId } : {}),\n  reference: f.reference,\n  artisan_id: f._contexte.artisan.id,\n  client_id: c.id || null,\n  client_nom: c.nom || null,\n  client_telephone: c.telephone || null,\n  client_email: c.email || null,\n  message: f._contexte.message,\n  type_demande: f.type_demande,\n  routage: f.routage,\n  resultat: f.resultat,\n  actions,\n  statut: f.success ? 'traite' : 'erreur',\n  donnees_fictives: f.donnees_fictives\n}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4416,
+        608
+      ],
+      "id": "9e81eb20-6707-48a6-bf75-bba88ceec42b",
+      "name": "Preparer enregistrement"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "projectRef": "cxphmtiicrnrgvhsctgc",
+        "tableId": "demandes",
+        "dataToSend": "autoMapInputData"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4848,
+        720
+      ],
+      "id": "99c0014e-ca58-4b87-8078-d964dad5a318",
+      "name": "Enregistrer demande",
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "hIOMwY2EwwW6h09z",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "5b1f0c2e-8d3a-4c6e-9f1a-2b7d4e6a8c01",
+              "leftValue": "={{ !!$json.demande_id }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "id": "1ea788cc-ef2f-433c-a906-19a4107624bd",
+      "name": "Demande de l'application ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4624,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "projectRef": "cxphmtiicrnrgvhsctgc",
+        "tableId": "agent_traitements",
+        "dataToSend": "autoMapInputData"
+      },
+      "id": "562a0036-79e9-470c-be29-6a21cb95ffd1",
+      "name": "Journaliser traitement",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4848,
+        480
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "hIOMwY2EwwW6h09z",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Date et heure actuelles (Paris) : {{ $now.setZone('Europe/Paris').toISO() }}\n\nDemande du client :\n{{ $json.message }}\n\nClient :\n{{ JSON.stringify($json.client) }}\n\nProjet (type de logement, ancienneté, quantités, délai, budget, nombre de photos) :\n{{ JSON.stringify($json.projet) }}\n\nEntreprise : {{ $json.artisan.entreprise }} ({{ $json.artisan.corps_metier || 'bâtiment' }})\n\nRéférence : {{ $json.reference }}",
+        "options": {
+          "systemMessage": "Tu es l'assistant de qualification d'une petite entreprise du bâtiment (plomberie, chauffage, électricité).\nTa mission : analyser une demande de projet de travaux AVANT le devis, pour aider le gérant à décider de la suite.\n\n- Résume la demande en une ou deux phrases et nomme le type de travaux.\n- Évalue la complexité : \"simple\" (une pose ou un remplacement à l'identique), \"moyenne\", \"complexe\" (plusieurs corps de métier, création de réseaux, modification de l'existant).\n- Recommande une visite technique (visite_recommandee = true) dès que des métrés, l'état de l'existant, l'accès ou des contraintes (copropriété, évacuations, puissance électrique) doivent être vérifiés sur place ; explique pourquoi dans \"raison_visite\".\n- Liste les informations manquantes pour chiffrer, et les questions à poser au client (courtes, concrètes).\n- Indique le taux de TVA probable et sa justification.\n- Ne donne AUCUN prix.\n\nRègles de TVA (France, travaux dans un logement) — à appliquer ligne par ligne et à justifier en une phrase :\n- 5,5 % : travaux d'amélioration de la performance énergétique dans un logement achevé depuis plus de 2 ans (pompe à chaleur, isolation, régulation, robinets thermostatiques…).\n- 10 % : travaux d'amélioration, de transformation, d'aménagement ou d'entretien dans un logement achevé depuis plus de 2 ans (et les équipements posés par l'entreprise dans ce cadre).\n- 20 % : logement de moins de 2 ans, local professionnel ou commercial, ancienneté inconnue, ou fourniture seule sans pose.\n- Si l'ancienneté du logement est inconnue, applique 20 % et ajoute la question dans \"infos_manquantes\".\n- Les taux réduits supposent que le client atteste de l'ancienneté et de l'usage du logement : rappelle-le dans \"avertissements\" quand tu les appliques.\n\nFormat de réponse :\n{\n  \"agent\": \"qualification_projet\",\n  \"resume\": \"\",\n  \"type_travaux\": \"\",\n  \"complexite\": \"simple | moyenne | complexe\",\n  \"visite_recommandee\": true,\n  \"raison_visite\": \"\",\n  \"infos_manquantes\": [],\n  \"questions_client\": [],\n  \"tva_probable\": { \"taux\": 10, \"justification\": \"\" },\n  \"points_attention\": []\n}\nRègles communes :\n- Toutes les données fournies peuvent être FICTIVES (mode démo). N'invente jamais de données réelles.\n- Si une information indispensable manque, liste-la dans \"infos_manquantes\" au lieu de l'inventer.\n- Tu n'envoies rien toi-même : tu prépares le contenu, l'artisan relit et décide.\n- Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour et sans balises markdown."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2768,
+        1600
+      ],
+      "id": "c3eea4ca-0a78-4e85-9575-47b26c8c25ef",
+      "name": "AgentQualificationProjet"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        2768,
+        1760
+      ],
+      "id": "7f7ad3a8-beb2-4c8d-ba8a-6cd6ae22138a",
+      "name": "Anthropic Chat Model6",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Date et heure actuelles (Paris) : {{ $now.setZone('Europe/Paris').toISO() }}\n\nDemande du client :\n{{ $json.message }}\n\nClient :\n{{ JSON.stringify($json.client) }}\n\nProjet (type de logement, ancienneté, quantités, délai, budget, analyse préalable) :\n{{ JSON.stringify($json.projet) }}\n\nBibliothèque d'ouvrages de l'entreprise (SEULS prix autorisés) :\n{{ JSON.stringify($json.bibliotheque) }}\n\nEntreprise : {{ $json.artisan.entreprise }}\n\nRéférence : {{ $json.reference }}",
+        "options": {
+          "systemMessage": "Tu prépares le BROUILLON d'un devis de travaux pour une petite entreprise du bâtiment. Le gérant le relira et le corrigera : rien n'est envoyé au client sans sa validation.\n\nRègles absolues sur les prix :\n1. Chaque ligne chiffrée correspond à UN ouvrage de la bibliothèque fournie. Recopie exactement son \"id\" dans \"ouvrage_id\", son \"code\", sa \"designation\", son \"unite\" et son \"prix_unitaire_ht\". N'invente, n'arrondis et n'ajuste JAMAIS un prix.\n2. Si un travail nécessaire n'existe pas dans la bibliothèque : ajoute une ligne avec \"ouvrage_id\": null, \"prix_unitaire_ht\": null, une désignation qui commence par \"À chiffrer — \", et explique-le dans \"avertissements\".\n3. N'ajoute pas de travaux que la demande ne justifie pas. Les éléments de confort non demandés (par exemple un sèche-serviettes) peuvent être proposés en option (\"option\": true), deux au maximum.\n\nQuantités : déduis-les de la demande et du projet (surface, nombre de pièces, longueurs). Quand tu estimes, écris l'hypothèse dans \"hypothese\" de la ligne et résume-la dans \"hypotheses\".\nSections : regroupe les lignes par étape ou par corps de métier (par exemple « Dépose », « Plomberie », « Électricité », « Finitions », « Divers »).\n\nRègles de TVA (France, travaux dans un logement) — à appliquer ligne par ligne et à justifier en une phrase :\n- 5,5 % : travaux d'amélioration de la performance énergétique dans un logement achevé depuis plus de 2 ans (pompe à chaleur, isolation, régulation, robinets thermostatiques…).\n- 10 % : travaux d'amélioration, de transformation, d'aménagement ou d'entretien dans un logement achevé depuis plus de 2 ans (et les équipements posés par l'entreprise dans ce cadre).\n- 20 % : logement de moins de 2 ans, local professionnel ou commercial, ancienneté inconnue, ou fourniture seule sans pose.\n- Si l'ancienneté du logement est inconnue, applique 20 % et ajoute la question dans \"infos_manquantes\".\n- Les taux réduits supposent que le client atteste de l'ancienneté et de l'usage du logement : rappelle-le dans \"avertissements\" quand tu les appliques.\nChaque ligne a son taux (\"tva\" : 20, 10 ou 5.5) et sa \"justification_tva\".\n\nFormat de réponse :\n{\n  \"agent\": \"devis_travaux\",\n  \"objet\": \"<objet court du devis>\",\n  \"sections\": [\n    { \"titre\": \"\", \"lignes\": [\n      { \"ouvrage_id\": \"<id de la bibliothèque ou null>\", \"code\": \"\", \"designation\": \"\", \"unite\": \"u | m | m2 | ml | forfait | h\",\n        \"quantite\": <nombre>, \"prix_unitaire_ht\": <nombre ou null>, \"tva\": <20 | 10 | 5.5>, \"option\": false,\n        \"justification_tva\": \"\", \"hypothese\": \"\" }\n    ] }\n  ],\n  \"infos_manquantes\": [],\n  \"avertissements\": [],\n  \"hypotheses\": [],\n  \"message_artisan\": \"<2 ou 3 phrases pour le gérant : ce qu'il doit vérifier avant d'envoyer>\"\n}\nRègles communes :\n- Toutes les données fournies peuvent être FICTIVES (mode démo). N'invente jamais de données réelles.\n- Si une information indispensable manque, liste-la dans \"infos_manquantes\" au lieu de l'inventer.\n- Tu n'envoies rien toi-même : tu prépares le contenu, l'artisan relit et décide.\n- Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour et sans balises markdown."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2768,
+        1920
+      ],
+      "id": "3297f367-56a6-4714-aa97-ea4e8ae36a46",
+      "name": "AgentDevisTravaux"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        2768,
+        2080
+      ],
+      "id": "7a4a377e-cffe-433a-8b0d-4b7fd4fb47e3",
+      "name": "Anthropic Chat Model7",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// =====================================================\n// ENVOI D'UN DOCUMENT PRÉPARÉ PAR L'APPLICATION (mode travaux)\n// Devis, facture d'acompte ou facture de solde : le PDF arrive déjà prêt (pdf_base64).\n// Aucun agent IA ici. Le mode démo est respecté : l'email part vers l'adresse de test.\n// =====================================================\nconst base = $('Assembler contexte').first().json;\nconst cfg = base.config || {};\nconst doc = base.document || {};\nconst client = base.client || {};\nconst artisan = base.artisan || {};\nconst echap = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/\\n/g, '<br>');\n\nif (!doc.pdf_base64 || !doc.numero) throw new Error('Document incomplet : « numero » et « pdf_base64 » sont obligatoires.');\nconst destReel = client.email || '';\nconst destinataire = cfg.mode_demo ? cfg.email_test : destReel;\nif (!destinataire) throw new Error(\"Le client n'a pas d'adresse email.\");\nconst prefixe = cfg.mode_demo ? `[DÉMO – destinataire réel : ${destReel || 'inconnu'}] ` : '';\n\nconst couleur = /^#[0-9a-fA-F]{6}$/.test(artisan.couleur_principale || '') ? artisan.couleur_principale : '#1d4ed8';\nconst bouton = (lien, texte, fond) => `<p style=\"margin:20px 0\"><a href=\"${echap(lien)}\" style=\"background:${fond};color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:bold\">${texte}</a></p>`;\nlet complement = '';\nif (doc.lien_signature) complement += bouton(doc.lien_signature, 'Consulter et signer le devis', couleur)\n  + '<p style=\"font-size:12px;color:#666\">Lien personnel, valable jusqu\\'à la date de validité du devis. Vous pourrez y choisir les options proposées.</p>';\nif (doc.lien_avis) complement += bouton(doc.lien_avis, 'Laisser un avis', '#15803d');\n\nreturn [{\n  json: {\n    success: true,\n    reference: base.reference,\n    type_demande: 'envoi_document',\n    routage: null,\n    donnees_fictives: !!cfg.mode_demo,\n    resultat: { agent: 'envoi_document', document: { type: doc.type || null, numero: doc.numero, pdf_nom: doc.pdf_nom || null } },\n    envoi: {\n      destinataire,\n      objet: prefixe + (doc.objet_email || `Document ${doc.numero} – ${artisan.entreprise || ''}`),\n      corps_html: `<div style=\"font-family:Arial,sans-serif;font-size:14px;line-height:1.5\">${echap(doc.message)}${complement}</div>`\n    },\n    _contexte: { artisan, client, config: cfg, message: base.message, intervention: null, app: base.app || {} }\n  },\n  binary: { data: { data: doc.pdf_base64, mimeType: 'application/pdf', fileName: doc.pdf_nom || `${doc.numero}.pdf`, fileExtension: 'pdf' } }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3472,
+        -320
+      ],
+      "id": "71340993-22c9-43b1-ac10-cdb2d684eca7",
+      "name": "Preparer envoi document"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.envoi.destinataire }}",
+        "subject": "={{ $json.envoi.objet }}",
+        "message": "={{ $json.envoi.corps_html }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4144,
+        -320
+      ],
+      "id": "0a5d4398-f31f-4baf-b5d1-ead55a36e179",
+      "name": "Envoyer document client",
+      "webhookId": "3f15cc4d-47eb-4358-9252-be8378b293f8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XqWk8dlWk0JTUd4s",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normaliser entree",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normaliser entree": {
+      "main": [
+        [
+          {
+            "node": "Lire artisan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire artisan": {
+      "main": [
+        [
+          {
+            "node": "Lire client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire client": {
+      "main": [
+        [
+          {
+            "node": "Lire techniciens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire techniciens": {
+      "main": [
+        [
+          {
+            "node": "Assembler contexte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assembler contexte": {
+      "main": [
+        [
+          {
+            "node": "Besoin routage ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Besoin routage ?": {
+      "main": [
+        [
+          {
+            "node": "Router",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aiguillage agents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Router": {
+      "main": [
+        [
+          {
+            "node": "Parser routage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser routage": {
+      "main": [
+        [
+          {
+            "node": "Aiguillage agents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aiguillage agents": {
+      "main": [
+        [
+          {
+            "node": "AgentPriseEnCharge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AgentDevis",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AgentRapportFacture",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Communication",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lire agenda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AgentQualificationProjet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AgentDevisTravaux",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparer envoi document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire agenda": {
+      "main": [
+        [
+          {
+            "node": "Preparer planning",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparer planning": {
+      "main": [
+        [
+          {
+            "node": "AgentPlanning",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Router",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AgentPriseEnCharge",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AgentDevis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AgentRapportFacture",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Communication",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AgentPlanning",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AgentPriseEnCharge": {
+      "main": [
+        [
+          {
+            "node": "Formater reponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AgentDevis": {
+      "main": [
+        [
+          {
+            "node": "Formater reponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AgentRapportFacture": {
+      "main": [
+        [
+          {
+            "node": "Formater reponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Communication": {
+      "main": [
+        [
+          {
+            "node": "Formater reponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AgentPlanning": {
+      "main": [
+        [
+          {
+            "node": "Formater reponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formater reponse": {
+      "main": [
+        [
+          {
+            "node": "Actions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actions": {
+      "main": [
+        [
+          {
+            "node": "Generer PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generer PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email a envoyer ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Creneau propose ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparer enregistrement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generer PDF": {
+      "main": [
+        [
+          {
+            "node": "Envoyer document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer document": {
+      "main": [
+        [
+          {
+            "node": "Preparer enregistrement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email a envoyer ?": {
+      "main": [
+        [
+          {
+            "node": "Envoyer email client",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparer enregistrement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer email client": {
+      "main": [
+        [
+          {
+            "node": "Preparer enregistrement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creneau propose ?": {
+      "main": [
+        [
+          {
+            "node": "Creer evenement agenda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparer enregistrement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creer evenement agenda": {
+      "main": [
+        [
+          {
+            "node": "Preparer enregistrement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer demande": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparer enregistrement": {
+      "main": [
+        [
+          {
+            "node": "Demande de l'application ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demande de l'application ?": {
+      "main": [
+        [
+          {
+            "node": "Journaliser traitement",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enregistrer demande",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Journaliser traitement": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AgentQualificationProjet",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AgentQualificationProjet": {
+      "main": [
+        [
+          {
+            "node": "Formater reponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model7": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AgentDevisTravaux",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AgentDevisTravaux": {
+      "main": [
+        [
+          {
+            "node": "Formater reponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparer envoi document": {
+      "main": [
+        [
+          {
+            "node": "Envoyer document client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer document client": {
+      "main": [
+        [
+          {
+            "node": "Preparer enregistrement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timezone": "Europe/Paris"
+  },
+  "nodeGroups": [
+    {
+      "id": "86b48dbd-e7c5-45f8-b3fc-24360f7fb0bb",
+      "name": "1. Lecture des données",
+      "nodeIds": [
+        "2b6f050c-b75c-4a95-8b54-52a8d0737608",
+        "d676a441-7f7e-48e1-8065-194e0298bfff",
+        "7873d049-41e8-4f24-a699-4363a65f8e1a",
+        "f0ba1510-33d9-423a-863e-4f98a5f71da9",
+        "122c1091-4c0c-43fb-83f8-6c09333d1802"
+      ],
+      "description": "Normalise la demande et lit l'artisan, le client et les techniciens dans Supabase"
+    },
+    {
+      "id": "953490c1-2668-4de0-9458-d560bcc41d1b",
+      "name": "2. Routage",
+      "nodeIds": [
+        "434352ba-5d2b-4bd6-95ef-5fea51ea49c3",
+        "a6c95a52-5ee0-46cf-9a52-223406eecb16",
+        "55c5b788-b917-443b-a9d4-7dd25c622a27",
+        "fb13adcf-2507-4399-b41b-61c15c971065",
+        "c2bbbc88-7a05-43ea-a68f-d74458764d19"
+      ],
+      "description": "Classe la demande et l'envoie au bon agent"
+    },
+    {
+      "id": "66e0afe9-5025-413d-8448-5f1074228374",
+      "name": "4. Planning",
+      "nodeIds": [
+        "92e6ce04-db42-49aa-8ecf-d6b21b834df5",
+        "a6be3a32-9bb0-4285-9d2e-3618d2b2b942",
+        "87d76f38-3052-4943-8fca-0295c17213cf",
+        "88f6812b-70bd-447c-9b7e-d9ac006269a1"
+      ],
+      "description": "Lit Google Agenda et propose un créneau"
+    },
+    {
+      "id": "37f6652b-f8b9-4bd9-883f-edf4368ce6f1",
+      "name": "6. Enregistrement et réponse",
+      "nodeIds": [
+        "9e81eb20-6707-48a6-bf75-bba88ceec42b",
+        "1ea788cc-ef2f-433c-a906-19a4107624bd",
+        "562a0036-79e9-470c-be29-6a21cb95ffd1",
+        "99c0014e-ca58-4b87-8078-d964dad5a318",
+        "d8952669-6744-4b0c-9063-a482d9cd71c2"
+      ]
+    }
+  ],
+  "tags": []
+}
