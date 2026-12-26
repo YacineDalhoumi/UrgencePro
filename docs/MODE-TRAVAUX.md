@@ -198,7 +198,6 @@ Les tests de sécurité travaux vérifient notamment :
 - Relance automatique des devis sans réponse et des factures impayées (n8n planifié).
 - Export comptable (CSV ou FEC) des factures.
 - Photos : compression côté téléphone avant envoi, limite de taille par entreprise.
-- Supprimer la ligne `cle_serveur_local_test` de `app.secrets` : elle n'a servi qu'aux tests locaux.
 
 **Confort**
 - Signature du devis par SMS.
