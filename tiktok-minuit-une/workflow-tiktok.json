@@ -37,17 +37,6 @@
       ]
     },
     {
-      "parameters": {},
-      "id": "13dc6371-1b6d-4cad-8e2a-374a76a9e3ec",
-      "name": "Écrire une histoire (aperçu)",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        -460,
-        260
-      ]
-    },
-    {
       "parameters": {
         "mode": "manual",
         "assignments": {
@@ -56,6 +45,12 @@
               "id": "33d0cf1b-ac3e-4ef5-85bc-4dd2ad5ccc2a",
               "name": "MODE",
               "value": "TEST",
+              "type": "string"
+            },
+            {
+              "id": "6f3e9afc-4879-47aa-8367-4a167b0df0c3",
+              "name": "APERCU",
+              "value": "OUI",
               "type": "string"
             },
             {
@@ -346,7 +341,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Contrôles gratuits, AVANT toute dépense : réglages, nombre de vidéos, budget du jour, choix de la série.\nconst cfg = $('Configuration').first().json;\nconst lignes = $input.all().map(i => i.json).filter(l => l.video_id);\n\nconst problemes = [];\nif (!['TEST', 'AUTO'].includes(cfg.MODE)) problemes.push('MODE doit valoir TEST ou AUTO');\nif (!cfg.PROFIL_UPLOAD_POST || cfg.PROFIL_UPLOAD_POST === 'A_REMPLIR') problemes.push('PROFIL_UPLOAD_POST est à remplir');\nif (!String(cfg.EMAIL_ALERTE).includes('@')) problemes.push('EMAIL_ALERTE est à remplir');\nif (!['low', 'medium', 'high'].includes(cfg.REFLEXION_TEXTE)) problemes.push('REFLEXION_TEXTE doit valoir low, medium ou high');\nif (!['OUI', 'NON'].includes(cfg.SOUS_TITRES)) problemes.push('SOUS_TITRES doit valoir OUI ou NON');\nif (cfg.MUSIQUE_URL && !/^https?:\\/\\//.test(cfg.MUSIQUE_URL)) problemes.push('MUSIQUE_URL doit être vide ou commencer par https://');\nif (!['480p', '720p', '1080p'].includes(cfg.RESOLUTION)) problemes.push('RESOLUTION doit valoir 480p, 720p ou 1080p');\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst prixImage = tarifs.image_par_image[cfg.MODELE_IMAGE];\nconst prixVideo = tarifs.video_par_seconde[cfg.MODELE_VIDEO]?.[cfg.RESOLUTION];\nif (prixImage === undefined) problemes.push('MODELE_IMAGE absent de TARIFS : ' + cfg.MODELE_IMAGE);\nif (prixVideo === undefined) problemes.push('pas de tarif pour ' + cfg.MODELE_VIDEO + ' en ' + cfg.RESOLUTION);\nif (cfg.MODELE_VIDEO === 'grok-imagine-video-1.5' && cfg.RESOLUTION === '1080p') problemes.push('grok-imagine-video-1.5 avec voix fixes : 720p au maximum');\nif (problemes.length) throw new Error('[Configuration] ' + problemes.join(' ; '));\n\nconst maintenant = DateTime.now().setZone('Europe/Paris');\nconst jour = maintenant.toFormat('yyyy-MM-dd');\nconst duJour = lignes.filter(l => l.date_jour === jour);\n\n// Pire cas : 7 textes, 4 passages de voix, 22 plans, 70 s de vidéo.\nconst coutMax = 7 * tarifs.texte_par_scenario\n  + 4 * 1300 * tarifs.voix_par_million_de_caracteres / 1e6\n  + (1 + 22) * prixImage + 22 * tarifs.image_en_entree[cfg.MODELE_IMAGE]   // l'image envoyée est facturée aussi\n  + 22 * tarifs.image_en_entree[cfg.MODELE_VIDEO]\n  + 70 * prixVideo;\nconst depense = duJour.reduce((s, l) => s + Number(l.cout_usd || 0), 0);\nconst publiees = duJour.filter(l => l.mode === 'AUTO' && String(l.statut).startsWith('publie')).length;\n\nif (cfg.MODE === 'AUTO' && publiees >= Number(cfg.MAX_VIDEOS_PAR_JOUR)) {\n  return [{ json: { continuer: false, raison: publiees + ' vidéo(s) déjà publiée(s) aujourd\\'hui : maximum atteint.' } }];\n}\nif (depense + coutMax > Number(cfg.BUDGET_MAX_JOUR_USD)) {\n  throw new Error('[Budget] Déjà ' + depense.toFixed(2) + ' $ engagés aujourd\\'hui. Une vidéo de plus peut coûter jusqu\\'à '\n    + coutMax.toFixed(2) + ' $, ce qui dépasserait BUDGET_MAX_JOUR_USD (' + cfg.BUDGET_MAX_JOUR_USD + ' $). Rien n\\'a été dépensé.');\n}\n\n// Série la moins récente : celle qui n'a jamais servi, sinon celle dont la dernière ligne est la plus ancienne.\nconst SERIES = ['Trahison', 'Secret de famille', 'Injustice', 'Choix impossible'];\nconst triees = [...lignes].sort((a, b) => String(a.date_heure).localeCompare(String(b.date_heure)));\nconst dernier = s => triees.map(l => l.serie).lastIndexOf(s);\nconst serie = [...SERIES].sort((a, b) => dernier(a) - dernier(b))[0];\n\nreturn [{ json: {\n  continuer: true,\n  video_id: 'video-' + maintenant.toFormat('yyyyMMdd-HHmmss') + '-' + $execution.id,\n  jour, date_heure: maintenant.toFormat(\"yyyy-MM-dd'T'HH:mm:ss\"), serie, cout_max: Number(coutMax.toFixed(4)),\n  historique: triees.filter(l => l.titre).slice(-60).map(l => ({ titre: l.titre, resume: l.resume, twist: l.twist })),\n} }];"
+        "jsCode": "// Contrôles gratuits, AVANT toute dépense : réglages, nombre de vidéos, budget du jour, choix de la série.\nconst cfg = $('Configuration').first().json;\nconst lignes = $input.all().map(i => i.json).filter(l => l.video_id);\n\nconst problemes = [];\nif (!['TEST', 'AUTO'].includes(cfg.MODE)) problemes.push('MODE doit valoir TEST ou AUTO');\nif (!cfg.PROFIL_UPLOAD_POST || cfg.PROFIL_UPLOAD_POST === 'A_REMPLIR') problemes.push('PROFIL_UPLOAD_POST est à remplir');\nif (!String(cfg.EMAIL_ALERTE).includes('@')) problemes.push('EMAIL_ALERTE est à remplir');\nif (!['low', 'medium', 'high'].includes(cfg.REFLEXION_TEXTE)) problemes.push('REFLEXION_TEXTE doit valoir low, medium ou high');\nif (!['OUI', 'NON'].includes(cfg.APERCU)) problemes.push('APERCU doit valoir OUI ou NON');\nif (!['OUI', 'NON'].includes(cfg.SOUS_TITRES)) problemes.push('SOUS_TITRES doit valoir OUI ou NON');\nif (cfg.MUSIQUE_URL && !/^https?:\\/\\//.test(cfg.MUSIQUE_URL)) problemes.push('MUSIQUE_URL doit être vide ou commencer par https://');\nif (!['480p', '720p', '1080p'].includes(cfg.RESOLUTION)) problemes.push('RESOLUTION doit valoir 480p, 720p ou 1080p');\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst prixImage = tarifs.image_par_image[cfg.MODELE_IMAGE];\nconst prixVideo = tarifs.video_par_seconde[cfg.MODELE_VIDEO]?.[cfg.RESOLUTION];\nif (prixImage === undefined) problemes.push('MODELE_IMAGE absent de TARIFS : ' + cfg.MODELE_IMAGE);\nif (prixVideo === undefined) problemes.push('pas de tarif pour ' + cfg.MODELE_VIDEO + ' en ' + cfg.RESOLUTION);\nif (cfg.MODELE_VIDEO === 'grok-imagine-video-1.5' && cfg.RESOLUTION === '1080p') problemes.push('grok-imagine-video-1.5 avec voix fixes : 720p au maximum');\nif (problemes.length) throw new Error('[Configuration] ' + problemes.join(' ; '));\n\nconst maintenant = DateTime.now().setZone('Europe/Paris');\nconst jour = maintenant.toFormat('yyyy-MM-dd');\nconst duJour = lignes.filter(l => l.date_jour === jour);\n\n// Pire cas : 7 textes, 4 passages de voix, 22 plans, 70 s de vidéo.\nconst coutMax = 7 * tarifs.texte_par_scenario\n  + 4 * 1300 * tarifs.voix_par_million_de_caracteres / 1e6\n  + (1 + 22) * prixImage + 22 * tarifs.image_en_entree[cfg.MODELE_IMAGE]   // l'image envoyée est facturée aussi\n  + 22 * tarifs.image_en_entree[cfg.MODELE_VIDEO]\n  + 70 * prixVideo;\nconst depense = duJour.reduce((s, l) => s + Number(l.cout_usd || 0), 0);\nconst publiees = duJour.filter(l => l.mode === 'AUTO' && String(l.statut).startsWith('publie')).length;\n\nif (cfg.MODE === 'AUTO' && publiees >= Number(cfg.MAX_VIDEOS_PAR_JOUR)) {\n  return [{ json: { continuer: false, raison: publiees + ' vidéo(s) déjà publiée(s) aujourd\\'hui : maximum atteint.' } }];\n}\nif (depense + coutMax > Number(cfg.BUDGET_MAX_JOUR_USD)) {\n  throw new Error('[Budget] Déjà ' + depense.toFixed(2) + ' $ engagés aujourd\\'hui. Une vidéo de plus peut coûter jusqu\\'à '\n    + coutMax.toFixed(2) + ' $, ce qui dépasserait BUDGET_MAX_JOUR_USD (' + cfg.BUDGET_MAX_JOUR_USD + ' $). Rien n\\'a été dépensé.');\n}\n\n// Série la moins récente : celle qui n'a jamais servi, sinon celle dont la dernière ligne est la plus ancienne.\nconst SERIES = ['Trahison', 'Secret de famille', 'Injustice', 'Choix impossible'];\nconst triees = [...lignes].sort((a, b) => String(a.date_heure).localeCompare(String(b.date_heure)));\nconst dernier = s => triees.map(l => l.serie).lastIndexOf(s);\nconst serie = [...SERIES].sort((a, b) => dernier(a) - dernier(b))[0];\n\nreturn [{ json: {\n  continuer: true,\n  video_id: 'video-' + maintenant.toFormat('yyyyMMdd-HHmmss') + '-' + $execution.id,\n  jour, date_heure: maintenant.toFormat(\"yyyy-MM-dd'T'HH:mm:ss\"), serie, cout_max: Number(coutMax.toFixed(4)),\n  historique: triees.filter(l => l.titre).slice(-60).map(l => ({ titre: l.titre, resume: l.resume, twist: l.twist })),\n} }];"
       },
       "id": "6872426f-09e6-4aeb-8556-d7fb500a9dcd",
       "name": "Vérifier les limites",
@@ -706,7 +701,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Une vidéo payée en partie a échoué il y a moins de 20 h ? On la termine au lieu d'en écrire une nouvelle.\nconst cfg = $('Configuration').first().json;\nconst lance = n => { try { return $(n).isExecuted; } catch (e) { return false; } };\nif (lance('Écrire une histoire (aperçu)')) return [{ json: { reprise: false } }];   // aperçu : toujours une nouvelle histoire\nconst limite = Date.now() - 20 * 3600 * 1000;\nconst toutes = $input.all().map(i => i.json);\n// L'histoire lue en aperçu n'est filmée que par « Test manuel », jamais par le lancement automatique.\nconst apercus = lance('Test manuel') ? toutes.filter(l => l.statut === 'apercu').sort((a, b) => Number(b.cree_le) - Number(a.cree_le)).slice(0, 1) : [];\nconst lignes = toutes.filter(l => l.statut === 'a_reprendre' && Number(l.cree_le) > limite && Number(l.essais || 0) < 3)\n  .sort((a, b) => Number(b.cree_le) - Number(a.cree_le));\nfor (const l of [...lignes, ...apercus].sort((a, b) => Number(b.cree_le) - Number(a.cree_le))) {\n  try {\n    const e = JSON.parse(l.etat);\n    // Des clips faits avec un autre modèle ou une autre taille ne se mélangent pas.\n    if (e.scenario?.scenes?.length && e.clips?.length === e.scenario.scenes.length && e.modele === cfg.MODELE_VIDEO) return [{ json: { reprise: true, id_reprise: l.id_reprise, essais: Number(l.essais || 0), vitesse: 1, raccourci: true, mots: 0, ...e } }];\n  } catch (x) {}\n}\nreturn [{ json: { reprise: false } }];"
+        "jsCode": "// Une vidéo payée en partie a échoué il y a moins de 20 h ? On la termine au lieu d'en écrire une nouvelle.\nconst cfg = $('Configuration').first().json;\nconst lance = n => { try { return $(n).isExecuted; } catch (e) { return false; } };\nif (cfg.APERCU === 'OUI' && lance('Test manuel')) return [{ json: { reprise: false } }];   // aperçu : toujours une nouvelle histoire\nconst limite = Date.now() - 20 * 3600 * 1000;\nconst toutes = $input.all().map(i => i.json);\n// L'histoire lue en aperçu n'est filmée que par « Test manuel », quand APERCU repasse à NON, jamais par le lancement automatique.\nconst apercus = lance('Test manuel') ? toutes.filter(l => l.statut === 'apercu').sort((a, b) => Number(b.cree_le) - Number(a.cree_le)).slice(0, 1) : [];\nconst lignes = toutes.filter(l => l.statut === 'a_reprendre' && Number(l.cree_le) > limite && Number(l.essais || 0) < 3)\n  .sort((a, b) => Number(b.cree_le) - Number(a.cree_le));\nfor (const l of [...lignes, ...apercus].sort((a, b) => Number(b.cree_le) - Number(a.cree_le))) {\n  try {\n    const e = JSON.parse(l.etat);\n    // Des clips faits avec un autre modèle ou une autre taille ne se mélangent pas.\n    if (e.scenario?.scenes?.length && e.clips?.length === e.scenario.scenes.length && e.modele === cfg.MODELE_VIDEO) return [{ json: { reprise: true, id_reprise: l.id_reprise, essais: Number(l.essais || 0), vitesse: 1, raccourci: true, mots: 0, ...e } }];\n  } catch (x) {}\n}\nreturn [{ json: { reprise: false } }];"
       },
       "id": "b01d8cd5-fc39-43e1-814d-259a78629a80",
       "name": "Nouvelle histoire ou reprise ?",
@@ -1259,8 +1254,8 @@
           "combinator": "and",
           "conditions": [
             {
-              "id": "932edf33-51e5-480f-858d-0d00e2d8df37",
-              "leftValue": "={{ $('Écrire une histoire (aperçu)').isExecuted }}",
+              "id": "7798a14c-6f3a-4637-8918-5742a3863796",
+              "leftValue": "={{ $('Configuration').first().json.APERCU === 'OUI' && $('Test manuel').isExecuted }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -3851,7 +3846,7 @@
     },
     {
       "parameters": {
-        "content": "## ⚙️ À faire une seule fois\n1. **Nœud « Configuration »** : remplis `PROFIL_UPLOAD_POST` et `EMAIL_ALERTE`. Tout le reste a déjà une valeur.\n2. **Clés** : crée 2 credentials « Header Auth » nommés exactement **xAI** et **Upload-Post** (voir GUIDE.md), puis vérifie-les dans les 6 nœuds du bloc « Moteur d'appels », tout en bas.\n3. Menu **⋯ > Settings > Error Workflow** : choisis « Minuit Une - Alertes ».\n4. **Écrire une histoire (aperçu)** : écrit une histoire sans payer la vidéo. Lis-la dans « Histoire à lire ». **Test manuel** la filme ensuite et la publie en privé (`MODE` = TEST).\n5. Quand le résultat te plaît : `MODE` = **AUTO**, puis active (Publish) le workflow.",
+        "content": "## ⚙️ À faire une seule fois\n1. **Nœud « Configuration »** : remplis `PROFIL_UPLOAD_POST` et `EMAIL_ALERTE`. Tout le reste a déjà une valeur.\n2. **Clés** : crée 2 credentials « Header Auth » nommés exactement **xAI** et **Upload-Post** (voir GUIDE.md), puis vérifie-les dans les 6 nœuds du bloc « Moteur d'appels », tout en bas.\n3. Menu **⋯ > Settings > Error Workflow** : choisis « Minuit Une - Alertes ».\n4. Lance **Test manuel** avec `APERCU` = OUI : il écrit une histoire sans payer la vidéo. Lis-la dans « Histoire à lire ». Mets `APERCU` = NON et relance : il la filme et la publie en privé (`MODE` = TEST).\n5. Quand le résultat te plaît : `MODE` = **AUTO**, puis active (Publish) le workflow.",
         "width": 760,
         "height": 360,
         "color": 4
@@ -3991,17 +3986,6 @@
       ]
     },
     "Test manuel": {
-      "main": [
-        [
-          {
-            "node": "Configuration",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Écrire une histoire (aperçu)": {
       "main": [
         [
           {

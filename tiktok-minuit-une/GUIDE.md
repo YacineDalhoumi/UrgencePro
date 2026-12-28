@@ -62,6 +62,7 @@ Le reste est déjà réglé :
 |---|---|---|
 | `MODE` | `TEST` | `TEST` = vidéo privée ; `AUTO` = vidéo publique |
 | `UNIVERS` | des objets à corps humain vivent leurs drames à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
+| `APERCU` | `OUI` | `OUI` : Test manuel écrit une histoire sans la filmer. `NON` : il la filme |
 | `REFLEXION_TEXTE` | `medium` | temps de réflexion pour écrire l'histoire. Si `[Écriture du scénario]` dépasse encore le délai, mets `low` |
 | `VOIX` | `leo` | voix de la phrase d'intro seulement |
 | `SOUS_TITRES` | `OUI` | sous-titres mot par mot. `NON` pour les enlever |
@@ -95,7 +96,7 @@ n8n n'envoie **aucune alerte pour un test manuel**. L'erreur s'affiche alors à 
 
 ## 8. Tester
 
-> **Lis l'histoire avant de payer la vidéo.** Choisis **Écrire une histoire (aperçu)** au lieu de « Test manuel » : environ 0,20 $, sans image ni vidéo. Lis-la dans le nœud « Histoire à lire ». Elle te plaît ? Lance **Test manuel** : il filme exactement celle-là. Sinon, relance l'aperçu pour en avoir une autre. Le lancement automatique, lui, écrit toujours sa propre histoire.
+> **Lis l'histoire avant de payer la vidéo.** Dans « Configuration », `APERCU` vaut `OUI` : **Test manuel** écrit seulement une histoire (environ 0,20 $, sans image ni vidéo). Lis-la dans le nœud « Histoire à lire ». Elle ne te plaît pas ? Relance **Test manuel** pour en avoir une autre. Elle te plaît ? Mets `APERCU` à `NON` et relance **Test manuel** : il filme exactement celle-là. Remets ensuite `OUI`. Le lancement automatique ignore ce réglage et écrit toujours sa propre histoire.
 
 > Un test est **payant** : environ 3,50 $ chez xAI.
 
