@@ -61,6 +61,7 @@ Le reste est déjà réglé :
 | Réglage | Valeur | À savoir |
 |---|---|---|
 | `MODE` | `TEST` | `TEST` = vidéo privée ; `AUTO` = vidéo publique |
+| `UNIVERS` | les objets de la maison se réveillent à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
 | `VOIX` | `leo` | écoute les voix dans la console xAI et mets l'identifiant de ton choix |
 | `MODELE_VIDEO` | `grok-imagine-video-1.5-lite` | voir la remarque ci-dessous |
 | `MODELE_IMAGE` | `grok-imagine-image-2.0` | `grok-imagine-image` coûte moitié moins |
@@ -69,7 +70,7 @@ Le reste est déjà réglé :
 | `BUDGET_MAX_JOUR_USD` | `6` | compte aussi les tests et les échecs |
 | `TARIFS` | tarifs xAI | à modifier seulement si xAI change ses prix |
 
-> **Si tu passes à `grok-imagine-video-1.5`**, une vidéo peut coûter jusqu'à 6,43 $. Avec un budget de 6 $, le workflow refusera de démarrer. Mets `BUDGET_MAX_JOUR_USD` à **13** pour deux vidéos par jour.
+> **Si tu passes à `grok-imagine-video-1.5`**, une vidéo peut coûter jusqu'à 6,48 $. Avec un budget de 6 $, le workflow refusera de démarrer. Mets `BUDGET_MAX_JOUR_USD` à **13** pour deux vidéos par jour.
 
 ## 6. La Data Table
 
@@ -90,7 +91,7 @@ n8n n'envoie **aucune alerte pour un test manuel**. L'erreur s'affiche alors à 
 
 ## 8. Tester
 
-> Un test est **payant** : environ 1,90 $ chez xAI.
+> Un test est **payant** : environ 1,95 $ chez xAI.
 
 1. Vérifie que `MODE` vaut `TEST`.
 2. Clique sur **Execute workflow** et choisis **Test manuel**.
@@ -118,17 +119,17 @@ Tarifs lus dans la documentation officielle le 28 décembre 2026. Calcul pour 65
 |---|---|---|
 | Vidéo (`1.5-lite`) | 65 s × 0,02 $ | 1,30 $ |
 | Images (`image-2.0`) | 7 images créées + 6 images relues × 0,04 $ | 0,52 $ |
-| Histoire (`grok-4.7`) | environ 0,05 $ | 0,05 $ |
+| Histoire (`grok-4.7`) | écriture + relecture, environ 0,05 $ chacune | 0,10 $ |
 | Voix | environ 900 caractères × 15 $ / million | 0,01 $ |
-| **Total** | | **environ 1,90 $** |
+| **Total** | | **environ 1,95 $** |
 
 | | Par mois (60 vidéos) |
 |---|---|
-| xAI | environ 113 $ |
+| xAI | environ 117 $ |
 | Upload-Post Basic | 24 $ (ou 16 $ en payant à l'année) |
-| **Total** | **environ 137 $**, plus ton abonnement n8n |
+| **Total** | **environ 141 $**, plus ton abonnement n8n |
 
-- Avec `grok-imagine-video-1.5` : environ 5,80 $ par vidéo, soit environ 370 $ par mois avec Upload-Post.
+- Avec `grok-imagine-video-1.5` : environ 5,85 $ par vidéo, soit environ 375 $ par mois avec Upload-Post.
 - Le montage utilise environ 2,2 minutes FFmpeg par vidéo, soit 130 à 140 minutes par mois sur les 300 de l'offre Basic.
 - Le prix des images **envoyées** pour retouche n'est pas publié. Je l'ai supposé égal à celui d'une image créée.
 - La table note le montant réel renvoyé par xAI quand il est fourni, sinon l'estimation.
@@ -162,6 +163,7 @@ Tarifs lus dans la documentation officielle le 28 décembre 2026. Calcul pour 65
 
 ## Bon à savoir
 
+- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. Chacune est écrite, puis relue une fois pour la cohérence, et finit par une question qui divise.
 - **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 135 mots. C'est voulu : la durée passe avant.
 - **Un clip accepté puis raté par xAI** arrête la vidéo. Il n'est pas relancé, pour ne jamais payer deux fois.
 - **Mention IA** : `is_aigc=true` est toujours envoyé. Ne le retire pas.
