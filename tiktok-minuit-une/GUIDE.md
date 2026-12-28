@@ -22,7 +22,7 @@ Durée : environ 30 minutes. Aucune ligne de code à écrire.
 ## 2. Upload-Post et TikTok
 
 1. Crée ton compte sur <https://app.upload-post.com> et prends l'offre **Basic**.
-2. Menu **Manage Users** : crée un profil, par exemple `minuit-une`. **Note ce nom exact.**
+2. Menu **Manage Users** : crée un profil. **Note son identifiant exact** : si deux noms s'affichent, c'est celui écrit en petit dessous (par exemple `default`). Le grand nom n'est qu'une étiquette.
 3. Sur ce profil, clique sur la connexion TikTok et autorise l'accès.
 4. Menu **API Keys** : crée une clé. Copie-la.
 
@@ -53,7 +53,7 @@ Deux lignes à remplir :
 
 | Réglage | Quoi mettre |
 |---|---|
-| `PROFIL_UPLOAD_POST` | le nom du profil créé à l'étape 2 |
+| `PROFIL_UPLOAD_POST` | l'identifiant du profil noté à l'étape 2 (déjà réglé sur `default`) |
 | `EMAIL_ALERTE` | l'adresse qui reçoit les alertes |
 
 Le reste est déjà réglé :
@@ -156,6 +156,7 @@ Tarifs lus dans la documentation officielle le 28 décembre 2026. Calcul pour 65
 | `[Compte TikTok] Le niveau PUBLIC_TO_EVERYONE…` | ton compte TikTok est privé : passe-le en public |
 | `[Budget] …` | normal, c'est la protection. Attends demain ou augmente le budget |
 | `Coupure pendant une demande payante` | la demande n'a pas été renvoyée pour ne pas payer deux fois. Vérifie la console xAI, puis relance |
+| `REPRISE POSSIBLE sous 24 h` | ne relance pas le workflow principal. Importe `workflow-recuperation.json`, copie le texte de `REPRISE[` à `]FIN` dans le nœud « Réglages » (entre les deux accents graves), puis lance-le : la vidéo est terminée et publiée en privé, sans repayer xAI |
 | `[Suivi de publication] Pas de réponse finale` | regarde **d'abord** sur TikTok si la vidéo est en ligne |
 | L'exécution s'arrête en plein milieu sans message | ton offre n8n Cloud limite peut-être la durée d'une exécution : regarde **Settings > Timeout Workflow** et demande la limite au support n8n |
 
