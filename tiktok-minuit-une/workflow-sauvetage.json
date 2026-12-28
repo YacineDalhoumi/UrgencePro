@@ -1,0 +1,261 @@
+{
+  "name": "Minuit Une - Sauvetage",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f5c0f833-5e1b-47ac-8c28-f69705134aab",
+      "name": "Lancer le sauvetage",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bee57c84-21da-4707-8672-9576ea8e30d6",
+              "name": "1_CONTROLE_DES_DUREES",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "149e6530-d643-46df-8300-700dee92f3c5",
+              "name": "2_PREPARER_LES_CLIPS",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "a9050084-4216-4eda-8ede-f3d44cd27c77",
+              "name": "3_CONSIGNER_L_ECHEC",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "abf7ab16-f695-43a1-8474-46e3e4f66ff5",
+      "name": "COLLE ICI",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Aucun appel payant ici : on range seulement ce qui est déjà payé.\nconst j = $input.first().json;\nconst lire = (nom, cle) => { let d; try { d = JSON.parse(j[cle]); } catch (e) { throw new Error('Champ ' + cle + ' : le texte collé n\\'est pas complet. Recopie toute la sortie JSON du nœud « ' + nom + ' ».'); } return (Array.isArray(d) ? d : [d]).map(x => x.json || x); };\nconst d = lire('Contrôle des durées', '1_CONTROLE_DES_DUREES').find(x => x.suite === 'ok');\nif (!d?.scenario?.scenes || !d.clips) throw new Error('Champ 1 : je ne trouve pas l\\'histoire. Prends la sortie du nœud « Contrôle des durées ».');\nconst clips = lire('Préparer les clips', '2_PREPARER_LES_CLIPS').filter(x => x.corps?.image?.url);\nif (clips.length !== d.scenario.scenes.length) throw new Error('Champ 2 : ' + clips.length + ' image(s) trouvée(s) pour ' + d.scenario.scenes.length + ' plans. Prends toute la sortie du nœud « Préparer les clips ».');\nconst images = {}, ids = {};\nfor (const c of clips) images[c.contexte.index] = c.corps.image.url;\nfor (const m of String(j['3_CONSIGNER_L_ECHEC']).matchAll(/sc[èe]ne (\\d+) = ([0-9a-zA-Z-]{4,})/g)) ids[Number(m[1]) - 1] = m[2];\nif (!Object.keys(ids).length) throw new Error('Champ 3 : aucun clip trouvé. Prends la sortie du nœud « Consigner l\\'échec ».');\nreturn [{ json: { resume: Object.keys(images).length + ' images et ' + Object.keys(ids).length + ' clips sauvés sur ' + d.clips.length, id_reprise: 'sauvetage-' + Date.now(), cree_le: String(Date.now()), statut: 'a_reprendre', essais: 0,\n  etat: JSON.stringify({ scenario: d.scenario, clips: d.clips, vitesse: d.vitesse || 1, modele: clips[0].corps.model, reference: images[0], images, ids }) } }];"
+      },
+      "id": "3eaae857-5913-4430-8e39-9ff2ba9f3172",
+      "name": "Vérifier les données",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "minuit_une_reprises",
+        "columns": {
+          "column": [
+            {
+              "name": "id_reprise",
+              "type": "string"
+            },
+            {
+              "name": "cree_le",
+              "type": "string"
+            },
+            {
+              "name": "statut",
+              "type": "string"
+            },
+            {
+              "name": "essais",
+              "type": "number"
+            },
+            {
+              "name": "etat",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "b726a615-74ff-4b0b-8dbd-1a7d7e84c826",
+      "name": "Créer la table des reprises",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "minuit_une_reprises"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_reprise": "={{ $('Vérifier les données').first().json.id_reprise }}",
+            "cree_le": "={{ $('Vérifier les données').first().json.cree_le }}",
+            "statut": "={{ $('Vérifier les données').first().json.statut }}",
+            "essais": "={{ $('Vérifier les données').first().json.essais }}",
+            "etat": "={{ $('Vérifier les données').first().json.etat }}"
+          },
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "schema": [
+            {
+              "id": "id_reprise",
+              "displayName": "id_reprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "cree_le",
+              "displayName": "cree_le",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "essais",
+              "displayName": "essais",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "etat",
+              "displayName": "etat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1afd74a9-f884-4598-8c27-e7a0972eec13",
+      "name": "Garder ce qui est payé",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 900,
+        "height": 200,
+        "color": 4,
+        "content": "## Sauver une vidéo déjà payée en partie\nDans l'exécution en échec, copie la sortie **JSON** de 3 nœuds et colle-la dans « COLLE ICI » : **Contrôle des durées**, **Préparer les clips**, **Consigner l'échec**.\nExécute ce workflow, puis lance « Test manuel » dans le nouveau workflow principal : il finira la vidéo sans repayer ce qui existe."
+      },
+      "id": "99d20f68-3180-4c89-860a-db03854039bc",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ]
+    }
+  ],
+  "connections": {
+    "Lancer le sauvetage": {
+      "main": [
+        [
+          {
+            "node": "COLLE ICI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "COLLE ICI": {
+      "main": [
+        [
+          {
+            "node": "Vérifier les données",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérifier les données": {
+      "main": [
+        [
+          {
+            "node": "Créer la table des reprises",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer la table des reprises": {
+      "main": [
+        [
+          {
+            "node": "Garder ce qui est payé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "active": false
+}

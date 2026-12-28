@@ -161,7 +161,9 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 | `[Essai du montage] …` | rien n'est payé. Si ça recommence, mets `SOUS_TITRES` à `NON` et relance |
 | `[Budget] …` | normal, c'est la protection. Attends demain ou augmente le budget |
 | `Coupure pendant une demande payante` | la demande n'a pas été renvoyée pour ne pas payer deux fois. Vérifie la console xAI, puis relance |
-| `REPRISE POSSIBLE sous 24 h` | ne relance pas le workflow principal. Importe `workflow-recuperation.json`, copie le texte de `REPRISE[` à `]FIN` dans le nœud « Réglages » (entre les deux accents graves), puis lance-le : la vidéo est terminée et publiée en privé, sans repayer xAI |
+| `REPRISE POSSIBLE pendant 20 h` | corrige le problème, puis relance simplement le workflow principal : il termine la même vidéo avec les images et les clips déjà payés (3 reprises au plus). Fais-le vite : xAI n'indique pas combien de temps il garde les fichiers |
+| `Solde xAI trop bas` | recharge ton compte sur console.x.ai, puis relance : la vidéo reprend où elle s'est arrêtée |
+| Échec avec une **ancienne** version du workflow | `workflow-sauvetage.json` récupère les images et les clips déjà payés : les étapes sont dans sa note |
 | `[Suivi de publication] Pas de réponse finale` | regarde **d'abord** sur TikTok si la vidéo est en ligne |
 | L'exécution s'arrête en plein milieu sans message | ton offre n8n Cloud limite peut-être la durée d'une exécution : regarde **Settings > Timeout Workflow** et demande la limite au support n8n |
 
@@ -170,6 +172,7 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 - **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. Chacune est jouée en 18 à 22 plans de 2 à 4 secondes, dialogues et action, relue une fois pour la cohérence, et finit par une question qui divise.
 - **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.7) dans le nœud « Contrôle des durées ».
 - **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 75 mots. C'est voulu : la durée passe avant.
-- **Un clip accepté puis raté par xAI** arrête la vidéo. Il n'est pas relancé, pour ne jamais payer deux fois.
+- **Un clip accepté puis raté par xAI** arrête la vidéo. À la relance suivante, seul ce clip est refait (et repayé).
+- **Après un échec**, la relance automatique du créneau suivant termine d'abord la vidéo en attente.
 - **Mention IA** : `is_aigc=true` est toujours envoyé. Ne le retire pas.
 - **Rémunération TikTok** : le Creator Rewards Program demanderait 18 ans, 10 000 abonnés, 100 000 vues sur 30 jours et des vidéos originales de plus d'une minute. Selon un article tiers, TikTok en **exclurait les contenus entièrement générés par IA**. Je n'ai pas pu le confirmer sur le site de TikTok : vérifie-le dans l'application avant de compter sur ce revenu.
