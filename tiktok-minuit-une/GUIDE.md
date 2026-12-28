@@ -62,15 +62,15 @@ Le reste est déjà réglé :
 |---|---|---|
 | `MODE` | `TEST` | `TEST` = vidéo privée ; `AUTO` = vidéo publique |
 | `UNIVERS` | les objets de la maison se réveillent à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
-| `VOIX` | `leo` | écoute les voix dans la console xAI et mets l'identifiant de ton choix |
+| `VOIX` | `leo` | voix du narrateur seulement |
 | `MODELE_VIDEO` | `grok-imagine-video-1.5-lite` | voir la remarque ci-dessous |
 | `MODELE_IMAGE` | `grok-imagine-image-2.0` | `grok-imagine-image` coûte moitié moins |
 | `RESOLUTION` | `720p` | |
 | `MAX_VIDEOS_PAR_JOUR` | `2` | compte les vidéos publiées en mode AUTO |
-| `BUDGET_MAX_JOUR_USD` | `6` | compte aussi les tests et les échecs |
+| `BUDGET_MAX_JOUR_USD` | `7` | compte aussi les tests et les échecs |
 | `TARIFS` | tarifs xAI | à modifier seulement si xAI change ses prix |
 
-> **Si tu passes à `grok-imagine-video-1.5`**, une vidéo peut coûter jusqu'à 6,48 $. Avec un budget de 6 $, le workflow refusera de démarrer. Mets `BUDGET_MAX_JOUR_USD` à **13** pour deux vidéos par jour.
+> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 9,90 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **22** pour deux vidéos par jour.
 
 ## 6. La Data Table
 
@@ -91,7 +91,7 @@ n8n n'envoie **aucune alerte pour un test manuel**. L'erreur s'affiche alors à 
 
 ## 8. Tester
 
-> Un test est **payant** : environ 1,95 $ chez xAI.
+> Un test est **payant** : environ 2,85 $ chez xAI.
 
 1. Vérifie que `MODE` vaut `TEST`.
 2. Clique sur **Execute workflow** et choisis **Test manuel**.
@@ -113,25 +113,24 @@ Pour tout arrêter : désactive le workflow.
 
 ## Combien ça coûte
 
-Tarifs lus dans la documentation officielle le 28 décembre 2026. Calcul pour 65 secondes et 6 scènes.
+Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul pour 64 secondes et 13 plans, en 720p.
 
 | Poste | Calcul | Coût par vidéo |
 |---|---|---|
-| Vidéo (`1.5-lite`) | 65 s × 0,02 $ | 1,30 $ |
-| Images (`image-2.0`) | 7 images créées + 6 images relues × 0,04 $ | 0,52 $ |
+| Vidéo (`1.5-lite`) | 64 s × 0,03 $ + 13 images envoyées × 0,01 $ | 2,05 $ |
+| Images (`image-2.0`) | 14 images créées × 0,04 $ + 13 envoyées × 0,01 $ | 0,69 $ |
 | Histoire (`grok-4.7`) | écriture + relecture, environ 0,05 $ chacune | 0,10 $ |
-| Voix | environ 900 caractères × 15 $ / million | 0,01 $ |
-| **Total** | | **environ 1,95 $** |
+| Voix du narrateur | 15 $ / million de caractères | 0,01 $ |
+| **Total** | | **environ 2,85 $** |
 
-| | Par mois (60 vidéos) |
-|---|---|
-| xAI | environ 117 $ |
-| Upload-Post Basic | 24 $ (ou 16 $ en payant à l'année) |
-| **Total** | **environ 141 $**, plus ton abonnement n8n |
+| Par mois (60 vidéos) | `1.5-lite` | `1.5` (voix fixes) |
+|---|---|---|
+| xAI | environ 171 $ | environ 594 $ |
+| Upload-Post Basic | 24 $ | 24 $ |
+| **Total**, plus ton abonnement n8n | **environ 195 $** | **environ 618 $** |
 
-- Avec `grok-imagine-video-1.5` : environ 5,85 $ par vidéo, soit environ 375 $ par mois avec Upload-Post.
+- La page générale des prix affiche 0,02 $ et 0,08 $ par seconde : c'est le tarif 480p. En 720p, c'est 0,03 $ et 0,14 $.
 - Le montage utilise environ 2,2 minutes FFmpeg par vidéo, soit 130 à 140 minutes par mois sur les 300 de l'offre Basic.
-- Le prix des images **envoyées** pour retouche n'est pas publié. Je l'ai supposé égal à celui d'une image créée.
 - La table note le montant réel renvoyé par xAI quand il est fourni, sinon l'estimation.
 
 ---
@@ -163,8 +162,9 @@ Tarifs lus dans la documentation officielle le 28 décembre 2026. Calcul pour 65
 
 ## Bon à savoir
 
-- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. Chacune est écrite, puis relue une fois pour la cohérence, et finit par une question qui divise.
-- **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 135 mots. C'est voulu : la durée passe avant.
+- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. Chacune est jouée en 11 à 14 plans, surtout en dialogues, relue une fois pour la cohérence, et finit par une question qui divise.
+- **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.6) dans le nœud « Contrôle des durées ».
+- **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 95 mots. C'est voulu : la durée passe avant.
 - **Un clip accepté puis raté par xAI** arrête la vidéo. Il n'est pas relancé, pour ne jamais payer deux fois.
 - **Mention IA** : `is_aigc=true` est toujours envoyé. Ne le retire pas.
 - **Rémunération TikTok** : le Creator Rewards Program demanderait 18 ans, 10 000 abonnés, 100 000 vues sur 30 jours et des vidéos originales de plus d'une minute. Selon un article tiers, TikTok en **exclurait les contenus entièrement générés par IA**. Je n'ai pas pu le confirmer sur le site de TikTok : vérifie-le dans l'application avant de compter sur ce revenu.
