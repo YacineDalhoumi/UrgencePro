@@ -61,13 +61,15 @@ Le reste est déjà réglé :
 | Réglage | Valeur | À savoir |
 |---|---|---|
 | `MODE` | `TEST` | `TEST` = vidéo privée ; `AUTO` = vidéo publique |
-| `UNIVERS` | des objets à corps humain vivent leurs drames à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
+| `PHRASE_INTRO` | vide | vide = la vidéo démarre tout de suite dans l'action (conseillé). Sinon, une phrase dite par un narrateur au début |
+| `UNIVERS` | des gourmandises à visage humain (pop-corn, caramel, camembert…) vivent des histoires folles à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
 | `APERCU` | `OUI` | `OUI` : Test manuel écrit une histoire sans la filmer. `NON` : il la filme |
 | `REFLEXION_TEXTE` | `medium` | temps de réflexion pour écrire l'histoire. Si `[Écriture du scénario]` dépasse encore le délai, mets `low` |
-| `VOIX` | `leo` | voix de la phrase d'intro seulement |
+| `VOIX` | `leo` | voix de `PHRASE_INTRO`, si tu en mets une |
 | `SOUS_TITRES` | `OUI` | sous-titres mot par mot. `NON` pour les enlever |
-| `MUSIQUE_URL` | vide | lien direct `https://….mp3` d'une musique que tu as le droit d'utiliser. Elle tourne en boucle : prends un extrait d'une minute au plus, car Upload-Post compte la durée du fichier le plus long |
-| `VOLUME_MUSIQUE` | `0.15` | de 0.05 (discret) à 0.30 (fort) |
+| `MUSIQUE` | `OUI` | une petite musique composée pour toi est déjà dans le workflow, sans droits à payer. `NON` pour l'enlever |
+| `MUSIQUE_URL` | vide | pour utiliser une autre musique : lien direct `https://….mp3` d'une musique que tu as le droit d'utiliser. Elle tourne en boucle : prends un extrait d'une minute au plus, car Upload-Post compte la durée du fichier le plus long |
+| `VOLUME_MUSIQUE` | `0.3` | de 0.1 (discret) à 0.5 (fort) |
 | `MODELE_VIDEO` | `grok-imagine-video-1.5-lite` | voir la remarque ci-dessous |
 | `MODELE_IMAGE` | `grok-imagine-image-2.0` | `grok-imagine-image` coûte moitié moins |
 | `RESOLUTION` | `720p` | |
@@ -174,9 +176,9 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 
 ## Bon à savoir
 
-- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. L'histoire et les dialogues sont écrits d'abord, sans penser aux images. Un « spectateur » qui n'a pas le résumé dit ce qu'il n'a pas compris, puis l'histoire est réécrite, et seulement après découpée en 20 à 23 plans courts, dans deux lieux. Elle finit par une question qui divise.
-- **Contrôle visuel** : avant de payer la vidéo, chaque image est comparée à la fiche des personnages. Une tête ratée (visage humain, cheveux…) est refaite une fois. Si le contrôle ne répond pas, la vidéo continue sans lui.
-- **Têtes des personnages** : seulement des objets pleins et opaques. Avec du verre ou une ampoule, le modèle dessine un visage humain à l'intérieur.
+- **Les histoires** suivent 4 séries en alternance : Défi fou, Arnaque, Revanche, Double vie. Une idée absurde qui tient en une phrase, un héros avec un but chiffré, un rival arrogant, puis un lieu spectaculaire. L'histoire et les dialogues sont écrits d'abord, sans penser aux images. Un « spectateur » qui n'a pas le résumé dit ce qu'il n'a pas compris, puis l'histoire est réécrite, et seulement après découpée en 19 à 22 plans courts, dans deux lieux. Elle finit par une chute. La question pour les commentaires est dans la légende.
+- **Contrôle visuel** : avant de payer la vidéo, chaque image est comparée à la fiche des personnages. Un personnage raté (mauvaise couleur, ornement oublié, visage coupé…) est refait une fois. Si le contrôle ne répond pas, la vidéo continue sans lui.
+- **Personnages** : un vrai visage humain expressif, la peau couleur de la gourmandise et un morceau de celle-ci sur la tête. Un seul personnage par plan, en gros plan : c'est plus lisible et le modèle se trompe moins.
 - **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.7) dans le nœud « Contrôle des durées ».
 - **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 70 mots. C'est voulu : la durée passe avant.
 - **Un clip accepté puis raté par xAI** arrête la vidéo. À la relance suivante, seul ce clip est refait (et repayé).
