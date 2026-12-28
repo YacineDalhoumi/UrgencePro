@@ -62,13 +62,13 @@
             {
               "id": "b9722175-e114-4e7e-8019-36e57063bda7",
               "name": "UNIVERS",
-              "value": "Chaque nuit, à minuit une, les objets de la maison se réveillent. Ils ont un visage, une famille, des amis, des rivaux et des secrets. Ils vivent entre eux de vrais drames d'humains, dans une cuisine, un salon, un grenier, un garage ou un sac à main. Au lever du jour, ils doivent être revenus à leur place, immobiles. Les humains ne savent rien et ne sont jamais montrés de face.",
+              "value": "À minuit une, les objets de la maison prennent vie. Ils ont un corps humain, des vêtements et un métier ; seule leur tête reste un objet (cafetière, ampoule, réveil, cadenas, vieux téléphone, peluche, bougie…). Ils mènent une vraie vie d'humains dans leur ville : marché, immeuble, hôpital, restaurant, école, bureau, gare. Ils ont une famille, des dettes, des rivaux et des secrets. Au lever du jour, tout s'arrête.",
               "type": "string"
             },
             {
               "id": "6862eaad-9b0a-4c09-86eb-8a7745b75512",
               "name": "STYLE_VISUEL",
-              "value": "cinematic 3D animation, everyday household objects as living characters with big expressive eyes, tiny scale inside a real human home, original character design, night-time atmosphere, moonlight and warm practical lights, deep blue and amber palette, volumetric light, shallow depth of field, highly detailed, vertical 9:16 composition",
+              "value": "big-budget cinematic 3D animated feature film look, characters with human bodies and clothes whose heads are everyday objects with huge expressive eyes, thick eyebrows and wide mouths, original character design, vivid saturated colors, dramatic colored lighting at night or golden hour, glowing shop lights, rich detailed background, shallow depth of field, detailed textures, vertical 9:16 composition",
               "type": "string"
             },
             {
@@ -102,6 +102,24 @@
               "type": "string"
             },
             {
+              "id": "efc3e0f7-214a-402f-8c65-0245fe58a44e",
+              "name": "SOUS_TITRES",
+              "value": "OUI",
+              "type": "string"
+            },
+            {
+              "id": "1110cea3-4c54-4ce8-80ec-861222cf152d",
+              "name": "MUSIQUE_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "1d917e42-e249-4c07-8364-41d5c1eb9cd3",
+              "name": "VOLUME_MUSIQUE",
+              "value": 0.15,
+              "type": "number"
+            },
+            {
               "id": "ad38dd27-b910-4799-8e56-0dd2ace08674",
               "name": "PROFIL_UPLOAD_POST",
               "value": "default",
@@ -122,7 +140,7 @@
             {
               "id": "3c24d253-a3e0-417e-8b7f-cc8162a58832",
               "name": "BUDGET_MAX_JOUR_USD",
-              "value": 7,
+              "value": 8,
               "type": "number"
             },
             {
@@ -146,7 +164,7 @@
             {
               "id": "a847a780-84c2-4e33-865b-7976801c093d",
               "name": "TARIFS",
-              "value": "{\"texte_par_scenario\":0.05,\"voix_par_million_de_caracteres\":15,\"image_par_image\":{\"grok-imagine-image\":0.02,\"grok-imagine-image-2.0\":0.04},\"image_en_entree\":{\"grok-imagine-image\":0.002,\"grok-imagine-image-2.0\":0.01,\"grok-imagine-video-1.5-lite\":0.01,\"grok-imagine-video-1.5\":0.01},\"video_par_seconde\":{\"grok-imagine-video-1.5-lite\":{\"480p\":0.02,\"720p\":0.03,\"1080p\":0.14},\"grok-imagine-video-1.5\":{\"480p\":0.08,\"720p\":0.14,\"1080p\":0.25}}}",
+              "value": "{\"texte_par_scenario\":0.05,\"transcription_par_heure\":0.1,\"voix_par_million_de_caracteres\":15,\"image_par_image\":{\"grok-imagine-image\":0.02,\"grok-imagine-image-2.0\":0.04},\"image_en_entree\":{\"grok-imagine-image\":0.002,\"grok-imagine-image-2.0\":0.01,\"grok-imagine-video-1.5-lite\":0.01,\"grok-imagine-video-1.5\":0.01},\"video_par_seconde\":{\"grok-imagine-video-1.5-lite\":{\"480p\":0.02,\"720p\":0.03,\"1080p\":0.14},\"grok-imagine-video-1.5\":{\"480p\":0.08,\"720p\":0.14,\"1080p\":0.25}}}",
               "type": "object"
             }
           ]
@@ -305,7 +323,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Contrôles gratuits, AVANT toute dépense : réglages, nombre de vidéos, budget du jour, choix de la série.\nconst cfg = $('Configuration').first().json;\nconst lignes = $input.all().map(i => i.json).filter(l => l.video_id);\n\nconst problemes = [];\nif (!['TEST', 'AUTO'].includes(cfg.MODE)) problemes.push('MODE doit valoir TEST ou AUTO');\nif (!cfg.PROFIL_UPLOAD_POST || cfg.PROFIL_UPLOAD_POST === 'A_REMPLIR') problemes.push('PROFIL_UPLOAD_POST est à remplir');\nif (!String(cfg.EMAIL_ALERTE).includes('@')) problemes.push('EMAIL_ALERTE est à remplir');\nif (!['480p', '720p', '1080p'].includes(cfg.RESOLUTION)) problemes.push('RESOLUTION doit valoir 480p, 720p ou 1080p');\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst prixImage = tarifs.image_par_image[cfg.MODELE_IMAGE];\nconst prixVideo = tarifs.video_par_seconde[cfg.MODELE_VIDEO]?.[cfg.RESOLUTION];\nif (prixImage === undefined) problemes.push('MODELE_IMAGE absent de TARIFS : ' + cfg.MODELE_IMAGE);\nif (prixVideo === undefined) problemes.push('pas de tarif pour ' + cfg.MODELE_VIDEO + ' en ' + cfg.RESOLUTION);\nif (cfg.MODELE_VIDEO === 'grok-imagine-video-1.5' && cfg.RESOLUTION === '1080p') problemes.push('grok-imagine-video-1.5 avec voix fixes : 720p au maximum');\nif (problemes.length) throw new Error('[Configuration] ' + problemes.join(' ; '));\n\nconst maintenant = DateTime.now().setZone('Europe/Paris');\nconst jour = maintenant.toFormat('yyyy-MM-dd');\nconst duJour = lignes.filter(l => l.date_jour === jour);\n\n// Pire cas : 4 textes, 4 passages de voix, 14 plans, 70 s de vidéo.\nconst coutMax = 4 * tarifs.texte_par_scenario\n  + 4 * 1300 * tarifs.voix_par_million_de_caracteres / 1e6\n  + (1 + 14) * prixImage + 14 * tarifs.image_en_entree[cfg.MODELE_IMAGE]   // l'image envoyée est facturée aussi\n  + 14 * tarifs.image_en_entree[cfg.MODELE_VIDEO]\n  + 70 * prixVideo;\nconst depense = duJour.reduce((s, l) => s + Number(l.cout_usd || 0), 0);\nconst publiees = duJour.filter(l => l.mode === 'AUTO' && String(l.statut).startsWith('publie')).length;\n\nif (cfg.MODE === 'AUTO' && publiees >= Number(cfg.MAX_VIDEOS_PAR_JOUR)) {\n  return [{ json: { continuer: false, raison: publiees + ' vidéo(s) déjà publiée(s) aujourd\\'hui : maximum atteint.' } }];\n}\nif (depense + coutMax > Number(cfg.BUDGET_MAX_JOUR_USD)) {\n  throw new Error('[Budget] Déjà ' + depense.toFixed(2) + ' $ engagés aujourd\\'hui. Une vidéo de plus peut coûter jusqu\\'à '\n    + coutMax.toFixed(2) + ' $, ce qui dépasserait BUDGET_MAX_JOUR_USD (' + cfg.BUDGET_MAX_JOUR_USD + ' $). Rien n\\'a été dépensé.');\n}\n\n// Série la moins récente : celle qui n'a jamais servi, sinon celle dont la dernière ligne est la plus ancienne.\nconst SERIES = ['Trahison', 'Secret de famille', 'Injustice', 'Choix impossible'];\nconst triees = [...lignes].sort((a, b) => String(a.date_heure).localeCompare(String(b.date_heure)));\nconst dernier = s => triees.map(l => l.serie).lastIndexOf(s);\nconst serie = [...SERIES].sort((a, b) => dernier(a) - dernier(b))[0];\n\nreturn [{ json: {\n  continuer: true,\n  video_id: 'video-' + maintenant.toFormat('yyyyMMdd-HHmmss') + '-' + $execution.id,\n  jour, date_heure: maintenant.toFormat(\"yyyy-MM-dd'T'HH:mm:ss\"), serie, cout_max: Number(coutMax.toFixed(4)),\n  historique: triees.filter(l => l.titre).slice(-60).map(l => ({ titre: l.titre, resume: l.resume, twist: l.twist })),\n} }];"
+        "jsCode": "// Contrôles gratuits, AVANT toute dépense : réglages, nombre de vidéos, budget du jour, choix de la série.\nconst cfg = $('Configuration').first().json;\nconst lignes = $input.all().map(i => i.json).filter(l => l.video_id);\n\nconst problemes = [];\nif (!['TEST', 'AUTO'].includes(cfg.MODE)) problemes.push('MODE doit valoir TEST ou AUTO');\nif (!cfg.PROFIL_UPLOAD_POST || cfg.PROFIL_UPLOAD_POST === 'A_REMPLIR') problemes.push('PROFIL_UPLOAD_POST est à remplir');\nif (!String(cfg.EMAIL_ALERTE).includes('@')) problemes.push('EMAIL_ALERTE est à remplir');\nif (!['OUI', 'NON'].includes(cfg.SOUS_TITRES)) problemes.push('SOUS_TITRES doit valoir OUI ou NON');\nif (cfg.MUSIQUE_URL && !/^https?:\\/\\//.test(cfg.MUSIQUE_URL)) problemes.push('MUSIQUE_URL doit être vide ou commencer par https://');\nif (!['480p', '720p', '1080p'].includes(cfg.RESOLUTION)) problemes.push('RESOLUTION doit valoir 480p, 720p ou 1080p');\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst prixImage = tarifs.image_par_image[cfg.MODELE_IMAGE];\nconst prixVideo = tarifs.video_par_seconde[cfg.MODELE_VIDEO]?.[cfg.RESOLUTION];\nif (prixImage === undefined) problemes.push('MODELE_IMAGE absent de TARIFS : ' + cfg.MODELE_IMAGE);\nif (prixVideo === undefined) problemes.push('pas de tarif pour ' + cfg.MODELE_VIDEO + ' en ' + cfg.RESOLUTION);\nif (cfg.MODELE_VIDEO === 'grok-imagine-video-1.5' && cfg.RESOLUTION === '1080p') problemes.push('grok-imagine-video-1.5 avec voix fixes : 720p au maximum');\nif (problemes.length) throw new Error('[Configuration] ' + problemes.join(' ; '));\n\nconst maintenant = DateTime.now().setZone('Europe/Paris');\nconst jour = maintenant.toFormat('yyyy-MM-dd');\nconst duJour = lignes.filter(l => l.date_jour === jour);\n\n// Pire cas : 4 textes, 4 passages de voix, 22 plans, 70 s de vidéo.\nconst coutMax = 4 * tarifs.texte_par_scenario\n  + 4 * 1300 * tarifs.voix_par_million_de_caracteres / 1e6\n  + (1 + 22) * prixImage + 22 * tarifs.image_en_entree[cfg.MODELE_IMAGE]   // l'image envoyée est facturée aussi\n  + 22 * tarifs.image_en_entree[cfg.MODELE_VIDEO]\n  + 70 * prixVideo;\nconst depense = duJour.reduce((s, l) => s + Number(l.cout_usd || 0), 0);\nconst publiees = duJour.filter(l => l.mode === 'AUTO' && String(l.statut).startsWith('publie')).length;\n\nif (cfg.MODE === 'AUTO' && publiees >= Number(cfg.MAX_VIDEOS_PAR_JOUR)) {\n  return [{ json: { continuer: false, raison: publiees + ' vidéo(s) déjà publiée(s) aujourd\\'hui : maximum atteint.' } }];\n}\nif (depense + coutMax > Number(cfg.BUDGET_MAX_JOUR_USD)) {\n  throw new Error('[Budget] Déjà ' + depense.toFixed(2) + ' $ engagés aujourd\\'hui. Une vidéo de plus peut coûter jusqu\\'à '\n    + coutMax.toFixed(2) + ' $, ce qui dépasserait BUDGET_MAX_JOUR_USD (' + cfg.BUDGET_MAX_JOUR_USD + ' $). Rien n\\'a été dépensé.');\n}\n\n// Série la moins récente : celle qui n'a jamais servi, sinon celle dont la dernière ligne est la plus ancienne.\nconst SERIES = ['Trahison', 'Secret de famille', 'Injustice', 'Choix impossible'];\nconst triees = [...lignes].sort((a, b) => String(a.date_heure).localeCompare(String(b.date_heure)));\nconst dernier = s => triees.map(l => l.serie).lastIndexOf(s);\nconst serie = [...SERIES].sort((a, b) => dernier(a) - dernier(b))[0];\n\nreturn [{ json: {\n  continuer: true,\n  video_id: 'video-' + maintenant.toFormat('yyyyMMdd-HHmmss') + '-' + $execution.id,\n  jour, date_heure: maintenant.toFormat(\"yyyy-MM-dd'T'HH:mm:ss\"), serie, cout_max: Number(coutMax.toFixed(4)),\n  historique: triees.filter(l => l.titre).slice(-60).map(l => ({ titre: l.titre, resume: l.resume, twist: l.twist })),\n} }];"
       },
       "id": "6872426f-09e6-4aeb-8556-d7fb500a9dcd",
       "name": "Vérifier les limites",
@@ -446,7 +464,160 @@
     },
     {
       "parameters": {
-        "jsCode": "// Première écriture, correction (1 fois), relecture (1 fois) ou raccourcissement (1 fois), selon ce qui arrive en entrée.\nconst cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst demande = $input.first().json;\nconst nature = { corriger: 'correction', relire: 'relecture', raccourcir: 'raccourci' }[demande.suite] || 'initial';\n\nconst SERIES = {\n  'Trahison': 'quelqu\\'un découvre que la personne en qui il avait le plus confiance lui ment. Le twist montre que le mensonge avait une raison qui divise.',\n  'Secret de famille': 'un secret gardé depuis des années refait surface dans une famille d\\'objets. Le twist change la place de chacun.',\n  'Injustice': 'un personnage est accusé, remplacé ou rejeté à tort. Le twist retourne le jugement du spectateur sur le coupable.',\n  'Choix impossible': 'un personnage ne peut sauver qu\\'une chose ou qu\\'un proche. Le twist révèle le vrai prix de son choix.',\n};\n\nconst systeme = `Tu es scénariste de mini-drames dialogués pour « ${cfg.NOM_CHAINE} », chaîne TikTok française en animation 3D.\nUNIVERS DE LA CHAÎNE\n${cfg.UNIVERS}\nOBJECTIF : une histoire que l'on comprend du premier coup, que l'on regarde jusqu'à la fin, et dont on débat en commentaire.\nCOHÉRENCE (le plus important)\n- Une seule intrigue, un seul lieu principal, une seule nuit, 2 ou 3 personnages. Un personnage principal que l'on suit du début à la fin.\n- Remplis d'abord « intrigue » : ce que veut le personnage principal, ce qui l'en empêche, le secret, l'indice, le dilemme. Écris ensuite les scènes à partir de là.\n- Chaque plan (scenes[]) est la conséquence directe de la précédente : on doit pouvoir les relier par « donc » ou « mais », jamais par « et puis ».\n- Les personnages sont présentés par leur nom et leur lien (« Moka, sa meilleure amie ») dès leur première apparition. Aucun personnage ni objet important ne surgit à la fin.\n- Le drame naît de la nature de l'objet : son usage, son usure, sa peur d'être jeté, remplacé, oublié ou prêté. Ses sentiments, eux, sont ceux d'un humain.\n- Le ton est totalement sérieux, comme un grand feuilleton. C'est le contraste avec des objets qui fait sourire : pas de blague, pas de jeu de mots.\n- L'image montre exactement ce qui se dit ou se passe au même moment.\nRYTHME ET DIALOGUES\n- 11 à 14 plans très courts. Un plan = une image + UNE seule réplique. Chaque plan change de cadrage : gros plan, réaction, contre-champ, plan large, plongée, détail.\n- L'histoire est JOUÉE par les personnages, pas racontée. Au moins 7 plans sont de type « dialogue », et au moins deux personnages parlent.\n- type « dialogue » : le personnage nommé dans « personnage » dit « texte » à voix haute. 4 à 14 mots, langage parlé, vif, chargé d'émotion. Les répliques se répondent : question, mensonge, accusation, aveu.\n- type « voix_off » : le narrateur. 4 plans au maximum, 18 mots au maximum, seulement pour situer ou faire un saut dans le temps. « personnage » reste vide.\n- Un personnage n'explique jamais ce que l'autre sait déjà. Pas de tirade.\nDÉROULÉ\n- Plan 1 (voix_off) : l'intro et l'accroche. Plan 2 : le conflit éclate déjà, en dialogue.\n- Plans du milieu : il découvre, il accuse, il se trompe, la situation empire à chaque plan. L'indice du twist est visible.\n- Fin : le twist, logique et annoncé par l'indice, puis le dernier plan pose UNE question courte au spectateur, de préférence par un personnage qui regarde la caméra (« Et toi, tu lui aurais pardonné ? »).\n- Cette question oppose deux camps défendables : chacun des deux personnages a une bonne raison. Jamais de réponse évidente.\nCONTENU\n- Histoire 100 % originale. Aucun personnage existant, aucune marque, aucune célébrité, aucune personne réelle, aucun lieu privé identifiable. N'imite pas les vidéos de fruits ni une émission connue.\n- Tout public : pas de violence montrée, de sang, de sexualité, de drogue, d'automutilation, de haine, de politique ni de religion. Aucun cliché sexiste, raciste ou moqueur sur le physique.\n- Personnages nouveaux, créés pour cette histoire.\nTEXTE (français oral)\n- Le texte du plan 1 commence exactement par : « ${cfg.PHRASE_INTRO} »\n- La phrase qui suit est l'accroche : 8 mots au maximum, un enjeu concret et immédiat, compréhensible sans contexte.\n- Entre 95 et 135 mots AU TOTAL, intro et dialogues compris (vise 118).\n- Des faits et des actes, pas de poésie vague. Les personnages s'appellent par leur nom au début, pour qu'on les reconnaisse.\n- Les nombres sont écrits en lettres. Pas d'émoji, de didascalie ni de guillemets.\nIMAGES\n- personnages[].description, en anglais : l'objet exact, sa taille, sa matière, ses couleurs, son usure, son visage (yeux, bouche), ses bras et jambes, un signe distinctif unique. Les personnages doivent se distinguer au premier regard, par la forme et la couleur.\n- personnages[].voix, en anglais : une voix précise et reconnaissable, 8 à 15 mots (âge, timbre, débit, caractère), très différente d'un personnage à l'autre. personnages[].genre : genre de cette voix.\n- decor, en anglais : le lieu principal, ses meubles et sa lumière, valables pour toutes les scènes.\n- prompt_image (anglais) : une seule image fixe verticale ; cadrage, action en cours, expression forte du visage, et le nom des personnages présents. En dialogue, le visage de celui qui parle est net, de face ou de trois quarts. Aucun texte, logo ou écran lisible. Aucun visage humain.\n- prompt_mouvement (anglais) : un mouvement de caméra énergique (fast push-in, whip pan, handheld, orbit) et une action physique franche, réalisables en 3 à 6 secondes, qui commencent dès la première image. N'y écris pas la réplique.\nPUBLICATION\n- legende : 150 caractères maximum, pose le débat en opposant les deux camps, sans dévoiler le twist, sans hashtag.\n- hashtags : 3 à 5, en français, chacun commence par #, sans espace.`;\n\nlet consigne;\nif (nature === 'initial') {\n  const deja = etat.historique.map(h => `- ${h.titre} | ${h.resume} | twist : ${h.twist}`).join('\\n') || '(aucune)';\n  consigne = `Écris une histoire pour la série « ${etat.serie} » : ${SERIES[etat.serie]}\nN'utilise ni un thème, ni un décor principal, ni un type d'objet principal, ni un mécanisme de twist déjà présents dans cette liste :\n${deja}`;\n} else if (nature === 'correction') {\n  consigne = `Ta version précédente est refusée. Problèmes : ${demande.erreurs.join(' ; ')}.\nCorrige-les et renvoie l'histoire complète (série « ${etat.serie} »).\nVersion précédente :\n${demande.brouillon}`;\n} else if (nature === 'relecture') {\n  consigne = `Relis cette histoire comme un spectateur fatigué qui la voit une seule fois, puis comme un script doctor sévère. Vérifie :\n1. Comprend-on en trois secondes qui est le personnage principal et ce qu'il risque ?\n2. Chaque scène découle-t-elle de la précédente ? Y a-t-il un trou, une contradiction ou un personnage non présenté ?\n3. Le twist est-il logique, préparé par un indice, et compréhensible sans explication ?\n4. La question finale divise-t-elle vraiment, avec deux réponses défendables ?\n5. Chaque image montre-t-elle ce qui se dit ? Le bon personnage dit-il la bonne réplique ?\n6. Les dialogues sonnent-ils vrai, à voix haute ? Peut-on couper un mot, un plan plus vif, une réplique plus forte ?\nCorrige tout ce qui échoue, garde ce qui marche, respecte toutes les règles (11 à 14 plans, 95 à 135 mots, au moins 7 dialogues, question à la fin) et renvoie l'histoire complète.\nHistoire :\n${JSON.stringify(demande.scenario)}`;\n} else {\n  consigne = `Cette histoire est trop longue une fois lue. Réécris les textes pour un total d'environ ${demande.mots_cibles} mots, intro comprise, 12 mots maximum par plan.\nGarde le même nombre de plans, leurs types, les mêmes personnages, le même twist, la même question finale et les mêmes prompts d'image. L'histoire doit rester parfaitement compréhensible.\nHistoire :\n${JSON.stringify(demande.scenario)}`;\n}\n\nconst texte = { type: 'string' };\nconst schema = {\n  type: 'object', additionalProperties: false,\n  required: ['intrigue', 'titre', 'serie', 'resume', 'twist', 'personnages', 'decor', 'scenes', 'legende', 'hashtags'],\n  properties: {\n    // Écrite en premier : le modèle construit la logique avant les scènes.\n    intrigue: { type: 'object', additionalProperties: false, required: ['desir', 'obstacle', 'secret', 'indice', 'dilemme'],\n      properties: { desir: texte, obstacle: texte, secret: texte, indice: texte, dilemme: texte } },\n    decor: texte,\n    titre: texte, serie: { type: 'string', enum: [etat.serie] }, resume: texte, twist: texte,\n    personnages: { type: 'array', minItems: 2, maxItems: 3, items: {\n      type: 'object', additionalProperties: false, required: ['nom', 'description', 'genre', 'voix'], properties: { nom: texte, description: texte, genre: { type: 'string', enum: ['femme', 'homme'] }, voix: texte } } },\n    scenes: { type: 'array', minItems: 11, maxItems: 14, items: {\n      type: 'object', additionalProperties: false, required: ['type', 'personnage', 'texte', 'prompt_image', 'prompt_mouvement'],\n      properties: { type: { type: 'string', enum: ['voix_off', 'dialogue'] }, personnage: texte, texte, prompt_image: texte, prompt_mouvement: texte } } },\n    legende: { type: 'string', maxLength: 150 },\n    hashtags: { type: 'array', minItems: 3, maxItems: 5, items: texte },\n  },\n};\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nreturn [{ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/responses', payant: true,\n  cout_estime: tarifs.texte_par_scenario, contexte: { nature, ...(nature === 'relecture' ? { secours: { scenario: demande.scenario, mots: demande.mots } } : {}) },\n  corps: {\n    model: cfg.MODELE_TEXTE, store: false,\n    input: [{ role: 'system', content: systeme }, { role: 'user', content: consigne }],\n    text: { format: { type: 'json_schema', name: 'histoire', schema, strict: true } },\n  },\n} }];"
+        "jsCode": "// Essai gratuit pour xAI : une seconde d'image noire avec les mêmes filtres que le vrai montage.\n// Si Upload-Post refuse les sous-titres, on le sait AVANT de payer les images et la vidéo.\nconst cfg = $('Configuration').first().json;\n// Sous-titres mot par mot, police Poppins (licence OFL) intégrée au fichier.\nconst temps = t => { const c = Math.max(0, Math.round(t * 100)); return Math.floor(c / 360000) + ':' + String(Math.floor(c / 6000) % 60).padStart(2, '0') + ':' + String(Math.floor(c / 100) % 60).padStart(2, '0') + '.' + String(c % 100).padStart(2, '0'); };\nconst POLICE = \"!!%!!!!-!)!!!Q\\\"!2V\\\"05U2W4(5!!\\\"5U!!!!)%>465)@3#>L!!!66!!!!$\\\"05S]S79O\\\"11!!!5A!!!\\\"A\\n9WVB=%@>3CM!!!,9!!!!Z'>M?7<*&%_H!!!%7!!!%%2I:7&E+R!S!A!!!-Q!!!!W;'BF91B[!Q-!!!%%\\n!!!!*'BN>(CVA1K7!!!\\\"K!!!!4\\\"M<W.BK_'HUQ!!!\\\\Q!!!#;<7&Y=!\\\":!'E!!!%I!!!!)'ZB<75&T2H$\\n!!!5H!!!!(BQ<X.U`\\\\A!-A!!&21!!!!A!!%!!!!%!1:%Z7UY8Q]]^1A$!_A!!!!!W+3JT!!!!!$H7%._\\n`_$_\\\\A1:!_!!!!!(!!)!!!!!!!!!!1!!\\\"\\\"L_IA\\\"E\\\"$4`Y0`A\\\"\\\"E!!1!!!!!!!!!!!!!!!!!!!%Q!!1!!\\n!%Q!-Q!&!$1!\\\"!!\\\"!!!!!!!!!!!!!!!!!!-!!1!%!X!\\\"E!!&!!!#CA*9!!!!3Q++!FA!!!&?!$)\\\"5!!!\\n!!!*!!!!!!!!!!!!!!=!!!!!!!!!!!!!!!\\\"*6%:0!%!!)##M\\\"\\\"L_IA\\\"E\\\"']#=Q!!!!%!!!!!!D%#R1!!\\n!#!!\\\"!(U!!!!PQ!!!;=!91/)!\\\"I!]Q!K!>9!2Q(7``U\\\"/A!E!E)!*!%N!#1#E1!H!9-!%A)Z!\\\"]#9A!I\\n!L-!-Q+0!&E#?Q!Z!AM!&Q+.!$-#8A!J!3Y!*!);!\\\"5#]Q!)!J]!/!,W!#!#XQ!Y!C1!/!)R!$A#^1!A\\n!O=!/!%U!$A#3!!3!N9!/!(L!$A$JQ!Y!PU!/!-4!#!#@!!Y!R1!)!+6!$A#<!!D!FQ!%1,)!$5#[Q!%\\n\\\"$1!'Q,D!!Q#P1!%!G5!-A%T!!I\\\"C!!+!EQ!,1%/!!I#4!!S!P-!#!,T!!A#]Q!)!]M!!Q,W!#!#*!!Y\\n!C1!/!)E!$A#*!!Y!44`_A%U`_!$%Q!A!R-!)!,)!$5#S!!V!MA!.11A!#!\\\"6!!+!L%!0Q&;!$A$,Q!E\\n!RE!%A).!#1!!!!#!!!!!Q!!!\\\"1!!Q!\\\"!!!!&!!%!.!!!!!Q!#!!\\\"!!1!#%!*1!J!#Y!/A!`!&I!KQ#\\\\\\n!-!!QA$%!-M!TQ$5!.9!W1$=!6)A%S!:)#9AL0``!!!!)!!F!#=!,!!Q!$]!11#L!,M!Q!$#!-1!RA$/\\n!.1!VA$:!.M\\\"5C!4)\\\"EA*C#M````Y@`?`^X`W``;`^<`V@_(`XH`>@^U`X0`=P^Q`WT`;`^J`WD_]_!U\\nY#`A)^_?!!%!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\\n!!!!(Q\\\"I!(5!EA#Q!,Y!RA$=!1)\\\"%A%Y!85\\\"DQ(\\\"!@E#$!*6!IQ#G!,/!OA$&Q.#!W9$@!/1!\\\\]$VQ0E\\n!`U%&A1F\\\"%%%6Q3$\\\"+1%VA4`\\\"4U&4Q6Q\\\"91&IA7]\\\">)&[!8V\\\"BI'-Q:\\\"\\\"FI':A:S\\\"HY'I1<?\\\"OI'^A=#\\n\\\"QY('A=G\\\"T)(0A>+\\\"V9(9A?=\\\"[Q(O1@'\\\"^9)&1AC!!!!!A\\\"B``A\\\"2A,F!!-!$Q!!!1-D!R)G.41W-T)7\\n&21')Q%_&[=8.T]`.$-`0T-#Z@YD!>X^%TEM,$I[,#M[!!!&!\\\"L`^1.O!MY!#Q!0!\\\"E!*1!P!!!3.D-S\\n&B55\\\"C-C*D5F!3-\\\"\\\"\\\"55-T)W.41G)Q!W-T)7&21')S)G.496&$-S.D5U*C-;9%Z.9'\\\".47%#RP[&P!&\\\\\\n`HIJ&\\\"=8&!&.95V.8V^.47'$+B-8&R-#>&J;662<7V3E`4U#QWA]0\\\"Y?(B\\\\_HFN<6&6<7V5]0$U@(BU@\\n!!%!+A)_!-A$)A!$!!!4\\\"S-HS!S%$A-CZ/1!!1\\\"(`S5\\\"W1/)!!]!!\\\"9#.413.T-6\\\"A)6&\\\")8&3/V<G^D\\nQ':R<W/`@Q%IK[U\\\"+VQ3:`\\\\@GJD_YG=3!!(``@]F!9]$C!!0!!!8.493.41#*T5T&B)6&!)(!G.P=7<!\\n9W^O9.M3:Q%?G*I\\\")7=380\\\\6L;P_W&Q!!!%!*0_%!1M!K!!$!!!F!S-4!1NL@$3I`NQ\\\"*0``!#1\\\"#1(J\\n!;Q!!A\\\",!!!!!1!E``A\\\"#1$$!!M!!\\\"9G.41W-T)7&21')W-`0T1T0T]T#$EM,$I[,#M[!!!#!#=!\\\"!*M\\n!OI!#Q!8!!!3.D-S&B55\\\"C-C*D5E*C-C\\\"B55&D-S.D5HD*;7D9S8FYM\\\"AS9\\\\/S9F0$QF!C4'RKSORM;O\\n7F^@7FR@8VQ!!1!3!!!\\\"2A,<!!5!!\\\"-V)2%D%2)\\\".-U#)\\\\D^*1)D!!!\\\"!\\\"]!#A)@!OI!'!!!0A)V.#9D\\n)A98)TY#-T)7&21'\\\"T-6)47#@&1>(\\\"UA!<Y$3(2(?XC,;0L_!OFO>45A*$%P785X?G&INEC@EQ!!!1!I\\n``I#,1,L!#I!!\\\")W-T)7&B55\\\"A=6&B55\\\"A9D)C9H-Q97-T)W.41G)S-V-R9W.41G)S)'\\\"S-UB(:.<4B#\\n+HE[<ER^E1/`!C9G(3%R.S-C*D5?'BU<!L]#=HEV7TF%51Y%,8]`9$:Z@3AM*\\\"YG**]\\\"'SE@(SE?!!!#\\n!$-!!!++!N!!#A!.!!!X.1%T%4-6)R5D.2-(-T-\\\"-^>.4=90CIJYIA'W`F+K?(A\\\"?^%!!1\\\":!!!#9Q,<\\n!#!!!!%B&49W-T)7&B55\\\"C-C*C9H-R97-T)W.41G)S)'\\\"S-2)1)\\\\`N141CB)93['>V.Z1!'`!S)B)S1G\\n*\\\"MB!\\\\]\\\"XA)O<R191GR!>I=Z:E)8)D!I*SE<&!'[!!)!/@`\\\\!EM#[1!:!#5!!!!G)S)'\\\"T9W-T)7&21'\\n\\\"C-C*D5U.D-S&B=D\\\"A96&\\\"9T-D9V.#9D!8MA(S]F!22-,G&V08./GXG!DH.X\\\"\\\\:A,3IH*#EJ*1)L)&B?\\n(S2Y=%JP0-'RR,C\\\"8]EI*3=K+39F+A!\\\"!\\\"=!!!(\\\\!NI!\\\"A!!!1-D%S%V)1(\\\\]-HS`O-\\\"Z!**`<=#-KA!\\n!!-!-``T!FE#[A!;!#9!-A!!%D5U.D9T-B97&21'\\\"R97&21'\\\"C-C*C9V.$9X.C9D)A96&\\\"9T-D9V\\\"A96\\n&\\\"9T-D9V.#9D2$FU666U/3]K.$:+@5R-@5IW./ME(BUF*2U>*7AP,C=H,3YG!<ZI.FEV.6EW.5U8'VI^\\n37EW.GF*06I<H3=I)C)G*C,/,39E,CYE*CU!!A!J``M#/1,L!\\\"E!*1!!.D-S.D5'\\\"C-C*D5U.D9T-B96\\n&!9D)C9G*T-W.D5U*C-C\\\"B55&D0_0CUB&%AN9(A_=UW:?87/47]\\\\\\\",>B+#EE*#EJ*JF68BUC?(&+<TSZ\\nM-8#0W=]S#ED+#AJ*C-K!0``!#4`_!%*!F5!)A!*!!!!\\\"Q!*!!!\\\"EA!#!\\\"8`_!(`!P5!&Q!D!!!!&B55\\n\\\"A=()S=T-D9V.#9D)A96)S9W.D-#*D5U.D-S&B55\\\"C-\\\"?Y2Z9Q7N\\\"EB%3\\\"U:(\\\"WZ!D>Q5HE`0T1T0T]T\\n!P6Q;&NK!EH((SA<(S%=075\\\\`1-Z,#Q[/CQL/A!#!!A!!!,L!M%!\\\"Q!+!!!F)Q=D!4-\\\")Q-H\\\"Q(W_C</\\n!1(C!1$06UR,=X-#Q@U`!1HEZ!!!!Q!Y!!!#A1,\\\"!!Y!&1!>!!!!&B55\\\"C-B%3%S&B55\\\"A=H-T)V.#-D\\n%D5U*C-D&4-#/%F]=0[D!6*M?U%W`G.+3G/]*S2R=A&=8TV;:A,\\\"9&=_5Q]`04`_?4YA)I!!!!%!)0`\\\\\\n!N%#S!!<!!!3.D9T-B98)S9G)S)'&217-T)W.T-'\\\"C-C*C9V)&?A;)3U'N-41SR%56&%,%-4URKUB'CA\\n6Q(+IVO.?3AK96&393II?9V<IWE!!A!Y!!!#PQ,\\\"!!I!%Q!!!\\\"97&21'\\\"C-B%3%3.D5U*C-D%4-\\\"PK>;\\n7[>O`OE\\\"&U>C9F:%2!,\\\"7;\\\"H:K\\\"<!M(^\\\\&Z76V`_FA!!!1!Y!!!\\\"_Q,\\\"!!M!!\\\"-6-R5D&4-6)2%B&@TB\\nY@`_01($!C2TF8_>!M'>!!!\\\"!$A!!!)7!M%!#1!!!25B&4-6)R%D%1)7`O<1U-1#Q:R]F@\\\\M!M%!!1!A\\n``M#V1,)!\\\"Y!!!%G*C-C\\\"B55&D-S.S-V)25/!C-C*C9V.$9W-T)7&Q([%4MI3F6<6W=MR1&O&VG)6WKD\\n76GC;I7O&1(:(\\\"ZA56N@89W_/')`7[.J;+.<A']!!!%!/!!!!K]#Q1!,!!!\\\"%3-2)R%D%4-2-R%#L]4P\\nR-4P!M(^0Q%<`O5#Q@\\\\X!1E!!!%!/!!!!0Q#Q1!$!!!4%3-2`-1#Q@U`!M%!!1!3``E##Q,\\\"!!U!!!%2\\n&!9D)C9V-R9T-D52!AO\\\"=8C0QA%].A,\\\"`CVX@I:_5U1\\\"UQ!\\\"!$A!!!,'!M%!#A!!)1-2)R%T%2-T!1%\\\"\\nW>X%R.PC`PU\\\"%!%V`MM#Q@\\\\1!4$_KP[6!!%!/!!!!>=#Q1!&!!!X-R5B%40]W`ZBR*;7!M%!!!%!/!!!\\n!W]#Q1!-!!!\\\"%3-2!S-$%3-2-R-4!W`%B;3'R/WRL1,\\\"`4]\\\"B@Z\\\\!9D_?!,\\\"`D9\\\"SA!!!1!Y!!!#R1,\\\"\\n!!E!!#%D!2%D%4-\\\"%4-#R=4__]4%!18%!9L_>A,\\\"`H%\\\"DQ!#!#$`_1,T!MQ!$Q!<!!!%*C9V.$9W-T)7\\n&B55\\\"A9D.D9V.#9D)A96&\\\"9T!3?G97'G9W3F9'#G9UN86UN-6F:-\\\"VWF;'CF8&SF;'CF8<:C5F2B9624\\n91!!!A!Y!!!#:1,\\\"!!Q!%Q!!!!9')S-6)R%B-B97&19V.#-D&4-#:4NX6G(%!366>TT)5UZ/!::J0_Y#\\nQ4RK25R-4:E!!A!A`YI$\\\"1,-!\\\"-!(Q!!\\\"3=')S)G*D5U.D9T-B97&21'\\\"R=!&D-S.D5U*C-C\\\"B5#'UYB\\n)G/G97'G9W3F9%9^F@XD6ER,6V>,4&:W>1:>J7BIJ6R=J7B8ET'_!9:B9F*597&5!!)!/!!!!HA#Q1!/\\n!\\\"=!!#%$)R%D%3%S&B96&!9(%Q%T-D9V.#9D)Q'>D\\\"8%!466>DR04*`_B'%I+#EH91%%`PQ#Q4NH1%BN\\n&`\\\\N!9IG*#)H!!!\\\"!#0`_1**!MQ!+A!!&C9H-R97-T)W.41G*SY#.41W.D-S&B=D*C9D)A96&\\\"97&RY#\\n&21'\\\"C0(HA<2!S9?'S-[15660U2Y4(O4\\\">5\\\"*2U7(\\\"]O,5.80T^X51>V<35C'RA@)B58+V.$2'%S=WAA\\n)\\\"I9&\\\"U6%\\\"=N54Y`:$I!!1!2!!!#3Q,\\\"!!=!!!%6)R%D%3-V!EO]R,I#Q:T^WQ)FH!!!!1!V``E#F!,\\\"\\n!\\\"-!!\\\"-2&\\\"9T-D9V%4-2&!9')S)G*D52_$5W.D@%5IV76I>.!M(_:TE_0TA\\\"G@ZH99F&29BC!:E!!1!%\\n!!!#ZA,\\\"!!9!!!%$)Q-T%R-#ZP0\\\\^.+AHQ,\\\"`4]#Q@Y$!@U!!!%!'Q!!\\\"\\\"E#Q1!-!!!\\\"!S-$!S-$-R-4\\n-R-4\\\"\\\"GN]7&D];P55G`8<&)#Q@U`!<$_5!,\\\"`BY\\\"YPYC!>Y!!!%!$!!!!NA#Q1!,!!!B*Q=D%Q-T&T=T\\n!R-\\\"]9FVX_8NZY6SX_,RR]=\\\";1&9QM,_H@[C!!!\\\"!!1!!!+Z!M%!#!!!!1-6)T5$-R-4!LHYR@DA@(Q#\\nQ@Y@Y/!\\\"Y@\\\\Q!2!!!!%!-A!!!D-#Q1!*!!!F)25B.1%B.3%6!1Y\\\"*@X`!3,_XA)\\\"HZ_6!9[?F1!!!1!+\\n!F=\\\"\\\"!..!!-!!!%6*T5\\\"\\\"0I#X)6CF!!#!!I#<!&_!QQ!#Q!8!!!3*D5U.D-S&B55\\\"C-S*D5U.D-S&B55\\n\\\"C-X,3UC)SYO)\\\\-N,3)C,CYC!GQN)C-O,C-C,3UC)SYO)S)N!!)!,1\\\"Y!C%\\\"VA!&!!M!!$=H.T-(&T-H\\n.T-(&XZ25<.45TV25<.45XCPL[_PL[_PLQ!!!1!+!F=\\\"\\\"!..!!-!!!%(.4=\\\"\\\"0L[!LFCB8%!!!)!-A\\\"Y\\n!C9\\\"VA!&!!M!!\\\"-H-R=()S5H-R=()Y:5N&\\\"1N!&%6,215,1\\\"*[_PL[_PL[```Q!)!!!#[Q0A!#)!&A!!\\n!!=!-!$Q!*0``Q!)!!!#[Q/[!#)!&A!!!!=!2A$0!*0``Q!)!!!#[Q/@!#)!&A!!!!=!-1#W!*-!!A!$\\n!!!$I1,\\\"!!]!%A!!!25T&3-6-R5B.3-()Q%B&1%2!Q+KW>HX`E8;..5\\\"81*\\\"`E73!C:TF)/=<'Q#Q:P_\\nWA%M`N1!!!%!)0\\\\O!N%#S!!L!!!E.D=T\\\"A9(&4)7&21')S-V-T)V.#-D.3Y#.41W.D-S&B=D*C9D)A96\\n&\\\"9T!;B$%^-8E7QR569\\\\IYQB)5Z;BEF8I'C%N\\\"L4%U-M2&&22+]K+'K)%#1[0$U[:R56@QNAG7\\\"IIVO.\\n?3AK96&391$``Q!Y!!!\\\"_Q0A!#)!'A!!!!=!-!#,!*0``Q!Y!!!\\\"_Q0A!#)!'A!!!!=!-Q#,!*0``Q!Y\\n!!!\\\"_Q/[!#)!'A!!!!=!2A\\\"L!*0``Q!Y!!!\\\"_Q/@!#)!'A!!!!=!-1\\\"2!*0````[!!!\\\"/A/[!#)!(A!!\\n!!=!2P`Q!*0````A!!!\\\"6!/@!#)!(A!!!!=!-@`7!*0``Q!A``E#]Q/[!#)!*!!!!!=!2A$A!*0``Q!A\\n``E#]Q/@!#)!*!!!!!=!-1$'!*0``Q!V``E#F!0A!#)!+A!!!!=!-!$<!*0``Q!V``E#F!/[!#)!+A!!\\n!!=!2A#[!*0``Q!V``E#F!/@!#)!+A!!!!=!-1#A!*-!!A!A``5$^Q,-!\\\"I!*A!!!4-6)R5T&3%V\\\"A9(\\n)C9G.41W.D-S&B=V)25D!\\\"9T-D9V.#9D)A96!PDBY@`_03.@.W+@7FK@9D:A)Q($``XQ6ER,6V>,4&9\\\"\\nM*3!H$9@)!*>JGFJJFQA)$7=`OBD9V259G*5!!!\\\"!!I#6Q&+!S=!\\\"1!!%Q=V.R=6K['BHQ+H5)..49-!\\n!!%!0Q%*!H-\\\"L!!$!!!\\\"&3%V!H0^T!'MI[-!!1!Y!;=\\\",A,\\\"!!-!!\\\"-T!S.IRH/$!M(_ZP``!#4`_!--\\n!--!)Q!*!1)!!!!D!!E#!Q!!!!)!#1!!!!%!%P`\\\\!PQ#S!!M!!!E.D=T\\\"A9D)C9H)T5T.41X)T5T.D9T\\n-B98)S9G)S)'\\\"T-6)Q96&\\\"=T&3-7&D-\\\"UE13V\\\"KVB(_S(U=Y!4F)),&_B,5;V\\\"*%,#9\\\\&*+Q!1'QF\\\"1^\\n*L!K*XG.B(&?&!](8W_#D8EH+B]>8Q=0$1>?(S%!!!%!*!%*!?E\\\"L!!$!!!\\\"&3%V!?H_/Q'MI[-!!!!&\\n!%)!!Q!\\\"\\\"!E!!1!3!!!!!Q!\\\"\\\"!E!!A!/!\\\")!!Q!\\\"\\\"!E!!Q!7!#!!!Q!\\\"\\\"!E!\\\"!!3!!!!!Q!\\\"\\\"!E!\\\"A!3\\n!!!!41\\\"J!'Y!>1\\\"J!(1!61\\\"O!'5!5A\\\"F!'=!>1\\\"M!'%!=A\\\".!'E!<A\\\"V!'E!>!\\\"6!'Y!:1!N!$%!!Q!!\\n!!!!!0_V!$)!!!!!!!!!!!!!!!!!!!!!!!!!!!!\\\"!!!!#A!=!\\\"Y!!52'4&1!#!!%!!!!!0``!!!!!!!!\\n!!%!!!!+!#Q!,A!$2%:-6!!5:'6W-A!?:'6W91!?!!1!!!!!``]!!!!!!!!!!!!!\";\nfunction sousTitres(mots) {   // mots : [{ texte, debut, fin }]\n  const groupes = [];\n  for (const m of mots) {\n    const g = groupes.at(-1);\n    if (g && g.length < 3 && (g.map(x => x.texte).join(' ') + ' ' + m.texte).length <= 17 && !/[.!?…]$/.test(g.at(-1).texte)) g.push(m); else groupes.push([m]);\n  }\n  const lignes = [];\n  groupes.forEach((g, n) => g.forEach((m, k) => {\n    const suivant = g[k + 1] || groupes[n + 1]?.[0];\n    const fin = suivant ? (g[k + 1] ? suivant.debut : Math.min(suivant.debut, m.fin + 0.4)) : m.fin + 0.4;\n    const texte = g.map((x, i) => i === k ? '{\\\\c&H00E6FF&\\\\fscx108\\\\fscy108}' + x.texte + '{\\\\c&HFFFFFF&\\\\fscx100\\\\fscy100}' : x.texte).join(' ');\n    lignes.push('Dialogue: 0,' + temps(m.debut) + ',' + temps(Math.max(fin, m.debut + 0.05)) + ',Mot,,0,0,0,,' + texte);\n  }));\n  return Buffer.from(['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 720', 'PlayResY: 1280', 'WrapStyle: 2', 'ScaledBorderAndShadow: yes', '', '[V4+ Styles]',\n    'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',\n    'Style: Mot,MinuitUne,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,350,1', '',\n    '[Fonts]', 'fontname: minuitune_0.ttf', POLICE, '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text', ...lignes, ''].join('\\n'), 'utf8').toString('base64');\n}\nconst fichierASS = b64 => ({ data: b64, fileName: 'sous-titres.ass', mimeType: 'text/plain', fileExtension: 'ass' });\nconst son = Buffer.alloc(44 + 16000);   // une seconde de silence en WAV\nson.write('RIFF', 0); son.writeUInt32LE(36 + 16000, 4); son.write('WAVEfmt ', 8); son.writeUInt32LE(16, 16); son.writeUInt16LE(1, 20); son.writeUInt16LE(1, 22);\nson.writeUInt32LE(8000, 24); son.writeUInt32LE(16000, 28); son.writeUInt16LE(2, 32); son.writeUInt16LE(16, 34); son.write('data', 36); son.writeUInt32LE(16000, 40);\nconst wav = { data: son.toString('base64'), fileName: 'silence.wav', mimeType: 'audio/wav', fileExtension: 'wav' };\nreturn [{\n  json: {\n    action: 'api', service: 'montage', methode: 'POST', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/upload', contexte: { index: 0 },\n    commande: 'ffmpeg -y -i {input0} -i {input1} -f lavfi -i color=c=black:s=360x640:r=30:d=1'\n      + ' -filter_complex \"[0:a:0][1:a:0]amix=inputs=2:duration=longest:weights=0.25 1:normalize=0,aresample=48000,speechnorm=e=8:p=0.9,acompressor=threshold=0.1:ratio=3:attack=5:release=80:makeup=2,alimiter=limit=0.95:level=0,apad[a]\" -map 2:v:0 -map \"[a]\"'\n      + ' -vf \"setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=2' + (cfg.SOUS_TITRES === 'OUI' ? ',ass={input2}' : '') + ',format=yuv420p\"'\n      + ' -ac 2 -c:v libx264 -preset medium -crf 20 -c:a aac -b:a 160k -ss 0.100 -t 0.8 -movflags +faststart {output}',\n  },\n  binary: { data: wav, voix: wav, soustitres: fichierASS(sousTitres([{ texte: 'ESSAI', debut: 0, fin: 0.8 }])) },\n}];"
+      },
+      "id": "991f6ba9-084f-4260-86dc-f7325b35aa9e",
+      "name": "Préparer l'essai",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "8743041a-63c5-4f04-8549-071ffd3b30f4",
+      "name": "Essayer le montage",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configuration').first().json;\nconst j = $input.first().json;\nif (!j.ok || !j.corps.job_id) throw new Error('[Essai du montage] ' + (j.erreur || 'réponse sans job_id') + ' | Rien n\\'a été payé. Si le message parle de « ass » ou de sous-titres, mets SOUS_TITRES à NON.');\nreturn [{ json: { action: 'api', service: 'upload_post', methode: 'GET', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/' + j.corps.job_id, contexte: { index: 0, tour: 0 } } }];"
+      },
+      "id": "790bab2e-4ee6-481a-83d6-bad2c79853d6",
+      "name": "Contrôle de l'essai",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 6,
+        "unit": "seconds"
+      },
+      "id": "8746166d-efc7-4230-81cc-db11800df542",
+      "name": "Attendre l'essai",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2700,
+        0
+      ],
+      "webhookId": "dc33c27e-c918-4aae-8401-12a23eca002e"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "e0b861c5-fca8-42cd-842d-b171bf3244fa",
+      "name": "Suivre l'essai",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2920,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Même contrôle pour le montage des scènes et pour l'assemblage final.\nconst ETAPE = 'Essai du montage (rien n\\'est encore payé)', TOURS_MAX = 90;   // 90 x 10 s = 15 minutes\n// La doc annonce « FINISHED », le service répond « finished » : on ignore la casse.\nconst statut = j => String(j.corps?.status || '').toUpperCase();\nconst jobs = $input.all().map(i => i.json);\nfor (const j of jobs) {\n  if (j.ok && ['ERROR', 'FAILED', 'CANCELED', 'CANCELLED', 'STOPPED'].includes(statut(j))) throw new Error('[' + ETAPE + '] Le travail FFmpeg a échoué : ' + JSON.stringify(j.corps).slice(0, 500));\n  if (!j.ok && !j.temporaire) throw new Error('[' + ETAPE + '] ' + j.erreur);\n  if (j.ok && statut(j) === 'FINISHED' && !j.corps.result?.media_url) throw new Error('[' + ETAPE + '] Travail terminé, mais sans lien media_url : ' + JSON.stringify(j.corps).slice(0, 700));\n}\nif (jobs.every(j => j.ok && statut(j) === 'FINISHED')) {\n  return [{ json: { pret: true, urls: jobs.sort((a, b) => a.contexte.index - b.contexte.index).map(j => j.corps.result.media_url) } }];\n}\nconst tour = jobs[0].contexte.tour + 1;\nif (tour >= TOURS_MAX) {\n  const attente = jobs.find(j => !j.ok || statut(j) !== 'FINISHED');\n  throw new Error('[' + ETAPE + '] Toujours pas fini après 15 minutes. Dernière réponse : ' + (attente.ok ? JSON.stringify(attente.corps).slice(0, 400) : attente.erreur));\n}\nreturn jobs.map(j => ({ json: { pret: false, action: 'api', service: 'upload_post', methode: 'GET', url: j.url, contexte: { ...j.contexte, tour } } }));"
+      },
+      "id": "f72411b4-5545-4ff4-8acb-8ddd4dff4ffa",
+      "name": "Résultat de l'essai",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3140,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "be4ece5e-d758-402d-8eb4-95e70ec3f2eb",
+              "leftValue": "={{ $json.pret }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "3b05243d-870f-4cbc-830f-d4862dc40e37",
+      "name": "Essai réussi ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3360,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Première écriture, correction (1 fois), relecture (1 fois) ou raccourcissement (1 fois), selon ce qui arrive en entrée.\nconst cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst demande = $input.first().json;\nconst nature = { corriger: 'correction', relire: 'relecture', raccourcir: 'raccourci' }[demande.suite] || 'initial';\n\nconst SERIES = {\n  'Trahison': 'quelqu\\'un découvre que la personne en qui il avait le plus confiance lui ment. Le twist montre que le mensonge avait une raison qui divise.',\n  'Secret de famille': 'un secret gardé depuis des années refait surface dans une famille d\\'objets. Le twist change la place de chacun.',\n  'Injustice': 'un personnage est accusé, remplacé ou rejeté à tort. Le twist retourne le jugement du spectateur sur le coupable.',\n  'Choix impossible': 'un personnage ne peut sauver qu\\'une chose ou qu\\'un proche. Le twist révèle le vrai prix de son choix.',\n};\n\nconst systeme = `Tu es scénariste de mini-drames ultra rythmés pour « ${cfg.NOM_CHAINE} », chaîne TikTok française en animation 3D.\nUNIVERS DE LA CHAÎNE\n${cfg.UNIVERS}\nOBJECTIF : on s'arrête de scroller à la première image, on comprend tout du premier coup, on regarde jusqu'à la fin, et on se dispute en commentaire.\nCOHÉRENCE\n- Une seule intrigue, 1 ou 2 lieux, 2 ou 3 personnages. Un personnage principal attachant que l'on suit du début à la fin, face à quelqu'un qui lui fait du tort.\n- Remplis d'abord « intrigue » : désir, obstacle, secret, indice, dilemme. Écris ensuite les plans à partir de là.\n- Chaque plan est la conséquence directe du précédent : « donc » ou « mais », jamais « et puis ». Aucun personnage ni objet important ne surgit à la fin.\n- On comprend l'histoire même sans le son : chaque étape se VOIT (un objet que l'on arrache, une porte que l'on claque, une lettre que l'on découvre).\n- Le drame naît de la nature de l'objet : usé, remplacé, jeté, jamais choisi, prêté, cassé. Les sentiments et la vie sont ceux d'un humain : loyer, travail, famille, dettes, maladie, amour, amitié.\nRYTHME (le plus important)\n- 18 à 22 plans de 2 à 4 secondes. Un plan = une image + une seule action ou une seule réplique.\n- type « action » : 4 à 7 plans SANS parole. Geste fort, réaction muette, gros plan sur des mains ou un objet, chute, course, objet qui se brise. « texte » et « personnage » restent vides.\n- type « dialogue » : 11 à 16 plans. « personnage » dit « texte » : 3 à 9 mots, une seule phrase qui claque. Français oral d'aujourd'hui, familier mais sans insulte. Les répliques se répondent du tac au tac.\n- type « voix_off » : uniquement le plan 1. Aucun autre plan n'est raconté.\n- Jamais deux plans de suite avec le même « cadrage ». Après une réplique dure, montre la réaction de l'autre. Beaucoup de très gros plans sur les visages.\n- Le personnage qui fait du tort est savoureux : sûr de lui, sourire en coin. Le personnage principal est bouleversant : yeux pleins de larmes, voix qui tremble, puis il se relève.\n- Émotions poussées à fond, comme au théâtre : sanglots, rage, stupeur, rire cruel. Jamais de visage neutre.\nDÉROULÉ\n- Plan 1 (voix_off) : le texte est exactement « ${cfg.PHRASE_INTRO} », rien d'autre. L'image, elle, est la plus choquante de l'histoire : on est déjà en pleine crise.\n- Plans 2 à 5 : l'injustice ou la trahison éclate. On sait qui sont les personnages et leur lien grâce aux répliques.\n- Milieu : ça empire tous les trois plans. L'indice du twist est visible à l'image.\n- Fin : retournement, logique et annoncé par l'indice, puis le dernier plan : un personnage regarde la caméra et pose UNE question courte (« Et toi, tu lui aurais pardonné ? »). Les deux réponses sont défendables.\nCONTENU\n- Histoire 100 % originale. Aucun personnage existant, aucune marque, aucune célébrité, aucune personne réelle, aucun lieu privé identifiable. Aucun fruit ni légume.\n- Tout public : on casse des objets, on ne frappe personne. Pas de sang, d'arme, de sexualité, de drogue, d'automutilation, de haine, de politique ni de religion. Aucun cliché sexiste, raciste ou moqueur sur le physique.\n- Personnages nouveaux, créés pour cette histoire.\nTEXTE\n- Entre 75 et 110 mots AU TOTAL, intro comprise (vise 95). Nombres en lettres. Pas d'émoji, de didascalie ni de guillemets.\nIMAGES (tout en anglais)\n- personnages[].description : tête = l'objet exact (matière, couleur vive, usure) avec grands yeux, sourcils et bouche ; corps HUMAIN de taille humaine, vraies mains ; corpulence, vêtements précis et colorés, un signe distinctif unique. Deux personnages ne partagent ni forme de tête ni couleur dominante.\n- personnages[].voix : une voix précise et reconnaissable, 8 à 15 mots (âge, timbre, débit, caractère), très différente d'un personnage à l'autre. personnages[].genre : genre de cette voix.\n- decor : le ou les lieux, avec meubles, couleurs, heure et lumière, valables pour toute l'histoire.\n- emotion : l'émotion extrême du plan, en 3 à 8 mots.\n- prompt_image : l'instant exact où l'action est à son maximum ; pose, geste, objets en l'air, noms des personnages présents et place de chacun. En dialogue, le visage de celui qui parle est net, de face ou de trois quarts. Aucun texte, logo ou écran lisible. Aucun visage humain.\n- prompt_mouvement : UNE action physique franche et rapide, puis le mouvement de caméra (fast push-in, whip pan, handheld shake, snap zoom, low tracking). Le tout tient en 2 à 4 secondes. N'y écris pas la réplique.\nPUBLICATION\n- legende : 150 caractères maximum, pose le débat en opposant les deux camps, sans dévoiler le twist, sans hashtag.\n- hashtags : 3 à 5, en français, chacun commence par #, sans espace.`;\n\nlet consigne;\nif (nature === 'initial') {\n  const deja = etat.historique.map(h => `- ${h.titre} | ${h.resume} | twist : ${h.twist}`).join('\\n') || '(aucune)';\n  consigne = `Écris une histoire pour la série « ${etat.serie} » : ${SERIES[etat.serie]}\nN'utilise ni un thème, ni un décor principal, ni un type d'objet principal, ni un mécanisme de twist déjà présents dans cette liste :\n${deja}`;\n} else if (nature === 'correction') {\n  consigne = `Ta version précédente est refusée. Problèmes : ${demande.erreurs.join(' ; ')}.\nCorrige-les et renvoie l'histoire complète (série « ${etat.serie} »).\nVersion précédente :\n${demande.brouillon}`;\n} else if (nature === 'relecture') {\n  consigne = `Relis cette histoire comme un spectateur fatigué qui la voit une seule fois, puis comme un script doctor sévère. Vérifie :\n1. Comprend-on en trois secondes qui est le personnage principal et ce qu'il risque ?\n2. Chaque scène découle-t-elle de la précédente ? Y a-t-il un trou, une contradiction ou un personnage non présenté ?\n3. Le twist est-il logique, préparé par un indice, et compréhensible sans explication ?\n4. La question finale divise-t-elle vraiment, avec deux réponses défendables ?\n5. Chaque image montre-t-elle ce qui se dit ? Le bon personnage dit-il la bonne réplique ?\n6. Les dialogues sonnent-ils vrai, à voix haute ? Quelle réplique est molle ou trop longue ?\n7. Se passe-t-il quelque chose de physique à l'image au moins un plan sur trois ? Les cadrages changent-ils à chaque plan ? La première image arrête-t-elle le pouce ?\nCorrige tout ce qui échoue, garde ce qui marche, respecte toutes les règles (18 à 22 plans, 75 à 110 mots, 4 à 7 plans d'action, 3 à 9 mots par réplique, question à la fin) et renvoie l'histoire complète.\nHistoire :\n${JSON.stringify(demande.scenario)}`;\n} else {\n  consigne = `Cette histoire est trop longue une fois lue. Réécris les textes pour un total d'environ ${demande.mots_cibles} mots, intro comprise, 7 mots maximum par plan.\nGarde le même nombre de plans, leurs types, les mêmes personnages, le même twist, la même question finale et les mêmes prompts d'image. L'histoire doit rester parfaitement compréhensible.\nHistoire :\n${JSON.stringify(demande.scenario)}`;\n}\n\nconst texte = { type: 'string' };\nconst schema = {\n  type: 'object', additionalProperties: false,\n  required: ['intrigue', 'titre', 'serie', 'resume', 'twist', 'personnages', 'decor', 'scenes', 'legende', 'hashtags'],\n  properties: {\n    // Écrite en premier : le modèle construit la logique avant les scènes.\n    intrigue: { type: 'object', additionalProperties: false, required: ['desir', 'obstacle', 'secret', 'indice', 'dilemme'],\n      properties: { desir: texte, obstacle: texte, secret: texte, indice: texte, dilemme: texte } },\n    decor: texte,\n    titre: texte, serie: { type: 'string', enum: [etat.serie] }, resume: texte, twist: texte,\n    personnages: { type: 'array', minItems: 2, maxItems: 3, items: {\n      type: 'object', additionalProperties: false, required: ['nom', 'description', 'genre', 'voix'], properties: { nom: texte, description: texte, genre: { type: 'string', enum: ['femme', 'homme'] }, voix: texte } } },\n    scenes: { type: 'array', minItems: 18, maxItems: 22, items: {\n      type: 'object', additionalProperties: false, required: ['type', 'personnage', 'texte', 'cadrage', 'emotion', 'prompt_image', 'prompt_mouvement'],\n      properties: { type: { type: 'string', enum: ['voix_off', 'dialogue', 'action'] }, personnage: texte, texte,\n        cadrage: { type: 'string', enum: ['extreme close-up on the face', 'close-up', 'medium shot', 'wide shot', 'insert on hands or object', 'low angle', 'high angle', 'over-the-shoulder shot'] }, emotion: texte, prompt_image: texte, prompt_mouvement: texte } } },\n    legende: { type: 'string', maxLength: 150 },\n    hashtags: { type: 'array', minItems: 3, maxItems: 5, items: texte },\n  },\n};\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nreturn [{ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/responses', payant: true,\n  cout_estime: tarifs.texte_par_scenario, contexte: { nature, ...(nature === 'relecture' ? { secours: { scenario: demande.scenario, mots: demande.mots } } : {}) },\n  corps: {\n    model: cfg.MODELE_TEXTE, store: false,\n    input: [{ role: 'system', content: systeme }, { role: 'user', content: consigne }],\n    text: { format: { type: 'json_schema', name: 'histoire', schema, strict: true } },\n  },\n} }];"
       },
       "id": "b25eb2a3-14f4-4f16-8ad3-49748d46f6ff",
       "name": "Préparer le scénario",
@@ -490,7 +661,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst r = $input.first().json;\nconst nature = r.contexte.nature;\nconst secours = r.contexte.secours;   // version déjà valide, gardée si la relecture échoue\nif (!r.ok && secours) return [{ json: { suite: 'ok', ...secours, vitesse: 1, raccourci: false } }];\nif (!r.ok) throw new Error('[Écriture du scénario] ' + r.erreur);\n\nconst brut = (r.corps.output || []).filter(o => o.type === 'message')\n  .flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join('');\nconst compter = t => (String(t).match(/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/gu) || []).length;\nconst simple = t => String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst erreurs = [];\nlet s;\ntry { s = JSON.parse(brut); } catch (e) { erreurs.push('la réponse n\\'est pas un JSON valide'); }\n\nlet mots = 0;\nif (s) {\n  for (const c of ['titre', 'resume', 'twist', 'decor', 'legende']) if (typeof s[c] !== 'string' || !s[c].trim()) erreurs.push('champ vide : ' + c);\n  if (!Array.isArray(s.personnages) || !s.personnages.length || s.personnages.some(p => !p.nom || String(p.description).length < 30 || !String(p.voix || '').trim())) erreurs.push('description ou voix des personnages absente ou trop courte');\n  if (!Array.isArray(s.scenes) || s.scenes.length < 11 || s.scenes.length > 14) erreurs.push('il faut 11 à 14 plans');\n  else {\n    s.scenes.forEach((sc, i) => { for (const c of ['texte', 'prompt_image', 'prompt_mouvement']) if (typeof sc[c] !== 'string' || !sc[c].trim()) erreurs.push('plan ' + (i + 1) + ' : ' + c + ' vide'); });\n    const premiere = String(s.scenes[0].texte || '').trim();\n    if (!simple(premiere).startsWith(simple(cfg.PHRASE_INTRO))) s.scenes[0].texte = cfg.PHRASE_INTRO + ' ' + premiere;\n    const nbIntro = compter(cfg.PHRASE_INTRO);\n    const accroche = String(s.scenes[0].texte).split(/(?<=[.!?…])\\s+/).reduce((a, p) => {\n      if (a.vus < nbIntro) a.vus += compter(p); else if (!a.texte) a.texte = p; return a; }, { vus: 0, texte: '' }).texte;\n    if (compter(accroche) > 10) erreurs.push('accroche trop longue (« ' + accroche + ' ») : 8 mots maximum après l\\'intro');\n    mots = s.scenes.reduce((n, sc) => n + compter(sc.texte), 0);\n    // Dialogues : chaque réplique appartient à un personnage connu.\n    s.scenes[0].type = 'voix_off';\n    s.scenes.forEach((sc, i) => {\n      if (sc.type !== 'dialogue') { sc.type = 'voix_off'; sc.personnage = ''; return; }\n      const p = (s.personnages || []).find(x => simple(x.nom) === simple(sc.personnage)) || (s.personnages || []).find(x => simple(sc.personnage) && simple(x.nom).includes(simple(sc.personnage)));\n      if (p) sc.personnage = p.nom; else erreurs.push('plan ' + (i + 1) + ' : « ' + sc.personnage + ' » n\\'est pas dans personnages');\n    });\n    const dialogues = s.scenes.filter(sc => sc.type === 'dialogue');\n    if (dialogues.length < 6) erreurs.push('seulement ' + dialogues.length + ' dialogues, il en faut au moins 7');\n    if (new Set(dialogues.map(sc => sc.personnage)).size < 2) erreurs.push('au moins deux personnages doivent parler');\n    const mini = nature === 'raccourci' ? 75 : 95;   // un texte raccourci exprès peut passer sous le minimum\n    if (nature !== 'raccourci') s.scenes.forEach((sc, i) => { const n = compter(sc.texte), max = i === 0 ? 24 : sc.type === 'dialogue' ? 17 : 22; if (n > max) erreurs.push('plan ' + (i + 1) + ' : ' + n + ' mots, ' + max + ' au maximum'); });\n    if (mots < mini || mots > 135) erreurs.push('les textes font ' + mots + ' mots, il en faut ' + mini + ' à 135');\n  }\n  if (nature !== 'raccourci' && !/\\?\\s*$/.test(String(s.scenes?.at?.(-1)?.texte || ''))) erreurs.push('le dernier plan doit se terminer par une question au spectateur');\n  if (String(s.legende || '').length > 150) erreurs.push('légende de plus de 150 caractères');\n  s.hashtags = (Array.isArray(s.hashtags) ? s.hashtags : []).map(h => '#' + String(h).replace(/^#+/, '').replace(/\\s+/g, '')).filter(h => h.length > 1);\n  if (s.hashtags.length < 3 || s.hashtags.length > 5) erreurs.push('il faut 3 à 5 hashtags');\n  if (nature !== 'raccourci' && etat.historique.some(h => simple(h.titre) === simple(s.titre))) erreurs.push('titre déjà utilisé');\n  s.serie = etat.serie;\n}\n\nif (erreurs.length) {\n  if (secours) return [{ json: { suite: 'ok', ...secours, vitesse: 1, raccourci: false } }];\n  if (nature === 'initial') return [{ json: { suite: 'corriger', erreurs, brouillon: brut } }];\n  throw new Error('[Contrôle du scénario] Encore invalide après une nouvelle écriture : ' + erreurs.join(' ; '));\n}\n// Toute histoire valide est relue une fois, pour la cohérence, avant de payer la voix et les images.\nif (['initial', 'correction'].includes(nature)) return [{ json: { suite: 'relire', scenario: s, mots } }];\nreturn [{ json: { suite: 'ok', scenario: s, mots, vitesse: 1, raccourci: nature === 'raccourci' } }];"
+        "jsCode": "const cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst r = $input.first().json;\nconst nature = r.contexte.nature;\nconst secours = r.contexte.secours;   // version déjà valide, gardée si la relecture échoue\nif (!r.ok && secours) return [{ json: { suite: 'ok', ...secours, vitesse: 1, raccourci: false } }];\nif (!r.ok) throw new Error('[Écriture du scénario] ' + r.erreur);\n\nconst brut = (r.corps.output || []).filter(o => o.type === 'message')\n  .flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join('');\nconst compter = t => (String(t).match(/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/gu) || []).length;\nconst simple = t => String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst erreurs = [];\nlet s;\ntry { s = JSON.parse(brut); } catch (e) { erreurs.push('la réponse n\\'est pas un JSON valide'); }\n\nlet mots = 0;\nif (s) {\n  for (const c of ['titre', 'resume', 'twist', 'decor', 'legende']) if (typeof s[c] !== 'string' || !s[c].trim()) erreurs.push('champ vide : ' + c);\n  if (!Array.isArray(s.personnages) || !s.personnages.length || s.personnages.some(p => !p.nom || String(p.description).length < 30 || !String(p.voix || '').trim())) erreurs.push('description ou voix des personnages absente ou trop courte');\n  if (!Array.isArray(s.scenes) || s.scenes.length < 17 || s.scenes.length > 22) erreurs.push('il faut 18 à 22 plans');\n  else {\n    s.scenes.forEach((sc, i) => { for (const c of ['texte', 'prompt_image', 'prompt_mouvement']) if (typeof sc[c] !== 'string' || (!sc[c].trim() && !(c === 'texte' && (sc.type === 'action' || i === 0)))) erreurs.push('plan ' + (i + 1) + ' : ' + c + ' vide'); });\n    // Plan 1 : la phrase d'intro, telle quelle. Le choc vient de l'image.\n    s.scenes[0].type = 'voix_off'; s.scenes[0].personnage = ''; s.scenes[0].texte = cfg.PHRASE_INTRO;\n    s.scenes.forEach((sc, i) => { if (sc.type === 'action') { sc.texte = ''; sc.personnage = ''; } });\n    mots = s.scenes.reduce((n, sc) => n + compter(sc.texte), 0);\n    // Dialogues : chaque réplique appartient à un personnage connu.\n    s.scenes.forEach((sc, i) => {\n      if (sc.type !== 'dialogue') { if (sc.type === 'voix_off' && i) erreurs.push('plan ' + (i + 1) + ' : seul le plan 1 peut être en voix_off'); return; }\n      const p = (s.personnages || []).find(x => simple(x.nom) === simple(sc.personnage)) || (s.personnages || []).find(x => simple(sc.personnage) && simple(x.nom).includes(simple(sc.personnage)));\n      if (p) sc.personnage = p.nom; else erreurs.push('plan ' + (i + 1) + ' : « ' + sc.personnage + ' » n\\'est pas dans personnages');\n    });\n    const dialogues = s.scenes.filter(sc => sc.type === 'dialogue');\n    if (dialogues.length < 9) erreurs.push('seulement ' + dialogues.length + ' dialogues, il en faut au moins 11');\n    if (new Set(dialogues.map(sc => sc.personnage)).size < 2) erreurs.push('au moins deux personnages doivent parler');\n    if (s.scenes.length - dialogues.length < 3) erreurs.push('il faut au moins 4 plans de type action, sans parole');\n    const mini = nature === 'raccourci' ? 55 : 75;   // un texte raccourci exprès peut passer sous le minimum\n    if (nature !== 'raccourci') s.scenes.forEach((sc, i) => { const n = compter(sc.texte), max = i === 0 ? 24 : 12; if (n > max) erreurs.push('plan ' + (i + 1) + ' : ' + n + ' mots, ' + max + ' au maximum'); });\n    if (mots < mini || mots > 110) erreurs.push('les textes font ' + mots + ' mots, il en faut ' + mini + ' à 110');\n  }\n  if (nature !== 'raccourci' && !/\\?\\s*$/.test(String(s.scenes?.at?.(-1)?.texte || ''))) erreurs.push('le dernier plan doit se terminer par une question au spectateur');\n  if (String(s.legende || '').length > 150) erreurs.push('légende de plus de 150 caractères');\n  s.hashtags = (Array.isArray(s.hashtags) ? s.hashtags : []).map(h => '#' + String(h).replace(/^#+/, '').replace(/\\s+/g, '')).filter(h => h.length > 1);\n  if (s.hashtags.length < 3 || s.hashtags.length > 5) erreurs.push('il faut 3 à 5 hashtags');\n  if (nature !== 'raccourci' && etat.historique.some(h => simple(h.titre) === simple(s.titre))) erreurs.push('titre déjà utilisé');\n  s.serie = etat.serie;\n}\n\nif (erreurs.length) {\n  if (secours) return [{ json: { suite: 'ok', ...secours, vitesse: 1, raccourci: false } }];\n  if (nature === 'initial') return [{ json: { suite: 'corriger', erreurs, brouillon: brut } }];\n  throw new Error('[Contrôle du scénario] Encore invalide après une nouvelle écriture : ' + erreurs.join(' ; '));\n}\n// Toute histoire valide est relue une fois, pour la cohérence, avant de payer la voix et les images.\nif (['initial', 'correction'].includes(nature)) return [{ json: { suite: 'relire', scenario: s, mots } }];\nreturn [{ json: { suite: 'ok', scenario: s, mots, vitesse: 1, raccourci: nature === 'raccourci' } }];"
       },
       "id": "65b18a62-2049-45ce-8fee-537111549d16",
       "name": "Contrôle du scénario",
@@ -583,7 +754,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Fixe la durée de chaque plan AVANT de payer les images et la vidéo. Total visé : 61 à 70 s.\nconst MIN = 61, CIBLE = 65, MAX = 70;\nconst MOTS_PAR_SECONDE = 2.6;   // débit supposé des personnages : baisse-le si leurs phrases sont coupées\nconst voix = $input.all().map(i => i.json).sort((a, b) => a.contexte.index - b.contexte.index);\nfor (const v of voix) {\n  if (!v.ok) throw new Error('[Voix off, plan ' + (v.contexte.index + 1) + '] ' + v.erreur);\n  if (!v.corps.audio || !(v.corps.duration > 0)) throw new Error('[Voix off, plan ' + (v.contexte.index + 1) + '] Réponse sans audio ou sans durée.');\n}\nconst { scenario, vitesse, raccourci, mots } = voix[0].contexte;\nconst compter = t => (String(t).match(/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/gu) || []).length;\n// Narrateur : durée mesurée. Dialogue : durée estimée d'après le nombre de mots.\nconst parle = scenario.scenes.map((sc, i) => sc.type === 'dialogue'\n  ? { d: compter(sc.texte) / MOTS_PAR_SECONDE / vitesse, marge: 0.8 }\n  : { d: voix.find(v => v.contexte.index === i).corps.duration, marge: 0.4 });\nconst clip = (p, f = 1) => Math.max(3, Math.ceil(Number((p.d / f + p.marge).toFixed(3))));\nconst somme = t => t.reduce((a, b) => a + b, 0);\nconst clips = parle.map(p => clip(p));\nconst tropLong = t => somme(t) > MAX || t.some(d => d > 15);\n\nif (tropLong(clips)) {\n  if (vitesse === 1) {   // 1) accélérer juste ce qu'il faut, 1.1 au plus\n    let v = 1.1;\n    for (let c = 102; c <= 110; c += 2) if (!tropLong(parle.map(p => clip(p, c / 100)))) { v = c / 100; break; }\n    return [{ json: { suite: 'accelerer', scenario, mots, raccourci, vitesse: v } }];\n  }\n  if (!raccourci) {      // 2) raccourcir le texte, une seule fois\n    const parole = somme(parle.map(p => p.d)) * vitesse;\n    const mots_cibles = Math.max(80, Math.min(120, Math.floor(mots * (CIBLE - 1.2 * clips.length) / parole)));\n    return [{ json: { suite: 'raccourcir', scenario, mots_cibles } }];\n  }\n  throw new Error('[Contrôle de durée] Toujours trop long après accélération et raccourcissement : ' + somme(clips) + ' s au total, plan le plus long ' + Math.max(...clips) + ' s (15 au plus). Aucune image ni vidéo payée.');\n}\n\n// Trop court : une seconde de plus par plan, en partant de la fin, pour ne pas créer de temps mort. Marge d'une seconde au-dessus de 61.\nfor (let i = clips.length - 1, n = 0; somme(clips) < MIN + 2 && n < 60; n++, i = (i || clips.length) - 1) if (clips[i] < 10) clips[i]++;\nconst total = somme(clips);\nif (total < MIN || total > MAX) throw new Error('[Contrôle de durée] Total impossible à régler : ' + total + ' s. Aucune image ni vidéo payée.');\nreturn [{ json: { suite: 'ok', scenario, vitesse, clips, total } }];"
+        "jsCode": "// Fixe la durée de chaque plan AVANT de payer les images et la vidéo. Total visé : 61 à 70 s.\nconst MIN = 61, CIBLE = 67, MAX = 70;\nconst MOTS_PAR_SECONDE = 2.7;   // débit supposé des personnages : baisse-le si leurs phrases sont coupées\nconst voix = $input.all().map(i => i.json).sort((a, b) => a.contexte.index - b.contexte.index);\nfor (const v of voix) {\n  if (!v.ok) throw new Error('[Voix off, plan ' + (v.contexte.index + 1) + '] ' + v.erreur);\n  if (!v.corps.audio || !(v.corps.duration > 0)) throw new Error('[Voix off, plan ' + (v.contexte.index + 1) + '] Réponse sans audio ou sans durée.');\n}\nconst { scenario, vitesse, raccourci, mots } = voix[0].contexte;\nconst compter = t => (String(t).match(/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/gu) || []).length;\n// Narrateur : durée mesurée. Action : 2 s. Dialogue : durée estimée d'après le nombre de mots.\nconst parle = scenario.scenes.map((sc, i) => sc.type === 'dialogue'\n  ? { d: compter(sc.texte) / MOTS_PAR_SECONDE / vitesse, marge: 0.7 }\n  : sc.type === 'action' ? { d: 0, marge: 2 }\n  : { d: voix.find(v => v.contexte.index === i).corps.duration, marge: 0.4 });\nconst clip = (p, f = 1) => Math.max(2, Math.ceil(Number((p.d / f + p.marge).toFixed(3))));\nconst somme = t => t.reduce((a, b) => a + b, 0);\nconst clips = parle.map(p => clip(p));\nconst tropLong = t => somme(t) > MAX || t.some(d => d > 15);\n\nif (tropLong(clips)) {\n  if (vitesse === 1) {   // 1) accélérer juste ce qu'il faut, 1.1 au plus\n    let v = 1.1;\n    for (let c = 102; c <= 110; c += 2) if (!tropLong(parle.map(p => clip(p, c / 100)))) { v = c / 100; break; }\n    return [{ json: { suite: 'accelerer', scenario, mots, raccourci, vitesse: v } }];\n  }\n  if (!raccourci) {      // 2) raccourcir le texte, une seule fois\n    const parole = somme(parle.map(p => p.d)) * vitesse;\n    const mots_cibles = Math.max(60, Math.min(100, Math.floor(mots * (CIBLE - somme(parle.map(p => p.marge + 0.5))) / parole)));\n    return [{ json: { suite: 'raccourcir', scenario, mots_cibles } }];\n  }\n  throw new Error('[Contrôle de durée] Toujours trop long après accélération et raccourcissement : ' + somme(clips) + ' s au total, plan le plus long ' + Math.max(...clips) + ' s (15 au plus). Aucune image ni vidéo payée.');\n}\n\n// Trop court : une seconde de plus par plan, d'abord sur les actions, puis sur les dialogues. On vise un peu large, car le montage resserre les blancs.\nconst ordre = clips.map((_, i) => i).sort((a, b) => (scenario.scenes[b].type === 'action') - (scenario.scenes[a].type === 'action') || clips[a] - clips[b]);\nfor (let n = 0; somme(clips) < CIBLE && n < 60; n++) clips[ordre[n % ordre.length]]++;\nconst total = somme(clips);\nif (total < MIN || total > MAX) throw new Error('[Contrôle de durée] Total impossible à régler : ' + total + ' s. Aucune image ni vidéo payée.');\nreturn [{ json: { suite: 'ok', scenario, vitesse, clips, total } }];"
       },
       "id": "207f17c5-c1ab-46b7-88e4-ef1f5eda5660",
       "name": "Contrôle des durées",
@@ -849,7 +1020,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst { scenario } = $('Contrôle des durées').last().json;\nconst fiche = scenario.personnages.map(p => p.nom + ': ' + p.description).join('\\n');\nreturn [{ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/images/generations', payant: true,\n  cout_estime: tarifs.image_par_image[cfg.MODELE_IMAGE], contexte: { scenario },\n  corps: {\n    model: cfg.MODELE_IMAGE, n: 1, aspect_ratio: '9:16', resolution: '1k', response_format: 'url',\n    prompt: 'Character reference sheet for an original animated short film. Style: ' + cfg.STYLE_VISUEL\n      + '\\nShow every character once, full body, side by side at their relative sizes, neutral pose, faces clearly visible. Each character IS the object itself, brought to life with a face, thin arms and legs; never a human. Use a plain dark blue background.\\nCharacters:\\n' + fiche\n      + '\\nOriginal designs only. No text, no letters, no logo, no watermark.',\n  },\n} }];"
+        "jsCode": "const cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst { scenario } = $('Contrôle des durées').last().json;\nconst fiche = scenario.personnages.map(p => p.nom + ': ' + p.description).join('\\n');\nreturn [{ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/images/generations', payant: true,\n  cout_estime: tarifs.image_par_image[cfg.MODELE_IMAGE], contexte: { scenario },\n  corps: {\n    model: cfg.MODELE_IMAGE, n: 1, aspect_ratio: '9:16', resolution: '1k', response_format: 'url',\n    prompt: 'Character reference sheet for an original animated short film. Style: ' + cfg.STYLE_VISUEL\n      + '\\nShow every character once, full body, side by side , neutral pose, faces clearly visible. Each character has a full human body, human-sized, with real hands and clothes, and its whole head IS the object, with a big expressive face on it; never a human head. Use a plain dark blue background.\\nCharacters:\\n' + fiche\n      + '\\nOriginal designs only. No text, no letters, no logo, no watermark.',\n  },\n} }];"
       },
       "id": "f96696ae-2c9e-485e-8847-83635bff634b",
       "name": "Préparer l'image de référence",
@@ -893,7 +1064,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Une image 9:16 par scène, créée à partir de l'image de référence.\nconst cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst r = $input.first().json;\nif (!r.ok) throw new Error('[Image de référence] ' + r.erreur);\nconst url = r.corps.data?.[0]?.url;\nif (!url) throw new Error('[Image de référence] Réponse sans adresse d\\'image.');\nconst { scenario } = r.contexte;\nconst fiche = scenario.personnages.map(p => p.nom + ': ' + p.description).join('\\n');\nreturn scenario.scenes.map((sc, index) => ({ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/images/edits', payant: true,\n  cout_estime: tarifs.image_par_image[cfg.MODELE_IMAGE] + tarifs.image_en_entree[cfg.MODELE_IMAGE],\n  contexte: { index },\n  corps: {\n    model: cfg.MODELE_IMAGE, n: 1, aspect_ratio: '9:16', resolution: '1k', response_format: 'url',\n    image: { url, type: 'image_url' },\n    prompt: 'Using the characters of the reference image, with exactly the same objects, shapes, faces, materials, colors, relative sizes and art style, create a completely new vertical film still (do not keep the plain background or the line-up).'\n      + '\\nLocation (identical in every scene): ' + scenario.decor + '\\nScene: ' + sc.prompt_image + (sc.type === 'dialogue' ? '\\n' + sc.personnage + ' is speaking: face sharp and clearly visible, mouth unobstructed.' : '') + '\\nOnly show the characters named in the scene, each one once. Clear acting: the emotion must be readable at a glance. No human face. Character details:\\n' + fiche\n      + '\\nStyle: ' + cfg.STYLE_VISUEL + '\\nNo text, no letters, no logo, no watermark.',\n  },\n} }));"
+        "jsCode": "// Une image 9:16 par scène, créée à partir de l'image de référence.\nconst cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst r = $input.first().json;\nif (!r.ok) throw new Error('[Image de référence] ' + r.erreur);\nconst url = r.corps.data?.[0]?.url;\nif (!url) throw new Error('[Image de référence] Réponse sans adresse d\\'image.');\nconst { scenario } = r.contexte;\nconst fiche = scenario.personnages.map(p => p.nom + ': ' + p.description).join('\\n');\nreturn scenario.scenes.map((sc, index) => ({ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/images/edits', payant: true,\n  cout_estime: tarifs.image_par_image[cfg.MODELE_IMAGE] + tarifs.image_en_entree[cfg.MODELE_IMAGE],\n  contexte: { index },\n  corps: {\n    model: cfg.MODELE_IMAGE, n: 1, aspect_ratio: '9:16', resolution: '1k', response_format: 'url',\n    image: { url, type: 'image_url' },\n    prompt: 'Using the characters of the reference image, with exactly the same object heads, faces, human bodies, clothes, colors and art style, create a completely new vertical film still (do not keep the plain background or the line-up).'\n      + '\\nLocation (identical in every scene): ' + scenario.decor + '\\nShot: ' + sc.cadrage + '\\nScene: ' + sc.prompt_image + '\\nEmotion, pushed to the extreme: ' + sc.emotion + (sc.type === 'dialogue' ? '\\n' + sc.personnage + ' is speaking: face sharp and clearly visible, mouth unobstructed.' : '') + '\\nOnly show the characters named in the scene, each one once. Frozen at the peak of the action, dynamic pose, exaggerated expression, tears, sweat, debris or objects in the air when relevant. Never a neutral pose. No human head. Character details:\\n' + fiche\n      + '\\nStyle: ' + cfg.STYLE_VISUEL + '\\nNo text, no letters, no logo, no watermark.',\n  },\n} }));"
       },
       "id": "745b6d5d-78a6-4f2f-8ff5-c21efea8572e",
       "name": "Préparer les images",
@@ -937,7 +1108,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Toutes les images doivent être prêtes avant de lancer le premier clip payant.\nconst cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst { clips, scenario } = $('Contrôle des durées').last().json;\nconst images = $input.all().map(i => i.json);\nfor (const im of images) if (!im.ok || !im.corps.data?.[0]?.url) throw new Error('[Image, plan ' + (im.contexte.index + 1) + '] ' + (im.erreur || 'réponse sans adresse d\\'image'));\n\n// Seul grok-imagine-video-1.5 accepte une voix fixe par personnage. Avec « lite », la voix est décrite dans la demande.\nconst voixFixes = cfg.MODELE_VIDEO === 'grok-imagine-video-1.5';\nconst libres = { femme: ['eve', 'ara', 'luna'], homme: ['rex', 'sal', 'leo'] };\nconst attribuees = {};\nfor (const p of scenario.personnages) { const l = libres[p.genre] || libres.homme; attribuees[p.nom] = l.find(v => v !== cfg.VOIX && !Object.values(attribuees).includes(v)) || l[0]; }\n\nreturn images.map(im => {\n  const { index } = im.contexte, duree = clips[index], sc = scenario.scenes[index];\n  const style = ' Fast-paced animated drama, the action starts on the very first frame, expressive acting, consistent characters and location, no cut, no text appears.';\n  const corps = { model: cfg.MODELE_VIDEO, image: { url: im.corps.data[0].url }, duration: duree, resolution: cfg.RESOLUTION };\n  if (sc.type === 'dialogue') {\n    const p = scenario.personnages.find(x => x.nom === sc.personnage);\n    corps.prompt = sc.prompt_mouvement\n      + ' ' + p.nom + ' (' + p.description + ') speaks out loud in French, native Parisian accent, '\n      + (voixFixes ? 'with the voice from <AUDIO_0>, ' : 'always with this exact voice: ' + p.voix + ', ')\n      + 'lips perfectly synced, full of emotion, starting immediately, and says exactly: \"' + sc.texte.replace(/[\"«»]/g, '') + '\"'\n      + ' Only ' + p.nom + ' speaks, only this line, once. Any other character keeps the mouth closed and reacts. No narrator, no music, no subtitles.' + style;\n    if (voixFixes) { corps.reference_audios = [{ voice_id: attribuees[p.nom] }]; corps.aspect_ratio = '9:16'; }\n  } else {\n    corps.generate_audio = false;\n    corps.prompt = sc.prompt_mouvement + ' Nobody speaks, mouths closed.' + style;\n  }\n  return { json: {\n    action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/videos/generations', payant: true,\n    cout_estime: duree * tarifs.video_par_seconde[cfg.MODELE_VIDEO][cfg.RESOLUTION] + tarifs.image_en_entree[cfg.MODELE_VIDEO],\n    contexte: { index, duree }, corps,\n  } };\n});"
+        "jsCode": "// Toutes les images doivent être prêtes avant de lancer le premier clip payant.\nconst cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst { clips, scenario } = $('Contrôle des durées').last().json;\nconst images = $input.all().map(i => i.json);\nfor (const im of images) if (!im.ok || !im.corps.data?.[0]?.url) throw new Error('[Image, plan ' + (im.contexte.index + 1) + '] ' + (im.erreur || 'réponse sans adresse d\\'image'));\n\n// Seul grok-imagine-video-1.5 accepte une voix fixe par personnage. Avec « lite », la voix est décrite dans la demande.\nconst voixFixes = cfg.MODELE_VIDEO === 'grok-imagine-video-1.5';\nconst libres = { femme: ['eve', 'ara', 'luna'], homme: ['rex', 'sal', 'leo'] };\nconst attribuees = {};\nfor (const p of scenario.personnages) { const l = libres[p.genre] || libres.homme; attribuees[p.nom] = l.find(v => v !== cfg.VOIX && !Object.values(attribuees).includes(v)) || l[0]; }\n\nreturn images.map(im => {\n  const { index } = im.contexte, duree = clips[index], sc = scenario.scenes[index];\n  const style = ' High-energy animated melodrama: fast, big, exaggerated body language and facial expressions (' + sc.emotion + '), the action starts on the very first frame and never stops, quick handheld camera, consistent characters and location, no cut, no slow motion, no text appears.';\n  const corps = { model: cfg.MODELE_VIDEO, image: { url: im.corps.data[0].url }, duration: duree, resolution: cfg.RESOLUTION };\n  if (sc.type === 'dialogue') {\n    const p = scenario.personnages.find(x => x.nom === sc.personnage);\n    corps.prompt = sc.prompt_mouvement\n      + ' ' + p.nom + ' (' + p.description + ') speaks out loud in French, native Parisian accent, '\n      + (voixFixes ? 'with the voice from <AUDIO_0>, ' : 'always with this exact voice: ' + p.voix + ', ')\n      + 'lips perfectly synced, very emotional, fast natural delivery, starting immediately, and says exactly: \"' + sc.texte.replace(/[\"«»]/g, '') + '\"'\n      + ' Only ' + p.nom + ' speaks, only this line, once. Any other character keeps the mouth closed and reacts. No narrator, no music, no subtitles. Realistic sound effects.' + style;\n    if (voixFixes) { corps.reference_audios = [{ voice_id: attribuees[p.nom] }]; corps.aspect_ratio = '9:16'; }\n  } else {\n    corps.prompt = sc.prompt_mouvement + ' Nobody speaks, no words, no music: only loud, realistic sound effects of the action, breaths, gasps or sobs.' + style;\n  }\n  return { json: {\n    action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/videos/generations', payant: true,\n    cout_estime: duree * tarifs.video_par_seconde[cfg.MODELE_VIDEO][cfg.RESOLUTION] + tarifs.image_en_entree[cfg.MODELE_VIDEO],\n    contexte: { index, duree }, corps,\n  } };\n});"
       },
       "id": "ac42de0d-3e15-4e2d-8c2d-7f1f7b06294b",
       "name": "Préparer les clips",
@@ -1310,7 +1481,51 @@
     },
     {
       "parameters": {
-        "jsCode": "// Narrateur : la voix off remplace le son du clip. Dialogue : on garde la voix du personnage. Volume égalisé partout. Durée forcée au nombre exact de secondes, format identique pour toutes les scènes.\nconst cfg = $('Configuration').first().json;\nconst [l, h] = { '480p': [480, 854], '720p': [720, 1280], '1080p': [1080, 1920] }[cfg.RESOLUTION];\nconst { scenario } = $('Contrôle des durées').last().json;\nconst voix = $('Générer les voix');\n// Dernier passage des voix : c'est celui que « Contrôle des durées » a accepté.\nlet pistes = [];\nfor (let tour = 0; tour < 10; tour++) { try { const t = voix.all(0, tour); if (!t.length) break; pistes = t; } catch (e) { break; } }\nreturn $input.all().map(item => {\n  const r = item.json, { index, duree } = r.contexte;\n  if (!r.ok || !item.binary?.data) throw new Error('[Téléchargement du clip, scène ' + (index + 1) + '] ' + (r.erreur || 'fichier absent'));\n  const dialogue = scenario.scenes[index].type === 'dialogue';\n  // Le montage reçoit toujours deux fichiers : en dialogue, la voix off jointe n'est pas utilisée.\n  const piste = (pistes.find(p => p.json.contexte.index === index) || pistes[0]).json.corps.audio;\n  return {\n    json: {\n      action: 'api', service: 'montage', methode: 'POST', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/upload', contexte: { index, duree },\n      commande: 'ffmpeg -y -i {input0} -i {input1} -map 0:v:0 -map ' + (dialogue ? '0:a:0' : '1:a:0')\n        + ` -vf \"scale=${l}:${h}:force_original_aspect_ratio=increase,crop=${l}:${h},setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=2,format=yuv420p\"`\n        + ' -af \"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad\" -ac 2 -c:v libx264 -preset medium -crf 20 -c:a aac -b:a 160k'\n        + ` -t ${duree} -movflags +faststart {output}`,\n    },\n    binary: {\n      data: { ...item.binary.data, fileName: 'clip.mp4', mimeType: 'video/mp4' },\n      voix: { data: piste, fileName: 'voix.mp3', mimeType: 'audio/mpeg', fileExtension: 'mp3' },\n    },\n  };\n});"
+        "jsCode": "// Instant exact de chaque mot, pour les sous-titres (0,10 $ de l'heure). Un échec ici ne bloque rien : les instants sont alors estimés.\nconst cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nreturn $input.all().map(i => i.json).map(c => ({ json: {\n  action: 'api', service: 'transcription', methode: 'POST', url: cfg.URL_XAI + '/stt', payant: true,\n  cout_estime: c.contexte.duree * (tarifs.transcription_par_heure || 0) / 3600, contexte: { index: c.contexte.index }, adresse: c.url,\n} }));"
+      },
+      "id": "1807fcb9-6778-42d0-8433-fc8b5fee7a62",
+      "name": "Préparer l'écoute",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        1430
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "3674b007-b8cf-4072-88c3-5a34d6bdbcda",
+      "name": "Transcrire les clips",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        60,
+        1430
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Un travail de montage par plan : bon son, blancs resserrés, sous-titres, format identique partout.\n// Dialogue : voix du personnage. Action : bruitages. Plan 1 : voix off par-dessus les bruitages.\nconst cfg = $('Configuration').first().json;\nconst [l, h] = { '480p': [480, 854], '720p': [720, 1280], '1080p': [1080, 1920] }[cfg.RESOLUTION];\nconst { scenario, clips, vitesse } = $('Contrôle des durées').last().json;\n// Sous-titres mot par mot, police Poppins (licence OFL) intégrée au fichier.\nconst temps = t => { const c = Math.max(0, Math.round(t * 100)); return Math.floor(c / 360000) + ':' + String(Math.floor(c / 6000) % 60).padStart(2, '0') + ':' + String(Math.floor(c / 100) % 60).padStart(2, '0') + '.' + String(c % 100).padStart(2, '0'); };\nconst POLICE = \"!!%!!!!-!)!!!Q\\\"!2V\\\"05U2W4(5!!\\\"5U!!!!)%>465)@3#>L!!!66!!!!$\\\"05S]S79O\\\"11!!!5A!!!\\\"A\\n9WVB=%@>3CM!!!,9!!!!Z'>M?7<*&%_H!!!%7!!!%%2I:7&E+R!S!A!!!-Q!!!!W;'BF91B[!Q-!!!%%\\n!!!!*'BN>(CVA1K7!!!\\\"K!!!!4\\\"M<W.BK_'HUQ!!!\\\\Q!!!#;<7&Y=!\\\":!'E!!!%I!!!!)'ZB<75&T2H$\\n!!!5H!!!!(BQ<X.U`\\\\A!-A!!&21!!!!A!!%!!!!%!1:%Z7UY8Q]]^1A$!_A!!!!!W+3JT!!!!!$H7%._\\n`_$_\\\\A1:!_!!!!!(!!)!!!!!!!!!!1!!\\\"\\\"L_IA\\\"E\\\"$4`Y0`A\\\"\\\"E!!1!!!!!!!!!!!!!!!!!!!%Q!!1!!\\n!%Q!-Q!&!$1!\\\"!!\\\"!!!!!!!!!!!!!!!!!!-!!1!%!X!\\\"E!!&!!!#CA*9!!!!3Q++!FA!!!&?!$)\\\"5!!!\\n!!!*!!!!!!!!!!!!!!=!!!!!!!!!!!!!!!\\\"*6%:0!%!!)##M\\\"\\\"L_IA\\\"E\\\"']#=Q!!!!%!!!!!!D%#R1!!\\n!#!!\\\"!(U!!!!PQ!!!;=!91/)!\\\"I!]Q!K!>9!2Q(7``U\\\"/A!E!E)!*!%N!#1#E1!H!9-!%A)Z!\\\"]#9A!I\\n!L-!-Q+0!&E#?Q!Z!AM!&Q+.!$-#8A!J!3Y!*!);!\\\"5#]Q!)!J]!/!,W!#!#XQ!Y!C1!/!)R!$A#^1!A\\n!O=!/!%U!$A#3!!3!N9!/!(L!$A$JQ!Y!PU!/!-4!#!#@!!Y!R1!)!+6!$A#<!!D!FQ!%1,)!$5#[Q!%\\n\\\"$1!'Q,D!!Q#P1!%!G5!-A%T!!I\\\"C!!+!EQ!,1%/!!I#4!!S!P-!#!,T!!A#]Q!)!]M!!Q,W!#!#*!!Y\\n!C1!/!)E!$A#*!!Y!44`_A%U`_!$%Q!A!R-!)!,)!$5#S!!V!MA!.11A!#!\\\"6!!+!L%!0Q&;!$A$,Q!E\\n!RE!%A).!#1!!!!#!!!!!Q!!!\\\"1!!Q!\\\"!!!!&!!%!.!!!!!Q!#!!\\\"!!1!#%!*1!J!#Y!/A!`!&I!KQ#\\\\\\n!-!!QA$%!-M!TQ$5!.9!W1$=!6)A%S!:)#9AL0``!!!!)!!F!#=!,!!Q!$]!11#L!,M!Q!$#!-1!RA$/\\n!.1!VA$:!.M\\\"5C!4)\\\"EA*C#M````Y@`?`^X`W``;`^<`V@_(`XH`>@^U`X0`=P^Q`WT`;`^J`WD_]_!U\\nY#`A)^_?!!%!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\\n!!!!(Q\\\"I!(5!EA#Q!,Y!RA$=!1)\\\"%A%Y!85\\\"DQ(\\\"!@E#$!*6!IQ#G!,/!OA$&Q.#!W9$@!/1!\\\\]$VQ0E\\n!`U%&A1F\\\"%%%6Q3$\\\"+1%VA4`\\\"4U&4Q6Q\\\"91&IA7]\\\">)&[!8V\\\"BI'-Q:\\\"\\\"FI':A:S\\\"HY'I1<?\\\"OI'^A=#\\n\\\"QY('A=G\\\"T)(0A>+\\\"V9(9A?=\\\"[Q(O1@'\\\"^9)&1AC!!!!!A\\\"B``A\\\"2A,F!!-!$Q!!!1-D!R)G.41W-T)7\\n&21')Q%_&[=8.T]`.$-`0T-#Z@YD!>X^%TEM,$I[,#M[!!!&!\\\"L`^1.O!MY!#Q!0!\\\"E!*1!P!!!3.D-S\\n&B55\\\"C-C*D5F!3-\\\"\\\"\\\"55-T)W.41G)Q!W-T)7&21')S)G.496&$-S.D5U*C-;9%Z.9'\\\".47%#RP[&P!&\\\\\\n`HIJ&\\\"=8&!&.95V.8V^.47'$+B-8&R-#>&J;662<7V3E`4U#QWA]0\\\"Y?(B\\\\_HFN<6&6<7V5]0$U@(BU@\\n!!%!+A)_!-A$)A!$!!!4\\\"S-HS!S%$A-CZ/1!!1\\\"(`S5\\\"W1/)!!]!!\\\"9#.413.T-6\\\"A)6&\\\")8&3/V<G^D\\nQ':R<W/`@Q%IK[U\\\"+VQ3:`\\\\@GJD_YG=3!!(``@]F!9]$C!!0!!!8.493.41#*T5T&B)6&!)(!G.P=7<!\\n9W^O9.M3:Q%?G*I\\\")7=380\\\\6L;P_W&Q!!!%!*0_%!1M!K!!$!!!F!S-4!1NL@$3I`NQ\\\"*0``!#1\\\"#1(J\\n!;Q!!A\\\",!!!!!1!E``A\\\"#1$$!!M!!\\\"9G.41W-T)7&21')W-`0T1T0T]T#$EM,$I[,#M[!!!#!#=!\\\"!*M\\n!OI!#Q!8!!!3.D-S&B55\\\"C-C*D5E*C-C\\\"B55&D-S.D5HD*;7D9S8FYM\\\"AS9\\\\/S9F0$QF!C4'RKSORM;O\\n7F^@7FR@8VQ!!1!3!!!\\\"2A,<!!5!!\\\"-V)2%D%2)\\\".-U#)\\\\D^*1)D!!!\\\"!\\\"]!#A)@!OI!'!!!0A)V.#9D\\n)A98)TY#-T)7&21'\\\"T-6)47#@&1>(\\\"UA!<Y$3(2(?XC,;0L_!OFO>45A*$%P785X?G&INEC@EQ!!!1!I\\n``I#,1,L!#I!!\\\")W-T)7&B55\\\"A=6&B55\\\"A9D)C9H-Q97-T)W.41G)S-V-R9W.41G)S)'\\\"S-UB(:.<4B#\\n+HE[<ER^E1/`!C9G(3%R.S-C*D5?'BU<!L]#=HEV7TF%51Y%,8]`9$:Z@3AM*\\\"YG**]\\\"'SE@(SE?!!!#\\n!$-!!!++!N!!#A!.!!!X.1%T%4-6)R5D.2-(-T-\\\"-^>.4=90CIJYIA'W`F+K?(A\\\"?^%!!1\\\":!!!#9Q,<\\n!#!!!!%B&49W-T)7&B55\\\"C-C*C9H-R97-T)W.41G)S)'\\\"S-2)1)\\\\`N141CB)93['>V.Z1!'`!S)B)S1G\\n*\\\"MB!\\\\]\\\"XA)O<R191GR!>I=Z:E)8)D!I*SE<&!'[!!)!/@`\\\\!EM#[1!:!#5!!!!G)S)'\\\"T9W-T)7&21'\\n\\\"C-C*D5U.D-S&B=D\\\"A96&\\\"9T-D9V.#9D!8MA(S]F!22-,G&V08./GXG!DH.X\\\"\\\\:A,3IH*#EJ*1)L)&B?\\n(S2Y=%JP0-'RR,C\\\"8]EI*3=K+39F+A!\\\"!\\\"=!!!(\\\\!NI!\\\"A!!!1-D%S%V)1(\\\\]-HS`O-\\\"Z!**`<=#-KA!\\n!!-!-``T!FE#[A!;!#9!-A!!%D5U.D9T-B97&21'\\\"R97&21'\\\"C-C*C9V.$9X.C9D)A96&\\\"9T-D9V\\\"A96\\n&\\\"9T-D9V.#9D2$FU666U/3]K.$:+@5R-@5IW./ME(BUF*2U>*7AP,C=H,3YG!<ZI.FEV.6EW.5U8'VI^\\n37EW.GF*06I<H3=I)C)G*C,/,39E,CYE*CU!!A!J``M#/1,L!\\\"E!*1!!.D-S.D5'\\\"C-C*D5U.D9T-B96\\n&!9D)C9G*T-W.D5U*C-C\\\"B55&D0_0CUB&%AN9(A_=UW:?87/47]\\\\\\\",>B+#EE*#EJ*JF68BUC?(&+<TSZ\\nM-8#0W=]S#ED+#AJ*C-K!0``!#4`_!%*!F5!)A!*!!!!\\\"Q!*!!!\\\"EA!#!\\\"8`_!(`!P5!&Q!D!!!!&B55\\n\\\"A=()S=T-D9V.#9D)A96)S9W.D-#*D5U.D-S&B55\\\"C-\\\"?Y2Z9Q7N\\\"EB%3\\\"U:(\\\"WZ!D>Q5HE`0T1T0T]T\\n!P6Q;&NK!EH((SA<(S%=075\\\\`1-Z,#Q[/CQL/A!#!!A!!!,L!M%!\\\"Q!+!!!F)Q=D!4-\\\")Q-H\\\"Q(W_C</\\n!1(C!1$06UR,=X-#Q@U`!1HEZ!!!!Q!Y!!!#A1,\\\"!!Y!&1!>!!!!&B55\\\"C-B%3%S&B55\\\"A=H-T)V.#-D\\n%D5U*C-D&4-#/%F]=0[D!6*M?U%W`G.+3G/]*S2R=A&=8TV;:A,\\\"9&=_5Q]`04`_?4YA)I!!!!%!)0`\\\\\\n!N%#S!!<!!!3.D9T-B98)S9G)S)'&217-T)W.T-'\\\"C-C*C9V)&?A;)3U'N-41SR%56&%,%-4URKUB'CA\\n6Q(+IVO.?3AK96&393II?9V<IWE!!A!Y!!!#PQ,\\\"!!I!%Q!!!\\\"97&21'\\\"C-B%3%3.D5U*C-D%4-\\\"PK>;\\n7[>O`OE\\\"&U>C9F:%2!,\\\"7;\\\"H:K\\\"<!M(^\\\\&Z76V`_FA!!!1!Y!!!\\\"_Q,\\\"!!M!!\\\"-6-R5D&4-6)2%B&@TB\\nY@`_01($!C2TF8_>!M'>!!!\\\"!$A!!!)7!M%!#1!!!25B&4-6)R%D%1)7`O<1U-1#Q:R]F@\\\\M!M%!!1!A\\n``M#V1,)!\\\"Y!!!%G*C-C\\\"B55&D-S.S-V)25/!C-C*C9V.$9W-T)7&Q([%4MI3F6<6W=MR1&O&VG)6WKD\\n76GC;I7O&1(:(\\\"ZA56N@89W_/')`7[.J;+.<A']!!!%!/!!!!K]#Q1!,!!!\\\"%3-2)R%D%4-2-R%#L]4P\\nR-4P!M(^0Q%<`O5#Q@\\\\X!1E!!!%!/!!!!0Q#Q1!$!!!4%3-2`-1#Q@U`!M%!!1!3``E##Q,\\\"!!U!!!%2\\n&!9D)C9V-R9T-D52!AO\\\"=8C0QA%].A,\\\"`CVX@I:_5U1\\\"UQ!\\\"!$A!!!,'!M%!#A!!)1-2)R%T%2-T!1%\\\"\\nW>X%R.PC`PU\\\"%!%V`MM#Q@\\\\1!4$_KP[6!!%!/!!!!>=#Q1!&!!!X-R5B%40]W`ZBR*;7!M%!!!%!/!!!\\n!W]#Q1!-!!!\\\"%3-2!S-$%3-2-R-4!W`%B;3'R/WRL1,\\\"`4]\\\"B@Z\\\\!9D_?!,\\\"`D9\\\"SA!!!1!Y!!!#R1,\\\"\\n!!E!!#%D!2%D%4-\\\"%4-#R=4__]4%!18%!9L_>A,\\\"`H%\\\"DQ!#!#$`_1,T!MQ!$Q!<!!!%*C9V.$9W-T)7\\n&B55\\\"A9D.D9V.#9D)A96&\\\"9T!3?G97'G9W3F9'#G9UN86UN-6F:-\\\"VWF;'CF8&SF;'CF8<:C5F2B9624\\n91!!!A!Y!!!#:1,\\\"!!Q!%Q!!!!9')S-6)R%B-B97&19V.#-D&4-#:4NX6G(%!366>TT)5UZ/!::J0_Y#\\nQ4RK25R-4:E!!A!A`YI$\\\"1,-!\\\"-!(Q!!\\\"3=')S)G*D5U.D9T-B97&21'\\\"R=!&D-S.D5U*C-C\\\"B5#'UYB\\n)G/G97'G9W3F9%9^F@XD6ER,6V>,4&:W>1:>J7BIJ6R=J7B8ET'_!9:B9F*597&5!!)!/!!!!HA#Q1!/\\n!\\\"=!!#%$)R%D%3%S&B96&!9(%Q%T-D9V.#9D)Q'>D\\\"8%!466>DR04*`_B'%I+#EH91%%`PQ#Q4NH1%BN\\n&`\\\\N!9IG*#)H!!!\\\"!#0`_1**!MQ!+A!!&C9H-R97-T)W.41G*SY#.41W.D-S&B=D*C9D)A96&\\\"97&RY#\\n&21'\\\"C0(HA<2!S9?'S-[15660U2Y4(O4\\\">5\\\"*2U7(\\\"]O,5.80T^X51>V<35C'RA@)B58+V.$2'%S=WAA\\n)\\\"I9&\\\"U6%\\\"=N54Y`:$I!!1!2!!!#3Q,\\\"!!=!!!%6)R%D%3-V!EO]R,I#Q:T^WQ)FH!!!!1!V``E#F!,\\\"\\n!\\\"-!!\\\"-2&\\\"9T-D9V%4-2&!9')S)G*D52_$5W.D@%5IV76I>.!M(_:TE_0TA\\\"G@ZH99F&29BC!:E!!1!%\\n!!!#ZA,\\\"!!9!!!%$)Q-T%R-#ZP0\\\\^.+AHQ,\\\"`4]#Q@Y$!@U!!!%!'Q!!\\\"\\\"E#Q1!-!!!\\\"!S-$!S-$-R-4\\n-R-4\\\"\\\"GN]7&D];P55G`8<&)#Q@U`!<$_5!,\\\"`BY\\\"YPYC!>Y!!!%!$!!!!NA#Q1!,!!!B*Q=D%Q-T&T=T\\n!R-\\\"]9FVX_8NZY6SX_,RR]=\\\";1&9QM,_H@[C!!!\\\"!!1!!!+Z!M%!#!!!!1-6)T5$-R-4!LHYR@DA@(Q#\\nQ@Y@Y/!\\\"Y@\\\\Q!2!!!!%!-A!!!D-#Q1!*!!!F)25B.1%B.3%6!1Y\\\"*@X`!3,_XA)\\\"HZ_6!9[?F1!!!1!+\\n!F=\\\"\\\"!..!!-!!!%6*T5\\\"\\\"0I#X)6CF!!#!!I#<!&_!QQ!#Q!8!!!3*D5U.D-S&B55\\\"C-S*D5U.D-S&B55\\n\\\"C-X,3UC)SYO)\\\\-N,3)C,CYC!GQN)C-O,C-C,3UC)SYO)S)N!!)!,1\\\"Y!C%\\\"VA!&!!M!!$=H.T-(&T-H\\n.T-(&XZ25<.45TV25<.45XCPL[_PL[_PLQ!!!1!+!F=\\\"\\\"!..!!-!!!%(.4=\\\"\\\"0L[!LFCB8%!!!)!-A\\\"Y\\n!C9\\\"VA!&!!M!!\\\"-H-R=()S5H-R=()Y:5N&\\\"1N!&%6,215,1\\\"*[_PL[_PL[```Q!)!!!#[Q0A!#)!&A!!\\n!!=!-!$Q!*0``Q!)!!!#[Q/[!#)!&A!!!!=!2A$0!*0``Q!)!!!#[Q/@!#)!&A!!!!=!-1#W!*-!!A!$\\n!!!$I1,\\\"!!]!%A!!!25T&3-6-R5B.3-()Q%B&1%2!Q+KW>HX`E8;..5\\\"81*\\\"`E73!C:TF)/=<'Q#Q:P_\\nWA%M`N1!!!%!)0\\\\O!N%#S!!L!!!E.D=T\\\"A9(&4)7&21')S-V-T)V.#-D.3Y#.41W.D-S&B=D*C9D)A96\\n&\\\"9T!;B$%^-8E7QR569\\\\IYQB)5Z;BEF8I'C%N\\\"L4%U-M2&&22+]K+'K)%#1[0$U[:R56@QNAG7\\\"IIVO.\\n?3AK96&391$``Q!Y!!!\\\"_Q0A!#)!'A!!!!=!-!#,!*0``Q!Y!!!\\\"_Q0A!#)!'A!!!!=!-Q#,!*0``Q!Y\\n!!!\\\"_Q/[!#)!'A!!!!=!2A\\\"L!*0``Q!Y!!!\\\"_Q/@!#)!'A!!!!=!-1\\\"2!*0````[!!!\\\"/A/[!#)!(A!!\\n!!=!2P`Q!*0````A!!!\\\"6!/@!#)!(A!!!!=!-@`7!*0``Q!A``E#]Q/[!#)!*!!!!!=!2A$A!*0``Q!A\\n``E#]Q/@!#)!*!!!!!=!-1$'!*0``Q!V``E#F!0A!#)!+A!!!!=!-!$<!*0``Q!V``E#F!/[!#)!+A!!\\n!!=!2A#[!*0``Q!V``E#F!/@!#)!+A!!!!=!-1#A!*-!!A!A``5$^Q,-!\\\"I!*A!!!4-6)R5T&3%V\\\"A9(\\n)C9G.41W.D-S&B=V)25D!\\\"9T-D9V.#9D)A96!PDBY@`_03.@.W+@7FK@9D:A)Q($``XQ6ER,6V>,4&9\\\"\\nM*3!H$9@)!*>JGFJJFQA)$7=`OBD9V259G*5!!!\\\"!!I#6Q&+!S=!\\\"1!!%Q=V.R=6K['BHQ+H5)..49-!\\n!!%!0Q%*!H-\\\"L!!$!!!\\\"&3%V!H0^T!'MI[-!!1!Y!;=\\\",A,\\\"!!-!!\\\"-T!S.IRH/$!M(_ZP``!#4`_!--\\n!--!)Q!*!1)!!!!D!!E#!Q!!!!)!#1!!!!%!%P`\\\\!PQ#S!!M!!!E.D=T\\\"A9D)C9H)T5T.41X)T5T.D9T\\n-B98)S9G)S)'\\\"T-6)Q96&\\\"=T&3-7&D-\\\"UE13V\\\"KVB(_S(U=Y!4F)),&_B,5;V\\\"*%,#9\\\\&*+Q!1'QF\\\"1^\\n*L!K*XG.B(&?&!](8W_#D8EH+B]>8Q=0$1>?(S%!!!%!*!%*!?E\\\"L!!$!!!\\\"&3%V!?H_/Q'MI[-!!!!&\\n!%)!!Q!\\\"\\\"!E!!1!3!!!!!Q!\\\"\\\"!E!!A!/!\\\")!!Q!\\\"\\\"!E!!Q!7!#!!!Q!\\\"\\\"!E!\\\"!!3!!!!!Q!\\\"\\\"!E!\\\"A!3\\n!!!!41\\\"J!'Y!>1\\\"J!(1!61\\\"O!'5!5A\\\"F!'=!>1\\\"M!'%!=A\\\".!'E!<A\\\"V!'E!>!\\\"6!'Y!:1!N!$%!!Q!!\\n!!!!!0_V!$)!!!!!!!!!!!!!!!!!!!!!!!!!!!!\\\"!!!!#A!=!\\\"Y!!52'4&1!#!!%!!!!!0``!!!!!!!!\\n!!%!!!!+!#Q!,A!$2%:-6!!5:'6W-A!?:'6W91!?!!1!!!!!``]!!!!!!!!!!!!!\";\nfunction sousTitres(mots) {   // mots : [{ texte, debut, fin }]\n  const groupes = [];\n  for (const m of mots) {\n    const g = groupes.at(-1);\n    if (g && g.length < 3 && (g.map(x => x.texte).join(' ') + ' ' + m.texte).length <= 17 && !/[.!?…]$/.test(g.at(-1).texte)) g.push(m); else groupes.push([m]);\n  }\n  const lignes = [];\n  groupes.forEach((g, n) => g.forEach((m, k) => {\n    const suivant = g[k + 1] || groupes[n + 1]?.[0];\n    const fin = suivant ? (g[k + 1] ? suivant.debut : Math.min(suivant.debut, m.fin + 0.4)) : m.fin + 0.4;\n    const texte = g.map((x, i) => i === k ? '{\\\\c&H00E6FF&\\\\fscx108\\\\fscy108}' + x.texte + '{\\\\c&HFFFFFF&\\\\fscx100\\\\fscy100}' : x.texte).join(' ');\n    lignes.push('Dialogue: 0,' + temps(m.debut) + ',' + temps(Math.max(fin, m.debut + 0.05)) + ',Mot,,0,0,0,,' + texte);\n  }));\n  return Buffer.from(['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 720', 'PlayResY: 1280', 'WrapStyle: 2', 'ScaledBorderAndShadow: yes', '', '[V4+ Styles]',\n    'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',\n    'Style: Mot,MinuitUne,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,350,1', '',\n    '[Fonts]', 'fontname: minuitune_0.ttf', POLICE, '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text', ...lignes, ''].join('\\n'), 'utf8').toString('base64');\n}\nconst fichierASS = b64 => ({ data: b64, fileName: 'sous-titres.ass', mimeType: 'text/plain', fileExtension: 'ass' });\n// Voix fortes et régulières. Pas de loudnorm : il échoue sur un son totalement silencieux.\nconst FORT = 'aresample=48000,speechnorm=e=8:p=0.9,acompressor=threshold=0.1:ratio=3:attack=5:release=80:makeup=2,alimiter=limit=0.95:level=0,apad';\n// Dernier passage des voix : c'est celui que « Contrôle des durées » a accepté.\nlet pistes = [];\nfor (let tour = 0; tour < 10; tour++) { try { const t = $('Générer les voix').all(0, tour); if (!t.length) break; pistes = t; } catch (e) { break; } }\nconst ecoutes = $input.all().map(i => i.json);\n\n// Le montage peut enlever des blancs, mais la vidéo doit rester au-dessus de 61 s.\nconst total = clips.reduce((a, b) => a + b, 0);\nconst coupeMax = Math.max(0, (total - 62) / Math.max(1, scenario.scenes.filter(s => s.type === 'dialogue').length));\n\nreturn $('Télécharger les clips').all(0, $runIndex).map(item => {\n  const r = item.json, { index, duree } = r.contexte, sc = scenario.scenes[index];\n  if (!r.ok || !item.binary?.data) throw new Error('[Téléchargement du clip, plan ' + (index + 1) + '] ' + (r.erreur || 'fichier absent'));\n  const voix = pistes.find(p => p.json.contexte.index === index) || pistes[0];\n  const mots = sc.texte.toUpperCase().replace(/[{}\\\\\"«»]/g, '').replace(/'/g, '’').replace(/\\s+([?!:;,.…])/g, '$1').split(/\\s+/).filter(Boolean);\n\n  // Début et fin de chaque mot entendu. Le texte affiché reste celui du scénario, sans faute.\n  let entendus = [];\n  if (sc.type === 'dialogue') entendus = (ecoutes.find(e => e.contexte?.index === index && e.ok)?.corps?.words || []).filter(w => w.end > w.start);\n  const fiable = entendus.length > 0 && entendus.length >= mots.length / 2 && entendus.length <= mots.length * 2;\n  if (!fiable) {\n    const d = sc.type === 'voix_off' ? voix.json.corps.duration : Math.min(duree - 0.3, mots.length / 2.7 / vitesse);\n    const debut = sc.type === 'voix_off' ? 0.05 : 0.2, poids = mots.map(m => m.length + 2), somme = poids.reduce((a, b) => a + b, 0) || 1;\n    let t = debut; entendus = mots.map((m, i) => { const w = { start: t, end: t + d * poids[i] / somme }; t = w.end; return w; });\n  }\n  const a = (i, cote) => { const p = i * entendus.length / mots.length, k = Math.min(entendus.length - 1, Math.floor(p)); return entendus[k].start + (p - k) * (entendus[k].end - entendus[k].start) * (cote || 1); };\n  const places = mots.map((texte, i) => ({ texte, debut: a(i), fin: i + 1 < mots.length ? Math.max(a(i) + 0.05, a(i + 1)) : entendus.at(-1).end }));\n\n  // Blancs avant le premier mot et après le dernier : on les coupe, dans la limite permise.\n  let avant = 0, apres = 0;\n  if (sc.type === 'dialogue' && fiable) {\n    avant = Math.min(coupeMax, Math.max(0, entendus[0].start - 0.12));\n    apres = Math.min(coupeMax - avant, Math.max(0, duree - entendus.at(-1).end - 0.3));\n  }\n  const image = n => Math.floor(n * 30) / 30;\n  avant = image(avant); const longueur = (duree - avant - image(apres)).toFixed(3);\n\n  const son = sc.type === 'voix_off'\n    ? '-filter_complex \"[0:a:0][1:a:0]amix=inputs=2:duration=longest:weights=0.25 1:normalize=0,' + FORT + '[a]\" -map 0:v:0 -map \"[a]\"'\n    : '-map 0:v:0 -map 0:a:0 -af \"' + (sc.type === 'action' ? 'aresample=48000,alimiter=limit=0.7:level=0,apad' : FORT) + '\"';\n  return {\n    json: {\n      action: 'api', service: 'montage', methode: 'POST', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/upload', contexte: { index, duree },\n      commande: 'ffmpeg -y -i {input0} -i {input1} ' + son\n        + ` -vf \"scale=${l}:${h}:force_original_aspect_ratio=increase,crop=${l}:${h},setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=2`\n        + (cfg.SOUS_TITRES === 'OUI' && mots.length ? ',ass={input2}' : '') + ',format=yuv420p\"'\n        + ' -ac 2 -c:v libx264 -preset medium -crf 20 -c:a aac -b:a 160k'\n        + (avant > 0 ? ' -ss ' + avant.toFixed(3) : '') + ` -t ${longueur} -movflags +faststart {output}`,\n    },\n    binary: {\n      data: { ...item.binary.data, fileName: 'clip.mp4', mimeType: 'video/mp4' },\n      voix: { data: voix.json.corps.audio, fileName: 'voix.mp3', mimeType: 'audio/mpeg', fileExtension: 'mp3' },\n      soustitres: fichierASS(sousTitres(places)),\n    },\n  };\n});"
       },
       "id": "50147393-6484-4b95-8fe2-e94b40689fc2",
       "name": "Ajouter la voix au clip",
@@ -1463,7 +1678,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Filtre concat en une seule chaîne : Upload-Post bloque « ; » et refuse « -f concat ».\nconst cfg = $('Configuration').first().json;\nconst { urls } = $input.first().json;\nconst n = urls.length;\nreturn [{ json: {\n  action: 'api', service: 'upload_post', methode: 'POST', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/upload', contexte: { index: 0 },\n  corps: {\n    files: urls, output_extension: 'mp4',\n    full_command: 'ffmpeg -y ' + urls.map((_, i) => `-i {input${i}}`).join(' ')\n      + ' -filter_complex \"' + urls.map((_, i) => `[${i}:v:0][${i}:a:0]`).join('') + `concat=n=${n}:v=1:a=1[v][a]\"`\n      + ' -map \"[v]\" -map \"[a]\" -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -ar 48000 -movflags +faststart {output}',\n  },\n} }];"
+        "jsCode": "// Filtre concat en une seule chaîne : Upload-Post bloque « ; » et refuse « -f concat ».\nconst cfg = $('Configuration').first().json;\nconst { urls } = $input.first().json;\nconst n = urls.length;\n// Avec une musique : deux filtres séparés, car « ; » est bloqué. La musique tourne en boucle, bien en dessous des voix.\nconst musique = /^https?:\\/\\//.test(cfg.MUSIQUE_URL || '') ? cfg.MUSIQUE_URL : '';\nconst { clips } = $('Contrôle des durées').last().json;\nconst video = musique\n  ? ' -stream_loop -1 -i {input' + n + '} -filter_complex \"' + urls.map((_, i) => `[${i}:v:0]`).join('') + `concat=n=${n}:v=1:a=0[v]\"`\n    + ' -filter_complex \"' + urls.map((_, i) => `[${i}:a:0]`).join('') + `concat=n=${n}:v=0:a=1,[${n}:a:0]amix=inputs=2:duration=longest:weights=${Number(cfg.VOLUME_MUSIQUE) || 0.15} 1:normalize=0,alimiter=limit=0.95[a]\"`\n    + ' -t ' + clips.reduce((a, b) => a + b, 0) + ' -shortest'\n  : ' -filter_complex \"' + urls.map((_, i) => `[${i}:v:0][${i}:a:0]`).join('') + `concat=n=${n}:v=1:a=1[v][a]\"`;\nreturn [{ json: {\n  action: 'api', service: 'upload_post', methode: 'POST', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/upload', contexte: { index: 0 },\n  corps: {\n    files: musique ? [...urls, musique] : urls, output_extension: 'mp4',\n    full_command: 'ffmpeg -y ' + urls.map((_, i) => `-i {input${i}}`).join(' ')\n      + video\n      + ' -map \"[v]\" -map \"[a]\" -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -ar 48000 -movflags +faststart {output}',\n  },\n} }];"
       },
       "id": "ec67b75d-dc9d-48ba-815d-d74f85467067",
       "name": "Préparer l'assemblage",
@@ -1813,7 +2028,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst { lien, statut, details } = $input.first().json;\nreturn [{ json: { video_id: etat.video_id, lien, statut, details, cout_usd: cout } }];"
+        "jsCode": "// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Transcrire les clips', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst { lien, statut, details } = $input.first().json;\nreturn [{ json: { video_id: etat.video_id, lien, statut, details, cout_usd: cout } }];"
       },
       "id": "c196696c-bde6-4a94-80a7-f5de751afe61",
       "name": "Calculer le coût",
@@ -1990,7 +2205,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Toutes les étapes en échec arrivent ici : on note l'échec et le coût réel, puis on s'arrête.\n// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst e = $input.first().json;\nconst message = String(e.error?.message || e.error || e.message || 'Erreur inconnue').replace(/\\s*\\[line \\d+[^\\]]*\\]\\s*$/, '');\n// Scènes déjà montées et rien d'envoyé à TikTok : on donne de quoi finir la vidéo sans repayer xAI.\nlet reprise = '';\ntry {\n  const lire = nom => { const r = []; for (let t = 0; t < 200; t++) { try { const l = $(nom).all(0, t); if (!l.length) break; r.push(...l.map(i => i.json)); } catch (x) { break; } } return r; };\n  const d = lire('Contrôle des durées').at(-1);\n  const jobs = lire('Lancer le montage').filter(j => j.ok && j.corps.job_id).sort((a, b) => a.contexte.index - b.contexte.index);\n  if (!message.includes('[Montage des scènes] Le travail FFmpeg a échoué') && jobs.length === d.clips.length && !lire('Publier sur TikTok').length) {\n    reprise = ' >>> REPRISE POSSIBLE sous 24 h sans repayer xAI, avec le workflow « Minuit Une - Récupération ». Texte à copier : REPRISE[' + jobs.map(j => j.corps.job_id).join(',') + ']TITRE[' + d.scenario.legende + ' ' + d.scenario.hashtags.join(' ') + ']FIN';\n  }\n} catch (x) {}\nreturn [{ json: { video_id: etat.video_id, statut: 'echec', details: message.slice(0, 1500) + reprise, cout_usd: cout } }];"
+        "jsCode": "// Toutes les étapes en échec arrivent ici : on note l'échec et le coût réel, puis on s'arrête.\n// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Transcrire les clips', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst e = $input.first().json;\nconst message = String(e.error?.message || e.error || e.message || 'Erreur inconnue').replace(/\\s*\\[line \\d+[^\\]]*\\]\\s*$/, '');\n// Scènes déjà montées et rien d'envoyé à TikTok : on donne de quoi finir la vidéo sans repayer xAI.\nlet reprise = '';\ntry {\n  const lire = nom => { const r = []; for (let t = 0; t < 200; t++) { try { const l = $(nom).all(0, t); if (!l.length) break; r.push(...l.map(i => i.json)); } catch (x) { break; } } return r; };\n  const d = lire('Contrôle des durées').at(-1);\n  const jobs = lire('Lancer le montage').filter(j => j.ok && j.corps.job_id).sort((a, b) => a.contexte.index - b.contexte.index);\n  if (!message.includes('[Montage des scènes] Le travail FFmpeg a échoué') && jobs.length === d.clips.length && !lire('Publier sur TikTok').length) {\n    reprise = ' >>> REPRISE POSSIBLE sous 24 h sans repayer xAI, avec le workflow « Minuit Une - Récupération ». Texte à copier : REPRISE[' + jobs.map(j => j.corps.job_id).join(',') + ']TITRE[' + d.scenario.legende + ' ' + d.scenario.hashtags.join(' ') + ']FIN';\n  }\n} catch (x) {}\nreturn [{ json: { video_id: etat.video_id, statut: 'echec', details: message.slice(0, 1500) + reprise, cout_usd: cout } }];"
       },
       "id": "62f459ec-48f9-4bfc-808f-d01a1bfd4f89",
       "name": "Consigner l'échec",
@@ -2385,6 +2600,30 @@
               },
               "renameOutput": true,
               "outputKey": "fichier GET"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "17a7b195-5b7a-40d6-8a24-fdb30a666ede",
+                    "leftValue": "={{ $json.service + ' ' + $json.methode }}",
+                    "rightValue": "transcription POST",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "transcription POST"
             }
           ]
         },
@@ -2567,6 +2806,11 @@
               "inputDataFieldName": "voix"
             },
             {
+              "parameterType": "formBinaryData",
+              "name": "file2",
+              "inputDataFieldName": "soustitres"
+            },
+            {
               "parameterType": "formData",
               "name": "full_command",
               "value": "={{ $json.commande }}"
@@ -2631,6 +2875,56 @@
         2850
       ],
       "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.methode }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formData",
+              "name": "language",
+              "value": "fr"
+            },
+            {
+              "parameterType": "formData",
+              "name": "url",
+              "value": "={{ $json.adresse }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "45bafcda-0ef5-449b-8ec5-6d858ebc82ea",
+      "name": "Transcrire chez xAI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        3030
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_xAI",
+          "name": "xAI"
+        }
+      }
     },
     {
       "parameters": {
@@ -2722,7 +3016,7 @@
     },
     {
       "parameters": {
-        "content": "## ⚙️ À faire une seule fois\n1. **Nœud « Configuration »** : remplis `PROFIL_UPLOAD_POST` et `EMAIL_ALERTE`. Tout le reste a déjà une valeur.\n2. **Clés** : crée 2 credentials « Header Auth » nommés exactement **xAI** et **Upload-Post** (voir GUIDE.md), puis vérifie-les dans les 5 nœuds du bloc « Moteur d'appels », tout en bas.\n3. Menu **⋯ > Settings > Error Workflow** : choisis « Minuit Une - Alertes ».\n4. Lance **Test manuel** : la vidéo est publiée en privé (`MODE` = TEST).\n5. Quand le résultat te plaît : `MODE` = **AUTO**, puis active (Publish) le workflow.",
+        "content": "## ⚙️ À faire une seule fois\n1. **Nœud « Configuration »** : remplis `PROFIL_UPLOAD_POST` et `EMAIL_ALERTE`. Tout le reste a déjà une valeur.\n2. **Clés** : crée 2 credentials « Header Auth » nommés exactement **xAI** et **Upload-Post** (voir GUIDE.md), puis vérifie-les dans les 6 nœuds du bloc « Moteur d'appels », tout en bas.\n3. Menu **⋯ > Settings > Error Workflow** : choisis « Minuit Une - Alertes ».\n4. Lance **Test manuel** : la vidéo est publiée en privé (`MODE` = TEST).\n5. Quand le résultat te plaît : `MODE` = **AUTO**, puis active (Publish) le workflow.",
         "width": 760,
         "height": 360,
         "color": 4
@@ -2770,7 +3064,7 @@
     },
     {
       "parameters": {
-        "content": "## 3. Images et clips\nUne image de référence des personnages, puis une image 9:16 par scène à partir de cette référence, puis un clip par image : muet pour le narrateur, avec la voix du personnage et les lèvres synchronisées pour les dialogues. Suivi toutes les 15 s, 15 minutes au plus. **Un clip accepté n'est jamais relancé**, on reprend seulement son suivi.",
+        "content": "## 3. Images et clips\nUne image de référence des personnages, puis une image 9:16 par scène à partir de cette référence, puis un clip court par image, avec la voix du personnage ou les bruitages. Suivi toutes les 15 s, 15 minutes au plus. **Un clip accepté n'est jamais relancé**, on reprend seulement son suivi.",
         "width": 2500,
         "height": 130,
         "color": 6
@@ -2786,7 +3080,7 @@
     },
     {
       "parameters": {
-        "content": "## 4. Montage chez Upload-Post\nVoix off ajoutée aux plans du narrateur, voix des personnages gardée dans les dialogues, volume égalisé (durée exacte, 30 images/s, H.264, AAC), puis les scènes sont collées avec le filtre concat en une seule chaîne, car le point-virgule est bloqué.",
+        "content": "## 4. Montage chez Upload-Post\nChaque clip est écouté pour caler les sous-titres mot par mot et couper les blancs. Volume égalisé (durée exacte, 30 images/s, H.264, AAC), puis les scènes sont collées avec le filtre concat en une seule chaîne, car le point-virgule est bloqué.",
         "width": 2500,
         "height": 130,
         "color": 3
@@ -2989,7 +3283,112 @@
       "main": [
         [
           {
+            "node": "Préparer l'essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer l'essai": {
+      "main": [
+        [
+          {
+            "node": "Essayer le montage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle de l'essai": {
+      "main": [
+        [
+          {
+            "node": "Attendre l'essai",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Résultat de l'essai": {
+      "main": [
+        [
+          {
+            "node": "Essai réussi ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Essayer le montage": {
+      "main": [
+        [
+          {
+            "node": "Contrôle de l'essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre l'essai": {
+      "main": [
+        [
+          {
+            "node": "Suivre l'essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suivre l'essai": {
+      "main": [
+        [
+          {
+            "node": "Résultat de l'essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Essai réussi ?": {
+      "main": [
+        [
+          {
             "node": "Préparer le scénario",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attendre l'essai",
             "type": "main",
             "index": 0
           }
@@ -3348,6 +3747,24 @@
         ]
       ]
     },
+    "Préparer l'écoute": {
+      "main": [
+        [
+          {
+            "node": "Transcrire les clips",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Ajouter la voix au clip": {
       "main": [
         [
@@ -3439,6 +3856,17 @@
       ]
     },
     "Télécharger les clips": {
+      "main": [
+        [
+          {
+            "node": "Préparer l'écoute",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcrire les clips": {
       "main": [
         [
           {
@@ -3819,6 +4247,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Transcrire chez xAI",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -3878,6 +4313,17 @@
       ]
     },
     "Télécharger un fichier": {
+      "main": [
+        [
+          {
+            "node": "Analyser la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcrire chez xAI": {
       "main": [
         [
           {

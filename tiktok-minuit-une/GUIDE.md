@@ -43,8 +43,8 @@ Garde bien le mot `Bearer` ou `Apikey`, puis **un espace**, puis la clé.
 
 1. Crée un workflow vide > menu **⋯** > **Import from file** > `workflow-erreurs.json`. Enregistre.
 2. Recommence avec `workflow-tiktok.json`. Enregistre.
-3. Dans le workflow principal, tout en bas, bloc **« Moteur d'appels »** : ouvre les 5 nœuds ci-dessous et vérifie que la clé est sélectionnée.
-   - Clé `xAI` : « Lire chez xAI », « Créer chez xAI »
+3. Dans le workflow principal, tout en bas, bloc **« Moteur d'appels »** : ouvre les 6 nœuds ci-dessous et vérifie que la clé est sélectionnée.
+   - Clé `xAI` : « Lire chez xAI », « Créer chez xAI », « Transcrire chez xAI »
    - Clé `Upload-Post` : « Lire chez Upload-Post », « Envoyer à Upload-Post », « Envoyer des fichiers à Upload-Post »
 
 ## 5. Le nœud « Configuration »
@@ -61,16 +61,19 @@ Le reste est déjà réglé :
 | Réglage | Valeur | À savoir |
 |---|---|---|
 | `MODE` | `TEST` | `TEST` = vidéo privée ; `AUTO` = vidéo publique |
-| `UNIVERS` | les objets de la maison se réveillent à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
-| `VOIX` | `leo` | voix du narrateur seulement |
+| `UNIVERS` | des objets à corps humain vivent leurs drames à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
+| `VOIX` | `leo` | voix de la phrase d'intro seulement |
+| `SOUS_TITRES` | `OUI` | sous-titres mot par mot. `NON` pour les enlever |
+| `MUSIQUE_URL` | vide | lien direct `https://….mp3` d'une musique que tu as le droit d'utiliser. Elle tourne en boucle : prends un extrait d'une minute au plus, car Upload-Post compte la durée du fichier le plus long |
+| `VOLUME_MUSIQUE` | `0.15` | de 0.05 (discret) à 0.30 (fort) |
 | `MODELE_VIDEO` | `grok-imagine-video-1.5-lite` | voir la remarque ci-dessous |
 | `MODELE_IMAGE` | `grok-imagine-image-2.0` | `grok-imagine-image` coûte moitié moins |
 | `RESOLUTION` | `720p` | |
 | `MAX_VIDEOS_PAR_JOUR` | `2` | compte les vidéos publiées en mode AUTO |
-| `BUDGET_MAX_JOUR_USD` | `7` | compte aussi les tests et les échecs |
+| `BUDGET_MAX_JOUR_USD` | `8` | compte aussi les tests et les échecs |
 | `TARIFS` | tarifs xAI | à modifier seulement si xAI change ses prix |
 
-> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 9,90 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **22** pour deux vidéos par jour.
+> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 10,70 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **23** pour deux vidéos par jour.
 
 ## 6. La Data Table
 
@@ -91,7 +94,7 @@ n8n n'envoie **aucune alerte pour un test manuel**. L'erreur s'affiche alors à 
 
 ## 8. Tester
 
-> Un test est **payant** : environ 2,85 $ chez xAI.
+> Un test est **payant** : environ 3,40 $ chez xAI.
 
 1. Vérifie que `MODE` vaut `TEST`.
 2. Clique sur **Execute workflow** et choisis **Test manuel**.
@@ -113,21 +116,21 @@ Pour tout arrêter : désactive le workflow.
 
 ## Combien ça coûte
 
-Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul pour 64 secondes et 13 plans, en 720p.
+Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul pour 67 secondes et 20 plans, en 720p.
 
 | Poste | Calcul | Coût par vidéo |
 |---|---|---|
-| Vidéo (`1.5-lite`) | 64 s × 0,03 $ + 13 images envoyées × 0,01 $ | 2,05 $ |
-| Images (`image-2.0`) | 14 images créées × 0,04 $ + 13 envoyées × 0,01 $ | 0,69 $ |
+| Vidéo (`1.5-lite`) | 67 s × 0,03 $ + 20 images envoyées × 0,01 $ | 2,21 $ |
+| Images (`image-2.0`) | 21 images créées × 0,04 $ + 20 envoyées × 0,01 $ | 1,04 $ |
 | Histoire (`grok-4.7`) | écriture + relecture, environ 0,05 $ chacune | 0,10 $ |
-| Voix du narrateur | 15 $ / million de caractères | 0,01 $ |
-| **Total** | | **environ 2,85 $** |
+| Voix d'intro et calage des sous-titres | 15 $ / million de caractères, 0,10 $ / heure | 0,01 $ |
+| **Total** | | **environ 3,40 $** |
 
 | Par mois (60 vidéos) | `1.5-lite` | `1.5` (voix fixes) |
 |---|---|---|
-| xAI | environ 171 $ | environ 594 $ |
+| xAI | environ 202 $ | environ 644 $ |
 | Upload-Post Basic | 24 $ | 24 $ |
-| **Total**, plus ton abonnement n8n | **environ 195 $** | **environ 618 $** |
+| **Total**, plus ton abonnement n8n | **environ 226 $** | **environ 668 $** |
 
 - La page générale des prix affiche 0,02 $ et 0,08 $ par seconde : c'est le tarif 480p. En 720p, c'est 0,03 $ et 0,14 $.
 - Le montage utilise environ 2,2 minutes FFmpeg par vidéo, soit 130 à 140 minutes par mois sur les 300 de l'offre Basic.
@@ -154,6 +157,7 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 | `[Vérification des comptes : xai] HTTP 401` ou `400` | la clé xAI est fausse, ou il manque `Bearer ` devant |
 | `[Vérification des comptes : tiktok] …` | vérifie `PROFIL_UPLOAD_POST`, puis reconnecte TikTok dans Manage Users |
 | `[Compte TikTok] Le niveau PUBLIC_TO_EVERYONE…` | ton compte TikTok est privé : passe-le en public |
+| `[Essai du montage] …` | rien n'est payé. Si ça recommence, mets `SOUS_TITRES` à `NON` et relance |
 | `[Budget] …` | normal, c'est la protection. Attends demain ou augmente le budget |
 | `Coupure pendant une demande payante` | la demande n'a pas été renvoyée pour ne pas payer deux fois. Vérifie la console xAI, puis relance |
 | `REPRISE POSSIBLE sous 24 h` | ne relance pas le workflow principal. Importe `workflow-recuperation.json`, copie le texte de `REPRISE[` à `]FIN` dans le nœud « Réglages » (entre les deux accents graves), puis lance-le : la vidéo est terminée et publiée en privé, sans repayer xAI |
@@ -162,9 +166,9 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 
 ## Bon à savoir
 
-- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. Chacune est jouée en 11 à 14 plans, surtout en dialogues, relue une fois pour la cohérence, et finit par une question qui divise.
-- **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.6) dans le nœud « Contrôle des durées ».
-- **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 95 mots. C'est voulu : la durée passe avant.
+- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. Chacune est jouée en 18 à 22 plans de 2 à 4 secondes, dialogues et action, relue une fois pour la cohérence, et finit par une question qui divise.
+- **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.7) dans le nœud « Contrôle des durées ».
+- **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 75 mots. C'est voulu : la durée passe avant.
 - **Un clip accepté puis raté par xAI** arrête la vidéo. Il n'est pas relancé, pour ne jamais payer deux fois.
 - **Mention IA** : `is_aigc=true` est toujours envoyé. Ne le retire pas.
 - **Rémunération TikTok** : le Creator Rewards Program demanderait 18 ans, 10 000 abonnés, 100 000 vues sur 30 jours et des vidéos originales de plus d'une minute. Selon un article tiers, TikTok en **exclurait les contenus entièrement générés par IA**. Je n'ai pas pu le confirmer sur le site de TikTok : vérifie-le dans l'application avant de compter sur ce revenu.
