@@ -1,0 +1,657 @@
+{
+  "name": "Minuit Une - Récupération",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b95bb752-37ac-44d5-8416-b54ca10bc6d8",
+      "name": "Test manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Récupère une vidéo déjà payée : aucun appel à xAI.\nconst PROFIL = 'default';\nconst TITRE = 'Il est minuit une. Écoute bien. #histoire #animation #minuit';\nconst URL = 'https://api.upload-post.com';\nconst TRAVAUX = [   // une ligne par scène, dans l'ordre\n  '51b0187d-6f9a-441e-b379-b787764cfc45',\n  '9364fb27-b249-4a2e-9a88-7ffaa48c4486',\n  '914fe7c3-de45-400b-9c12-8fe686d028a3',\n  '0738d76c-a892-4981-abb2-f9e31d044b14',\n  '51c36012-b12d-43c2-a6b4-40f8920e597f',\n  'db8344d2-9b5c-4404-b569-2b3f32729197',\n];\nreturn TRAVAUX.map((id, index) => ({ json: { index, id, url: URL + '/api/uploadposts/ffmpeg/jobs/' + id, base: URL, profil: PROFIL, titre: TITRE, cle: 'recup-' + TRAVAUX[0] } }));"
+      },
+      "id": "ed4b78ab-9f76-44b3-85a2-a941b814861b",
+      "name": "Réglages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "edb528a5-c6f0-4b60-8a45-fb17918823bf",
+      "name": "Lire l'état des 6 scènes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_UploadPost",
+          "name": "Upload-Post"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const reg = $('Réglages').all().map(i => i.json);\nconst rep = $input.all().map(i => i.json);\nconst etat = rep.map((r, i) => 'scène ' + (i + 1) + ' : ' + (r.body?.status || 'HTTP ' + r.statusCode) + (r.body?.status === 'FINISHED' && r.body?.result?.media_url ? '' : ' ' + JSON.stringify(r.body).slice(0, 250)));\nif (!rep.every(r => r.statusCode === 200 && r.body?.status === 'FINISHED' && r.body?.result?.media_url)) {\n  throw new Error('Toutes les scènes ne sont pas prêtes. Rien n\\'a été dépensé ni publié. ' + etat.join(' | '));\n}\nconst n = rep.length;\nreturn [{ json: { base: reg[0].base, corps: {\n  files: rep.map(r => r.body.result.media_url), output_extension: 'mp4',\n  full_command: 'ffmpeg -y ' + rep.map((_, i) => '-i {input' + i + '}').join(' ') + ' -filter_complex \"' + rep.map((_, i) => '[' + i + ':v:0][' + i + ':a:0]').join('') + 'concat=n=' + n + ':v=1:a=1[v][a]\"'\n    + ' -map \"[v]\" -map \"[a]\" -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -ar 48000 -movflags +faststart {output}',\n} } }];"
+      },
+      "id": "fab0f280-9092-4210-8b75-dd63b3a01660",
+      "name": "État des scènes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.base }}/api/uploadposts/ffmpeg/jobs/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.corps) }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "e28efe13-abe3-450a-855e-33f1d3548e13",
+      "name": "Coller les scènes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_UploadPost",
+          "name": "Upload-Post"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nif (!r.body?.job_id) throw new Error('Collage refusé : HTTP ' + r.statusCode + ' ' + JSON.stringify(r.body).slice(0, 500));\nreturn [{ json: { url: $('Réglages').first().json.base + '/api/uploadposts/ffmpeg/jobs/' + r.body.job_id } }];"
+      },
+      "id": "d57d1bb4-b4ce-4386-8ae7-47c5a7b3a20c",
+      "name": "Collage accepté ?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "10495366-c51d-4a2d-816b-af96c10b3f5b",
+      "name": "Attendre 15 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        0
+      ],
+      "webhookId": "578ba8dc-127d-4507-88ed-0cfbc55021c9"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Collage accepté ?').first().json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "47680fe8-5efb-481e-8f0e-83441fd746f3",
+      "name": "Suivre le collage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1400,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_UploadPost",
+          "name": "Upload-Post"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json, s = r.body?.status;\nif (s === 'ERROR' || (r.statusCode >= 400 && r.statusCode < 500 && r.statusCode !== 429)) throw new Error('Collage en échec : HTTP ' + r.statusCode + ' ' + JSON.stringify(r.body).slice(0, 500));\nif (s === 'FINISHED' && r.body.result?.media_url) return [{ json: { pret: true, video: r.body.result.media_url } }];\nif ($runIndex >= 160) throw new Error('Collage pas fini après 40 minutes. Dernière réponse : ' + JSON.stringify(r.body).slice(0, 500));\nreturn [{ json: { pret: false } }];"
+      },
+      "id": "7a1a20da-4982-4c26-8f1e-5f1c0188c2a8",
+      "name": "Collage fini ?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "2f8ce41e-e68a-4132-8dd8-5d895c716e62",
+              "leftValue": "={{ $json.pret }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "64458c1f-b339-42b1-87c7-9e1d694bdac0",
+      "name": "Prêt ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.video }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "34dcb6eb-4aa3-42b8-869f-0c729938890d",
+      "name": "Télécharger la vidéo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "if (!$input.first().binary?.data) throw new Error('Vidéo introuvable.');\nconst b = await this.helpers.getBinaryDataBuffer(0, 'data');\n\nfunction boites(debut, fin) {\n  const liste = [];\n  let p = debut;\n  while (p + 8 <= fin) {\n    let taille = b.readUInt32BE(p), entete = 8;\n    const type = b.toString('latin1', p + 4, p + 8);\n    if (taille === 1) { taille = Number(b.readBigUInt64BE(p + 8)); entete = 16; }\n    if (taille === 0) taille = fin - p;\n    if (taille < entete) break;\n    liste.push({ type, debut: p + entete, fin: Math.min(p + taille, fin) });\n    p += taille;\n  }\n  return liste;\n}\nconst dans = (x, type) => x && boites(x.debut, x.fin).find(y => y.type === type);\nconst moov = boites(0, b.length).find(x => x.type === 'moov');\nconst mvhd = dans(moov, 'mvhd');\nif (!mvhd) throw new Error('[Contrôle final] Le fichier reçu n\\'est pas un MP4 lisible (' + b.length + ' octets).');\nconst v1 = b[mvhd.debut] === 1;\nconst echelle = b.readUInt32BE(mvhd.debut + (v1 ? 20 : 12));\nconst duree = (v1 ? Number(b.readBigUInt64BE(mvhd.debut + 24)) : b.readUInt32BE(mvhd.debut + 16)) / echelle;\nlet largeur = 0, hauteur = 0;\nconst codecs = [];\nfor (const trak of boites(moov.debut, moov.fin).filter(x => x.type === 'trak')) {\n  const tkhd = dans(trak, 'tkhd'), mdia = dans(trak, 'mdia');\n  const stsd = dans(dans(dans(mdia, 'minf'), 'stbl'), 'stsd');\n  if (stsd) codecs.push(b.toString('latin1', stsd.debut + 12, stsd.debut + 16));\n  const hdlr = dans(mdia, 'hdlr');\n  if (hdlr && b.toString('latin1', hdlr.debut + 8, hdlr.debut + 12) === 'vide') {\n    largeur = b.readUInt32BE(tkhd.fin - 8) / 65536;\n    hauteur = b.readUInt32BE(tkhd.fin - 4) / 65536;\n  }\n}\nconst mesure = duree.toFixed(2) + ' s, ' + largeur + 'x' + hauteur + ', ' + codecs.join('+');\nconst soucis = [];\nif (Number(duree.toFixed(2)) < 61 || duree > 70.5) soucis.push('durée hors de 61-70 s');\nif (!hauteur || Math.abs(largeur / hauteur - 9 / 16) > 0.01) soucis.push('format différent de 9:16');\nif (!codecs.includes('avc1') || !codecs.includes('mp4a')) soucis.push('image H.264 ou son AAC absent');\nif (soucis.length) throw new Error('[Contrôle final] ' + soucis.join(' ; ') + ' (mesuré : ' + mesure + '). Rien n\\'a été publié.');\n\nconst reg = $('Réglages').first().json;\nreturn [{ json: { mesure, base: reg.base, cle: reg.cle, corps: {\n  user: reg.profil, 'platform[]': ['tiktok'], video: $('Prêt ?').last().json.video, title: reg.titre,\n  is_aigc: true, privacy_level: 'SELF_ONLY', post_mode: 'DIRECT_POST', disable_inbox_fallback: true, async_upload: true, request_id: reg.cle,\n} } }];"
+      },
+      "id": "b603dabb-3633-4fc7-88c4-a267f26eb495",
+      "name": "Contrôle de la vidéo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.base }}/api/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.cle }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.corps) }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b4775fcd-9585-4278-8e61-8fad48522def",
+      "name": "Publier en privé",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_UploadPost",
+          "name": "Upload-Post"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json, reg = $('Réglages').first().json;\nif ((r.statusCode >= 400 && r.statusCode < 500) || r.body?.success === false) throw new Error('Publication refusée : HTTP ' + r.statusCode + ' ' + JSON.stringify(r.body).slice(0, 500));\nreturn [{ json: { url: reg.base + '/api/uploadposts/status?request_id=' + encodeURIComponent(r.body?.request_id || reg.cle) } }];"
+      },
+      "id": "5b431657-b6ea-488b-8153-1e5c95afe523",
+      "name": "Envoi accepté ?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 20,
+        "unit": "seconds"
+      },
+      "id": "66c4ee84-c13a-4c5f-8997-5d10db9c3b18",
+      "name": "Attendre 20 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2800,
+        0
+      ],
+      "webhookId": "57db240f-93d4-47ae-854c-33b88b6b034d"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Envoi accepté ?').first().json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b981b8cc-d392-417a-8be4-826c340d748b",
+      "name": "Suivre la publication",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3000,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_UploadPost",
+          "name": "Upload-Post"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json, t = (Array.isArray(r.body?.results) ? r.body.results : []).find(x => x.platform === 'tiktok');\nif (r.body?.status === 'completed' && t?.success === true) return [{ json: { pret: true, message: 'Vidéo publiée en privé sur TikTok', lien: t.post_url || '', mesure: $('Contrôle de la vidéo').first().json.mesure } }];\nif (['completed', 'failed', 'retryable'].includes(r.body?.status)) throw new Error('TikTok a refusé : ' + JSON.stringify(t || r.body).slice(0, 500));\nif ($runIndex >= 45) throw new Error('Pas de réponse finale après 15 minutes. Regarde sur TikTok avant de relancer.');\nreturn [{ json: { pret: false } }];"
+      },
+      "id": "733b57e0-c491-41b6-81f0-a6fe18f3a12f",
+      "name": "Résultat",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "589b65b7-0614-4d00-8b95-9af028146b5f",
+              "leftValue": "={{ $json.pret }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "f6f6e7ea-0815-4b12-8709-a972e6e7497f",
+      "name": "Terminé ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3400,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d502cfc8-dd34-4f0b-8fa5-bc23a0ece68a",
+      "name": "Vidéo récupérée",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 1000,
+        "height": 200,
+        "color": 4,
+        "content": "## Récupération de la vidéo déjà payée\n**Aucun appel à xAI.** Lit l'état des 6 scènes chez Upload-Post, les colle, vérifie la vidéo, puis la publie **en privé**.\nSi des scènes ne sont pas prêtes, le nœud « État des scènes » s'arrête en rouge et affiche leur statut : envoie ce message à Claude."
+      },
+      "id": "28ade75f-e956-472c-8d2b-e5e2fa7c76a7",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ]
+    }
+  ],
+  "connections": {
+    "Test manuel": {
+      "main": [
+        [
+          {
+            "node": "Réglages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Réglages": {
+      "main": [
+        [
+          {
+            "node": "Lire l'état des 6 scènes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire l'état des 6 scènes": {
+      "main": [
+        [
+          {
+            "node": "État des scènes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "État des scènes": {
+      "main": [
+        [
+          {
+            "node": "Coller les scènes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coller les scènes": {
+      "main": [
+        [
+          {
+            "node": "Collage accepté ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collage accepté ?": {
+      "main": [
+        [
+          {
+            "node": "Attendre 15 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre 15 s": {
+      "main": [
+        [
+          {
+            "node": "Suivre le collage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suivre le collage": {
+      "main": [
+        [
+          {
+            "node": "Collage fini ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collage fini ?": {
+      "main": [
+        [
+          {
+            "node": "Prêt ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prêt ?": {
+      "main": [
+        [
+          {
+            "node": "Télécharger la vidéo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attendre 15 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger la vidéo": {
+      "main": [
+        [
+          {
+            "node": "Contrôle de la vidéo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle de la vidéo": {
+      "main": [
+        [
+          {
+            "node": "Publier en privé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publier en privé": {
+      "main": [
+        [
+          {
+            "node": "Envoi accepté ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoi accepté ?": {
+      "main": [
+        [
+          {
+            "node": "Attendre 20 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre 20 s": {
+      "main": [
+        [
+          {
+            "node": "Suivre la publication",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suivre la publication": {
+      "main": [
+        [
+          {
+            "node": "Résultat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Résultat": {
+      "main": [
+        [
+          {
+            "node": "Terminé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Terminé ?": {
+      "main": [
+        [
+          {
+            "node": "Vidéo récupérée",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attendre 20 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "active": false
+}
