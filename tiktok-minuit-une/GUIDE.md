@@ -74,7 +74,7 @@ Le reste est déjà réglé :
 | `BUDGET_MAX_JOUR_USD` | `8` | compte aussi les tests et les échecs |
 | `TARIFS` | tarifs xAI | à modifier seulement si xAI change ses prix |
 
-> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 10,70 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **23** pour deux vidéos par jour.
+> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 10,80 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **23** pour deux vidéos par jour.
 
 ## 6. La Data Table
 
@@ -95,7 +95,9 @@ n8n n'envoie **aucune alerte pour un test manuel**. L'erreur s'affiche alors à 
 
 ## 8. Tester
 
-> Un test est **payant** : environ 3,40 $ chez xAI.
+> **Lis l'histoire avant de payer la vidéo.** Choisis **Écrire une histoire (aperçu)** au lieu de « Test manuel » : environ 0,20 $, sans image ni vidéo. Lis-la dans le nœud « Histoire à lire ». Elle te plaît ? Lance **Test manuel** : il filme exactement celle-là. Sinon, relance l'aperçu pour en avoir une autre. Le lancement automatique, lui, écrit toujours sa propre histoire.
+
+> Un test est **payant** : environ 3,50 $ chez xAI.
 
 1. Vérifie que `MODE` vaut `TEST`.
 2. Clique sur **Execute workflow** et choisis **Test manuel**.
@@ -123,15 +125,15 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 |---|---|---|
 | Vidéo (`1.5-lite`) | 67 s × 0,03 $ + 20 images envoyées × 0,01 $ | 2,21 $ |
 | Images (`image-2.0`) | 21 images créées × 0,04 $ + 20 envoyées × 0,01 $ | 1,04 $ |
-| Histoire (`grok-4.7`) | écriture + relecture, environ 0,05 $ chacune | 0,10 $ |
+| Histoire (`grok-4.7`) | 4 étapes d'écriture, environ 0,05 $ chacune | 0,20 $ |
 | Voix d'intro et calage des sous-titres | 15 $ / million de caractères, 0,10 $ / heure | 0,01 $ |
-| **Total** | | **environ 3,40 $** |
+| **Total** | | **environ 3,50 $** |
 
 | Par mois (60 vidéos) | `1.5-lite` | `1.5` (voix fixes) |
 |---|---|---|
-| xAI | environ 202 $ | environ 644 $ |
+| xAI | environ 208 $ | environ 650 $ |
 | Upload-Post Basic | 24 $ | 24 $ |
-| **Total**, plus ton abonnement n8n | **environ 226 $** | **environ 668 $** |
+| **Total**, plus ton abonnement n8n | **environ 232 $** | **environ 674 $** |
 
 - La page générale des prix affiche 0,02 $ et 0,08 $ par seconde : c'est le tarif 480p. En 720p, c'est 0,03 $ et 0,14 $.
 - Le montage utilise environ 2,2 minutes FFmpeg par vidéo, soit 130 à 140 minutes par mois sur les 300 de l'offre Basic.
@@ -164,14 +166,15 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 | `REPRISE POSSIBLE pendant 20 h` | corrige le problème, puis relance simplement le workflow principal : il termine la même vidéo avec les images et les clips déjà payés (3 reprises au plus). Fais-le vite : xAI n'indique pas combien de temps il garde les fichiers |
 | `Solde xAI trop bas` | recharge ton compte sur console.x.ai, puis relance : la vidéo reprend où elle s'est arrêtée |
 | Échec avec une **ancienne** version du workflow | `workflow-sauvetage.json` récupère les images et les clips déjà payés : les étapes sont dans sa note |
+| `Répliques mal dites : plan …` (dans l'historique) | l'écoute automatique n'a pas reconnu la phrase : le modèle vidéo l'a sans doute mal prononcée |
 | `[Suivi de publication] Pas de réponse finale` | regarde **d'abord** sur TikTok si la vidéo est en ligne |
 | L'exécution s'arrête en plein milieu sans message | ton offre n8n Cloud limite peut-être la durée d'une exécution : regarde **Settings > Timeout Workflow** et demande la limite au support n8n |
 
 ## Bon à savoir
 
-- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. Chacune est jouée en 18 à 22 plans de 2 à 4 secondes, dialogues et action, relue une fois pour la cohérence, et finit par une question qui divise.
+- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. L'histoire et les dialogues sont écrits d'abord, sans penser aux images. Un « spectateur » qui n'a pas le résumé dit ce qu'il n'a pas compris, puis l'histoire est réécrite, et seulement après découpée en 17 à 20 plans courts. Elle finit par une question qui divise.
 - **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.7) dans le nœud « Contrôle des durées ».
-- **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 75 mots. C'est voulu : la durée passe avant.
+- **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 70 mots. C'est voulu : la durée passe avant.
 - **Un clip accepté puis raté par xAI** arrête la vidéo. À la relance suivante, seul ce clip est refait (et repayé).
 - **Après un échec**, la relance automatique du créneau suivant termine d'abord la vidéo en attente.
 - **Mention IA** : `is_aigc=true` est toujours envoyé. Ne le retire pas.

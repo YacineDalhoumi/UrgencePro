@@ -37,6 +37,17 @@
       ]
     },
     {
+      "parameters": {},
+      "id": "13dc6371-1b6d-4cad-8e2a-374a76a9e3ec",
+      "name": "Écrire une histoire (aperçu)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        260
+      ]
+    },
+    {
       "parameters": {
         "mode": "manual",
         "assignments": {
@@ -335,7 +346,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Contrôles gratuits, AVANT toute dépense : réglages, nombre de vidéos, budget du jour, choix de la série.\nconst cfg = $('Configuration').first().json;\nconst lignes = $input.all().map(i => i.json).filter(l => l.video_id);\n\nconst problemes = [];\nif (!['TEST', 'AUTO'].includes(cfg.MODE)) problemes.push('MODE doit valoir TEST ou AUTO');\nif (!cfg.PROFIL_UPLOAD_POST || cfg.PROFIL_UPLOAD_POST === 'A_REMPLIR') problemes.push('PROFIL_UPLOAD_POST est à remplir');\nif (!String(cfg.EMAIL_ALERTE).includes('@')) problemes.push('EMAIL_ALERTE est à remplir');\nif (!['low', 'medium', 'high'].includes(cfg.REFLEXION_TEXTE)) problemes.push('REFLEXION_TEXTE doit valoir low, medium ou high');\nif (!['OUI', 'NON'].includes(cfg.SOUS_TITRES)) problemes.push('SOUS_TITRES doit valoir OUI ou NON');\nif (cfg.MUSIQUE_URL && !/^https?:\\/\\//.test(cfg.MUSIQUE_URL)) problemes.push('MUSIQUE_URL doit être vide ou commencer par https://');\nif (!['480p', '720p', '1080p'].includes(cfg.RESOLUTION)) problemes.push('RESOLUTION doit valoir 480p, 720p ou 1080p');\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst prixImage = tarifs.image_par_image[cfg.MODELE_IMAGE];\nconst prixVideo = tarifs.video_par_seconde[cfg.MODELE_VIDEO]?.[cfg.RESOLUTION];\nif (prixImage === undefined) problemes.push('MODELE_IMAGE absent de TARIFS : ' + cfg.MODELE_IMAGE);\nif (prixVideo === undefined) problemes.push('pas de tarif pour ' + cfg.MODELE_VIDEO + ' en ' + cfg.RESOLUTION);\nif (cfg.MODELE_VIDEO === 'grok-imagine-video-1.5' && cfg.RESOLUTION === '1080p') problemes.push('grok-imagine-video-1.5 avec voix fixes : 720p au maximum');\nif (problemes.length) throw new Error('[Configuration] ' + problemes.join(' ; '));\n\nconst maintenant = DateTime.now().setZone('Europe/Paris');\nconst jour = maintenant.toFormat('yyyy-MM-dd');\nconst duJour = lignes.filter(l => l.date_jour === jour);\n\n// Pire cas : 4 textes, 4 passages de voix, 22 plans, 70 s de vidéo.\nconst coutMax = 4 * tarifs.texte_par_scenario\n  + 4 * 1300 * tarifs.voix_par_million_de_caracteres / 1e6\n  + (1 + 22) * prixImage + 22 * tarifs.image_en_entree[cfg.MODELE_IMAGE]   // l'image envoyée est facturée aussi\n  + 22 * tarifs.image_en_entree[cfg.MODELE_VIDEO]\n  + 70 * prixVideo;\nconst depense = duJour.reduce((s, l) => s + Number(l.cout_usd || 0), 0);\nconst publiees = duJour.filter(l => l.mode === 'AUTO' && String(l.statut).startsWith('publie')).length;\n\nif (cfg.MODE === 'AUTO' && publiees >= Number(cfg.MAX_VIDEOS_PAR_JOUR)) {\n  return [{ json: { continuer: false, raison: publiees + ' vidéo(s) déjà publiée(s) aujourd\\'hui : maximum atteint.' } }];\n}\nif (depense + coutMax > Number(cfg.BUDGET_MAX_JOUR_USD)) {\n  throw new Error('[Budget] Déjà ' + depense.toFixed(2) + ' $ engagés aujourd\\'hui. Une vidéo de plus peut coûter jusqu\\'à '\n    + coutMax.toFixed(2) + ' $, ce qui dépasserait BUDGET_MAX_JOUR_USD (' + cfg.BUDGET_MAX_JOUR_USD + ' $). Rien n\\'a été dépensé.');\n}\n\n// Série la moins récente : celle qui n'a jamais servi, sinon celle dont la dernière ligne est la plus ancienne.\nconst SERIES = ['Trahison', 'Secret de famille', 'Injustice', 'Choix impossible'];\nconst triees = [...lignes].sort((a, b) => String(a.date_heure).localeCompare(String(b.date_heure)));\nconst dernier = s => triees.map(l => l.serie).lastIndexOf(s);\nconst serie = [...SERIES].sort((a, b) => dernier(a) - dernier(b))[0];\n\nreturn [{ json: {\n  continuer: true,\n  video_id: 'video-' + maintenant.toFormat('yyyyMMdd-HHmmss') + '-' + $execution.id,\n  jour, date_heure: maintenant.toFormat(\"yyyy-MM-dd'T'HH:mm:ss\"), serie, cout_max: Number(coutMax.toFixed(4)),\n  historique: triees.filter(l => l.titre).slice(-60).map(l => ({ titre: l.titre, resume: l.resume, twist: l.twist })),\n} }];"
+        "jsCode": "// Contrôles gratuits, AVANT toute dépense : réglages, nombre de vidéos, budget du jour, choix de la série.\nconst cfg = $('Configuration').first().json;\nconst lignes = $input.all().map(i => i.json).filter(l => l.video_id);\n\nconst problemes = [];\nif (!['TEST', 'AUTO'].includes(cfg.MODE)) problemes.push('MODE doit valoir TEST ou AUTO');\nif (!cfg.PROFIL_UPLOAD_POST || cfg.PROFIL_UPLOAD_POST === 'A_REMPLIR') problemes.push('PROFIL_UPLOAD_POST est à remplir');\nif (!String(cfg.EMAIL_ALERTE).includes('@')) problemes.push('EMAIL_ALERTE est à remplir');\nif (!['low', 'medium', 'high'].includes(cfg.REFLEXION_TEXTE)) problemes.push('REFLEXION_TEXTE doit valoir low, medium ou high');\nif (!['OUI', 'NON'].includes(cfg.SOUS_TITRES)) problemes.push('SOUS_TITRES doit valoir OUI ou NON');\nif (cfg.MUSIQUE_URL && !/^https?:\\/\\//.test(cfg.MUSIQUE_URL)) problemes.push('MUSIQUE_URL doit être vide ou commencer par https://');\nif (!['480p', '720p', '1080p'].includes(cfg.RESOLUTION)) problemes.push('RESOLUTION doit valoir 480p, 720p ou 1080p');\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst prixImage = tarifs.image_par_image[cfg.MODELE_IMAGE];\nconst prixVideo = tarifs.video_par_seconde[cfg.MODELE_VIDEO]?.[cfg.RESOLUTION];\nif (prixImage === undefined) problemes.push('MODELE_IMAGE absent de TARIFS : ' + cfg.MODELE_IMAGE);\nif (prixVideo === undefined) problemes.push('pas de tarif pour ' + cfg.MODELE_VIDEO + ' en ' + cfg.RESOLUTION);\nif (cfg.MODELE_VIDEO === 'grok-imagine-video-1.5' && cfg.RESOLUTION === '1080p') problemes.push('grok-imagine-video-1.5 avec voix fixes : 720p au maximum');\nif (problemes.length) throw new Error('[Configuration] ' + problemes.join(' ; '));\n\nconst maintenant = DateTime.now().setZone('Europe/Paris');\nconst jour = maintenant.toFormat('yyyy-MM-dd');\nconst duJour = lignes.filter(l => l.date_jour === jour);\n\n// Pire cas : 7 textes, 4 passages de voix, 22 plans, 70 s de vidéo.\nconst coutMax = 7 * tarifs.texte_par_scenario\n  + 4 * 1300 * tarifs.voix_par_million_de_caracteres / 1e6\n  + (1 + 22) * prixImage + 22 * tarifs.image_en_entree[cfg.MODELE_IMAGE]   // l'image envoyée est facturée aussi\n  + 22 * tarifs.image_en_entree[cfg.MODELE_VIDEO]\n  + 70 * prixVideo;\nconst depense = duJour.reduce((s, l) => s + Number(l.cout_usd || 0), 0);\nconst publiees = duJour.filter(l => l.mode === 'AUTO' && String(l.statut).startsWith('publie')).length;\n\nif (cfg.MODE === 'AUTO' && publiees >= Number(cfg.MAX_VIDEOS_PAR_JOUR)) {\n  return [{ json: { continuer: false, raison: publiees + ' vidéo(s) déjà publiée(s) aujourd\\'hui : maximum atteint.' } }];\n}\nif (depense + coutMax > Number(cfg.BUDGET_MAX_JOUR_USD)) {\n  throw new Error('[Budget] Déjà ' + depense.toFixed(2) + ' $ engagés aujourd\\'hui. Une vidéo de plus peut coûter jusqu\\'à '\n    + coutMax.toFixed(2) + ' $, ce qui dépasserait BUDGET_MAX_JOUR_USD (' + cfg.BUDGET_MAX_JOUR_USD + ' $). Rien n\\'a été dépensé.');\n}\n\n// Série la moins récente : celle qui n'a jamais servi, sinon celle dont la dernière ligne est la plus ancienne.\nconst SERIES = ['Trahison', 'Secret de famille', 'Injustice', 'Choix impossible'];\nconst triees = [...lignes].sort((a, b) => String(a.date_heure).localeCompare(String(b.date_heure)));\nconst dernier = s => triees.map(l => l.serie).lastIndexOf(s);\nconst serie = [...SERIES].sort((a, b) => dernier(a) - dernier(b))[0];\n\nreturn [{ json: {\n  continuer: true,\n  video_id: 'video-' + maintenant.toFormat('yyyyMMdd-HHmmss') + '-' + $execution.id,\n  jour, date_heure: maintenant.toFormat(\"yyyy-MM-dd'T'HH:mm:ss\"), serie, cout_max: Number(coutMax.toFixed(4)),\n  historique: triees.filter(l => l.titre).slice(-60).map(l => ({ titre: l.titre, resume: l.resume, twist: l.twist })),\n} }];"
       },
       "id": "6872426f-09e6-4aeb-8556-d7fb500a9dcd",
       "name": "Vérifier les limites",
@@ -695,7 +706,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Une vidéo payée en partie a échoué il y a moins de 20 h ? On la termine au lieu d'en écrire une nouvelle.\nconst cfg = $('Configuration').first().json;\nconst limite = Date.now() - 20 * 3600 * 1000;\nconst lignes = $input.all().map(i => i.json).filter(l => l.statut === 'a_reprendre' && Number(l.cree_le) > limite && Number(l.essais || 0) < 3)\n  .sort((a, b) => Number(b.cree_le) - Number(a.cree_le));\nfor (const l of lignes) {\n  try {\n    const e = JSON.parse(l.etat);\n    // Des clips faits avec un autre modèle ou une autre taille ne se mélangent pas.\n    if (e.scenario?.scenes?.length && e.clips?.length === e.scenario.scenes.length && e.modele === cfg.MODELE_VIDEO) return [{ json: { reprise: true, id_reprise: l.id_reprise, essais: Number(l.essais || 0), vitesse: 1, raccourci: true, mots: 0, ...e } }];\n  } catch (x) {}\n}\nreturn [{ json: { reprise: false } }];"
+        "jsCode": "// Une vidéo payée en partie a échoué il y a moins de 20 h ? On la termine au lieu d'en écrire une nouvelle.\nconst cfg = $('Configuration').first().json;\nconst lance = n => { try { return $(n).isExecuted; } catch (e) { return false; } };\nif (lance('Écrire une histoire (aperçu)')) return [{ json: { reprise: false } }];   // aperçu : toujours une nouvelle histoire\nconst limite = Date.now() - 20 * 3600 * 1000;\nconst toutes = $input.all().map(i => i.json);\n// L'histoire lue en aperçu n'est filmée que par « Test manuel », jamais par le lancement automatique.\nconst apercus = lance('Test manuel') ? toutes.filter(l => l.statut === 'apercu').sort((a, b) => Number(b.cree_le) - Number(a.cree_le)).slice(0, 1) : [];\nconst lignes = toutes.filter(l => l.statut === 'a_reprendre' && Number(l.cree_le) > limite && Number(l.essais || 0) < 3)\n  .sort((a, b) => Number(b.cree_le) - Number(a.cree_le));\nfor (const l of [...lignes, ...apercus].sort((a, b) => Number(b.cree_le) - Number(a.cree_le))) {\n  try {\n    const e = JSON.parse(l.etat);\n    // Des clips faits avec un autre modèle ou une autre taille ne se mélangent pas.\n    if (e.scenario?.scenes?.length && e.clips?.length === e.scenario.scenes.length && e.modele === cfg.MODELE_VIDEO) return [{ json: { reprise: true, id_reprise: l.id_reprise, essais: Number(l.essais || 0), vitesse: 1, raccourci: true, mots: 0, ...e } }];\n  } catch (x) {}\n}\nreturn [{ json: { reprise: false } }];"
       },
       "id": "b01d8cd5-fc39-43e1-814d-259a78629a80",
       "name": "Nouvelle histoire ou reprise ?",
@@ -835,7 +846,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Première écriture, correction (1 fois), relecture (1 fois) ou raccourcissement (1 fois), selon ce qui arrive en entrée.\nconst cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst demande = $input.first().json;\nconst nature = { corriger: 'correction', relire: 'relecture', raccourcir: 'raccourci' }[demande.suite] || 'initial';\n\nconst SERIES = {\n  'Trahison': 'quelqu\\'un découvre que la personne en qui il avait le plus confiance lui ment. Le twist montre que le mensonge avait une raison qui divise.',\n  'Secret de famille': 'un secret gardé depuis des années refait surface dans une famille d\\'objets. Le twist change la place de chacun.',\n  'Injustice': 'un personnage est accusé, remplacé ou rejeté à tort. Le twist retourne le jugement du spectateur sur le coupable.',\n  'Choix impossible': 'un personnage ne peut sauver qu\\'une chose ou qu\\'un proche. Le twist révèle le vrai prix de son choix.',\n};\n\nconst systeme = `Tu es scénariste de mini-drames ultra rythmés pour « ${cfg.NOM_CHAINE} », chaîne TikTok française en animation 3D.\nUNIVERS DE LA CHAÎNE\n${cfg.UNIVERS}\nOBJECTIF : on s'arrête de scroller à la première image, on comprend tout du premier coup, on regarde jusqu'à la fin, et on se dispute en commentaire.\nCOHÉRENCE\n- Une seule intrigue, 1 ou 2 lieux, 2 ou 3 personnages. Un personnage principal attachant que l'on suit du début à la fin, face à quelqu'un qui lui fait du tort.\n- Remplis d'abord « intrigue » : désir, obstacle, secret, indice, dilemme. Écris ensuite les plans à partir de là.\n- Chaque plan est la conséquence directe du précédent : « donc » ou « mais », jamais « et puis ». Aucun personnage ni objet important ne surgit à la fin.\n- On comprend l'histoire même sans le son : chaque étape se VOIT (un objet que l'on arrache, une porte que l'on claque, une lettre que l'on découvre).\n- Le drame naît de la nature de l'objet : usé, remplacé, jeté, jamais choisi, prêté, cassé. Les sentiments et la vie sont ceux d'un humain : loyer, travail, famille, dettes, maladie, amour, amitié.\nRYTHME (le plus important)\n- 18 à 22 plans de 2 à 4 secondes. Un plan = une image + une seule action ou une seule réplique.\n- type « action » : 4 à 7 plans SANS parole. Geste fort, réaction muette, gros plan sur des mains ou un objet, chute, course, objet qui se brise. « texte » et « personnage » restent vides.\n- type « dialogue » : 11 à 16 plans. « personnage » dit « texte » : 3 à 9 mots, une seule phrase qui claque. Français oral d'aujourd'hui, familier mais sans insulte. Les répliques se répondent du tac au tac.\n- type « voix_off » : uniquement le plan 1. Aucun autre plan n'est raconté.\n- Jamais deux plans de suite avec le même « cadrage ». Après une réplique dure, montre la réaction de l'autre. Beaucoup de très gros plans sur les visages.\n- Le personnage qui fait du tort est savoureux : sûr de lui, sourire en coin. Le personnage principal est bouleversant : yeux pleins de larmes, voix qui tremble, puis il se relève.\n- Émotions poussées à fond, comme au théâtre : sanglots, rage, stupeur, rire cruel. Jamais de visage neutre.\nDÉROULÉ\n- Plan 1 (voix_off) : le texte est exactement « ${cfg.PHRASE_INTRO} », rien d'autre. L'image, elle, est la plus choquante de l'histoire : on est déjà en pleine crise.\n- Plans 2 à 5 : l'injustice ou la trahison éclate. On sait qui sont les personnages et leur lien grâce aux répliques.\n- Milieu : ça empire tous les trois plans. L'indice du twist est visible à l'image.\n- Fin : retournement, logique et annoncé par l'indice, puis le dernier plan : un personnage regarde la caméra et pose UNE question courte (« Et toi, tu lui aurais pardonné ? »). Les deux réponses sont défendables.\nCONTENU\n- Histoire 100 % originale. Aucun personnage existant, aucune marque, aucune célébrité, aucune personne réelle, aucun lieu privé identifiable. Aucun fruit ni légume.\n- Tout public : on casse des objets, on ne frappe personne. Pas de sang, d'arme, de sexualité, de drogue, d'automutilation, de haine, de politique ni de religion. Aucun cliché sexiste, raciste ou moqueur sur le physique.\n- Personnages nouveaux, créés pour cette histoire.\nTEXTE\n- Entre 75 et 110 mots AU TOTAL, intro comprise (vise 95). Une estimation suffit : ne recompte pas mot à mot, un contrôle automatique s'en charge. Nombres en lettres. Pas d'émoji, de didascalie ni de guillemets.\nIMAGES (tout en anglais)\n- personnages[].description : tête = l'objet exact (matière, couleur vive, usure) avec grands yeux, sourcils et bouche ; corps HUMAIN de taille humaine, vraies mains ; corpulence, vêtements précis et colorés, un signe distinctif unique. Deux personnages ne partagent ni forme de tête ni couleur dominante.\n- personnages[].voix : une voix précise et reconnaissable, 8 à 15 mots (âge, timbre, débit, caractère), très différente d'un personnage à l'autre. personnages[].genre : genre de cette voix.\n- decor : le ou les lieux, avec meubles, couleurs, heure et lumière, valables pour toute l'histoire.\n- emotion : l'émotion extrême du plan, en 3 à 8 mots.\n- prompt_image : l'instant exact où l'action est à son maximum ; pose, geste, objets en l'air, noms des personnages présents et place de chacun. En dialogue, le visage de celui qui parle est net, de face ou de trois quarts. Aucun texte, logo ou écran lisible. Aucun visage humain.\n- prompt_mouvement : UNE action physique franche et rapide, puis le mouvement de caméra (fast push-in, whip pan, handheld shake, snap zoom, low tracking). Le tout tient en 2 à 4 secondes. N'y écris pas la réplique.\nPUBLICATION\n- legende : 150 caractères maximum, pose le débat en opposant les deux camps, sans dévoiler le twist, sans hashtag.\n- hashtags : 3 à 5, en français, chacun commence par #, sans espace.`;\n\nlet consigne;\nif (nature === 'initial') {\n  const deja = etat.historique.map(h => `- ${h.titre} | ${h.resume} | twist : ${h.twist}`).join('\\n') || '(aucune)';\n  consigne = `Écris une histoire pour la série « ${etat.serie} » : ${SERIES[etat.serie]}\nN'utilise ni un thème, ni un décor principal, ni un type d'objet principal, ni un mécanisme de twist déjà présents dans cette liste :\n${deja}`;\n} else if (nature === 'correction') {\n  consigne = `Ta version précédente est refusée. Problèmes : ${demande.erreurs.join(' ; ')}.\nCorrige-les et renvoie l'histoire complète (série « ${etat.serie} »).\nVersion précédente :\n${demande.brouillon}`;\n} else if (nature === 'relecture') {\n  consigne = `Relis cette histoire comme un spectateur fatigué qui la voit une seule fois, puis comme un script doctor sévère. Vérifie :\n1. Comprend-on en trois secondes qui est le personnage principal et ce qu'il risque ?\n2. Chaque scène découle-t-elle de la précédente ? Y a-t-il un trou, une contradiction ou un personnage non présenté ?\n3. Le twist est-il logique, préparé par un indice, et compréhensible sans explication ?\n4. La question finale divise-t-elle vraiment, avec deux réponses défendables ?\n5. Chaque image montre-t-elle ce qui se dit ? Le bon personnage dit-il la bonne réplique ?\n6. Les dialogues sonnent-ils vrai, à voix haute ? Quelle réplique est molle ou trop longue ?\n7. Se passe-t-il quelque chose de physique à l'image au moins un plan sur trois ? Les cadrages changent-ils à chaque plan ? La première image arrête-t-elle le pouce ?\nCorrige tout ce qui échoue, garde ce qui marche, respecte toutes les règles (18 à 22 plans, 75 à 110 mots, 4 à 7 plans d'action, 3 à 9 mots par réplique, question à la fin) et renvoie l'histoire complète.\nHistoire :\n${JSON.stringify(demande.scenario)}`;\n} else {\n  consigne = `Cette histoire est trop longue une fois lue. Réécris les textes pour un total d'environ ${demande.mots_cibles} mots, intro comprise, 7 mots maximum par plan.\nGarde le même nombre de plans, leurs types, les mêmes personnages, le même twist, la même question finale et les mêmes prompts d'image. L'histoire doit rester parfaitement compréhensible.\nHistoire :\n${JSON.stringify(demande.scenario)}`;\n}\n\nconst texte = { type: 'string' };\nconst schema = {\n  type: 'object', additionalProperties: false,\n  required: ['intrigue', 'titre', 'serie', 'resume', 'twist', 'personnages', 'decor', 'scenes', 'legende', 'hashtags'],\n  properties: {\n    // Écrite en premier : le modèle construit la logique avant les scènes.\n    intrigue: { type: 'object', additionalProperties: false, required: ['desir', 'obstacle', 'secret', 'indice', 'dilemme'],\n      properties: { desir: texte, obstacle: texte, secret: texte, indice: texte, dilemme: texte } },\n    decor: texte,\n    titre: texte, serie: { type: 'string', enum: [etat.serie] }, resume: texte, twist: texte,\n    personnages: { type: 'array', minItems: 2, maxItems: 3, items: {\n      type: 'object', additionalProperties: false, required: ['nom', 'description', 'genre', 'voix'], properties: { nom: texte, description: texte, genre: { type: 'string', enum: ['femme', 'homme'] }, voix: texte } } },\n    scenes: { type: 'array', minItems: 18, maxItems: 22, items: {\n      type: 'object', additionalProperties: false, required: ['type', 'personnage', 'texte', 'cadrage', 'emotion', 'prompt_image', 'prompt_mouvement'],\n      properties: { type: { type: 'string', enum: ['voix_off', 'dialogue', 'action'] }, personnage: texte, texte,\n        cadrage: { type: 'string', enum: ['extreme close-up on the face', 'close-up', 'medium shot', 'wide shot', 'insert on hands or object', 'low angle', 'high angle', 'over-the-shoulder shot'] }, emotion: texte, prompt_image: texte, prompt_mouvement: texte } } },\n    legende: { type: 'string', maxLength: 150 },\n    hashtags: { type: 'array', minItems: 3, maxItems: 5, items: texte },\n  },\n};\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nreturn [{ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/responses', payant: true,\n  cout_estime: tarifs.texte_par_scenario, contexte: { nature, ...(nature === 'relecture' ? { secours: { scenario: demande.scenario, mots: demande.mots } } : {}) },\n  corps: {\n    model: cfg.MODELE_TEXTE, store: false,\n    // Sans ce réglage, grok-4.7 réfléchit au maximum et peut dépasser le délai d'attente.\n    reasoning: { effort: nature === 'initial' ? cfg.REFLEXION_TEXTE : 'low' },\n    input: [{ role: 'system', content: systeme }, { role: 'user', content: consigne }],\n    text: { format: { type: 'json_schema', name: 'histoire', schema, strict: true } },\n  },\n} }];"
+        "jsCode": "// L'écriture se fait en étapes séparées, une par appel :\n// histoire + dialogues → lecture à l'aveugle → réécriture → découpage en images. (+ raccourci si la vidéo est trop longue)\nconst cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst demande = $input.first().json;\nconst etape = demande.suite || 'histoire';\n\nconst SERIES = {\n  'Trahison': 'quelqu\\'un découvre que la personne en qui il avait le plus confiance lui ment. À la fin, on apprend que le mensonge avait une raison qui divise.',\n  'Secret de famille': 'un secret gardé depuis des années éclate dans une famille. À la fin, on ne voit plus le « coupable » de la même façon.',\n  'Injustice': 'un personnage est accusé, remplacé ou rejeté à tort. À la fin, on découvre qui savait la vérité, et pourquoi il s\\'est tu.',\n  'Choix impossible': 'un personnage ne peut aider qu\\'un seul de ses proches. À la fin, on découvre le vrai prix de son choix.',\n};\nconst texte = { type: 'string' };\nconst objet = (properties, required = Object.keys(properties)) => ({ type: 'object', additionalProperties: false, required, properties });\nconst liste = (items, minItems, maxItems) => ({ type: 'array', items, ...(minItems !== undefined ? { minItems } : {}), ...(maxItems !== undefined ? { maxItems } : {}) });\n\n// Ce que le public voit et entend, dans l'ordre, sans aucune explication.\nconst transcrire = h => ['Narrateur : ' + cfg.PHRASE_INTRO, 'Narrateur : ' + h.contexte,\n  ...h.deroule.map(l => l.type === 'geste' ? '[On voit : ' + l.on_voit + ']' : l.personnage + ' : ' + l.texte)].map((l, i) => (i + 1) + '. ' + l).join('\\n');\n\nconst REGLES_HISTOIRE = `Tu es dialoguiste. Tu écris des mini-drames d'une minute pour « ${cfg.NOM_CHAINE} », une chaîne TikTok française en animation 3D. Ta qualité première : un spectateur distrait comprend TOUT du premier coup.\nUNIVERS\n${cfg.UNIVERS}\nL'univers est seulement visuel. L'histoire, elle, est un drame HUMAIN, simple et réaliste, qui pourrait arriver à n'importe qui : argent, couple, parents, enfants, frères et sœurs, travail, amitié, héritage. Pas de magie, pas de règle à expliquer, pas de métaphore, pas de jeu de mots sur les objets.\nL'HISTOIRE\n- UNE situation, UN conflit, UN secret, UN lieu, une seule scène continue, dans l'ordre du temps. 2 personnages, 3 au maximum. Pas de retour en arrière.\n- Elle se résume en une phrase : « X découvre que Y a fait Z, parce que… ».\n- Les personnages portent des prénoms français courts et simples.\n- Avant d'écrire les répliques, remplis « etapes » : 5 ou 6 phrases reliées par « donc » ou « mais ».\n- La fin : une révélation simple qui explique ce qu'on a vu avant. Elle est prouvée par une chose concrète (lettre, photo, clé, facture…) déjà montrée ou citée plus tôt.\nLES DIALOGUES\n- C'est une vraie conversation. Chaque réplique RÉPOND à la précédente : une question reçoit sa réponse, une accusation reçoit une défense, une preuve provoque une réaction.\n- Dès les 3 premières répliques, on sait qui parle à qui, leur lien (« papa », « ma sœur », « patron »…) et le problème.\n- Des phrases complètes et concrètes, comme dans la vraie vie : 4 à 11 mots. On nomme les choses (« l'argent de ton opération »), on n'écrit pas « ça », « tout ça », « la vérité » sans dire de quoi il s'agit.\n- Interdit : slogans, phrases poétiques ou mystérieuses, menaces vagues, réplique qui pourrait se placer dans une autre histoire.\n- Une information importante est dite clairement par quelqu'un, pas seulement suggérée.\n- Un personnage peut parler deux fois de suite pour finir son idée. Français oral d'aujourd'hui, sans insulte.\nFORME\n- « contexte » : une phrase du narrateur, 8 à 14 mots, qui dit qui est le personnage principal et sa situation de départ.\n- « deroule » : 15 à 18 lignes dans l'ordre. 11 à 13 lignes « parole » et 4 ou 5 lignes « geste ».\n- « geste » : une action muette, forte et visible, qui fait avancer l'histoire (arracher une lettre, renverser une boîte, claquer une porte). personnage et texte restent vides.\n- « on_voit » (toutes les lignes) : ce qu'on voit à l'image, une phrase simple en français.\n- La première ligne plonge en pleine crise : la découverte vient d'avoir lieu.\n- La dernière ligne est une « parole » : un personnage regarde la caméra et pose au public UNE question courte sur le choix exact de cette histoire. Deux réponses sont défendables.\n- 80 à 100 mots au total pour les paroles et le contexte. Nombres en lettres. Pas d'émoji, de didascalie ni de guillemets dans les paroles.\nCONTENU\n- 100 % original : aucun personnage existant, marque, célébrité ni personne réelle. Aucun fruit ni légume.\n- Tout public : on casse des objets, on ne frappe personne. Pas de sang, d'arme, de sexualité, de drogue, d'automutilation, de haine, de politique ni de religion. Aucun cliché sexiste, raciste ou moqueur sur le physique.\nEXEMPLE DU NIVEAU DE CLARTÉ ATTENDU (n'en reprends ni l'intrigue, ni les prénoms, ni les phrases)\nNarrateur : Depuis dix ans, Marcel élève seul sa fille Luce.\nMarcel : Luce, c'est quoi cette valise ?\nLuce : Je pars vivre chez maman.\nMarcel : Ta mère nous a abandonnés !\nLuce : C'est faux, elle m'écrivait toutes les semaines.\n[On voit : Luce renverse une boîte, des dizaines de lettres tombent]\nLuce : J'ai trouvé ses lettres sous ton lit.\nMarcel : Je les ai cachées pour te protéger.\nLuce : Me protéger de ma propre mère ?\nMarcel : Ouvre la dernière, et lis.\n[On voit : les mains de Luce déchirent l'enveloppe]\nLuce : Elle me demande de voler ton argent.\nMarcel : Elle le demande dans toutes ses lettres.\n[On voit : Luce lâche la lettre et fond en larmes]\nLuce : Pourquoi tu ne m'as rien dit ?\nMarcel : Je préférais que tu m'en veuilles à moi.\nLuce : Et vous, vous m'auriez caché ces lettres ?`;\n\nconst schemaHistoire = objet({\n  situation: texte, secret: texte, preuve: texte, etapes: liste(texte, 5, 6),   // écrits en premier : la logique avant les répliques\n  titre: texte, resume: texte, twist: texte,\n  personnages: liste(objet({ nom: texte, genre: { type: 'string', enum: ['femme', 'homme'] }, objet_tete: texte, qui_est_il: texte }), 2, 3),\n  contexte: texte,\n  deroule: liste(objet({ type: { type: 'string', enum: ['parole', 'geste'] }, personnage: texte, texte, on_voit: texte }), 14, 19),\n});\n\nlet systeme = REGLES_HISTOIRE, consigne, schema = schemaHistoire, effort = cfg.REFLEXION_TEXTE;\nif (etape === 'histoire') {\n  const deja = etat.historique.map(h => `- ${h.titre} | ${h.resume} | fin : ${h.twist}`).join('\\n') || '(aucune)';\n  consigne = `Écris une histoire pour la série « ${etat.serie} » : ${SERIES[etat.serie]}\nN'utilise ni un thème, ni un lieu, ni un type d'objet principal, ni une révélation déjà présents dans cette liste :\n${deja}`;\n} else if (etape === 'corriger_histoire') {\n  consigne = `Ta version est refusée. Problèmes : ${demande.erreurs.join(' ; ')}.\nCorrige-les sans abîmer la logique et renvoie l'histoire complète (série « ${etat.serie} »).\nVersion précédente :\n${demande.brouillon}`;\n} else if (etape === 'lire') {\n  // Ce lecteur ne reçoit ni le résumé ni le secret : seulement ce que le public verra et entendra.\n  effort = 'low';\n  systeme = 'Tu es un spectateur TikTok ordinaire, un peu distrait. Tu vois une vidéo d\\'une minute une seule fois. Tu es honnête et exigeant : si tu dois deviner, tu n\\'as pas compris. N\\'invente rien pour combler les trous.';\n  consigne = `Les personnages sont des objets animés, c'est normal dans cette chaîne.\nVoici tout ce que tu vois et entends :\n${transcrire(demande.histoire)}\n\nRaconte ce que tu as compris, puis signale chaque ligne qui ne répond pas à la précédente, qui est vague, bizarre, inutile ou qu'on ne dirait jamais dans la vraie vie.`;\n  schema = objet({ histoire_comprise: texte, lien_entre_les_personnages: texte, pourquoi_il_a_fait_ca: texte,\n    lignes_a_revoir: liste(objet({ ligne: { type: 'integer' }, probleme: texte })), ce_qui_manque: texte, la_fin_est_claire: { type: 'boolean' }, note_de_clarte_sur_10: { type: 'integer' } });\n} else if (etape === 'reecrire') {\n  consigne = `Voici ton histoire, puis l'avis d'un spectateur qui n'a vu que la vidéo, sans ton résumé.\nCompare ce qu'il a compris avec ce que tu voulais raconter. Partout où il se trompe, hésite ou devine, c'est le texte qui est en faute : récris ces lignes pour que ce soit dit clairement.\nEnsuite, relis les paroles à la suite, à voix haute : chaque réplique doit répondre à celle d'avant. Garde ce qui marche déjà. Respecte toutes les règles de forme et renvoie l'histoire complète.\nHISTOIRE\n${JSON.stringify(demande.histoire)}\nCE QUE LE PUBLIC A VU\n${transcrire(demande.histoire)}\nAVIS DU SPECTATEUR\n${JSON.stringify(demande.avis)}`;\n} else if (etape === 'decouper' || etape === 'corriger_decoupage') {\n  effort = 'low';\n  const h = demande.histoire, n = h.deroule.length + 2;\n  systeme = `Tu es réalisateur de films d'animation 3D très rythmés pour TikTok. Le scénario est terminé : tu ne changes ni les paroles ni l'ordre. Tu décris seulement ce qu'on voit.\nUNIVERS\n${cfg.UNIVERS}\nÉcris en anglais, sauf « legende » et « hashtags ».\n- personnages : exactement les noms donnés. description : tête = l'objet indiqué (matière, couleur vive, usure) avec grands yeux, sourcils et bouche ; corps HUMAIN de taille humaine, vraies mains ; corpulence et âge en accord avec son rôle, vêtements précis et colorés, un signe distinctif unique. Deux personnages ne partagent ni forme de tête ni couleur dominante.\n- voix : une voix précise et reconnaissable, 8 à 15 mots (âge, timbre, débit, caractère), très différente d'un personnage à l'autre.\n- decor : LE lieu de l'histoire, avec meubles, couleurs, heure et lumière.\n- plans : un plan par ligne du scénario, même ordre, même numéro.\n- prompt_image : l'instant exact où l'action de CETTE ligne est à son maximum. Montre ce que dit la colonne « on voit ». Nomme les personnages présents et leur place. Garde la continuité : un objet tombé reste au sol, une lettre ouverte reste ouverte, chacun garde sa place d'un plan à l'autre. En parole, le visage de celui qui parle est net, de face ou de trois quarts. Aucun texte, logo ou écran lisible. Aucun visage humain.\n- Plan 1 : le tout début de l'histoire, à l'instant de la découverte, l'image la plus intense possible, sans dévoiler la fin. Plan 2 : le personnage principal dans sa situation.\n- prompt_mouvement : UNE action physique franche et rapide, puis le mouvement de caméra (fast push-in, whip pan, handheld shake, snap zoom, low tracking). Le tout tient en 2 à 4 secondes. N'y écris pas la réplique.\n- emotion : l'émotion du plan, poussée à fond et logique à ce moment de l'histoire, en 3 à 8 mots. Jamais de visage neutre.\n- cadrage : jamais deux fois de suite le même. Beaucoup de gros plans sur les visages.\n- Tout public : on casse des objets, on ne frappe personne. Aucune marque.\n- legende : 150 caractères maximum, pose le débat en opposant les deux camps, sans dévoiler la fin, sans hashtag.\n- hashtags : 3 à 5, en français, chacun commence par #, sans espace.`;\n  const lignes = [`1. [Narrateur : ${cfg.PHRASE_INTRO}]`, `2. [Narrateur : ${h.contexte}]`, ...h.deroule.map((l, i) => `${i + 3}. ` + (l.type === 'geste' ? '[geste muet]' : l.personnage + ' dit : ' + l.texte) + ' | on voit : ' + l.on_voit)];\n  consigne = (etape === 'corriger_decoupage' ? 'Ta version précédente est refusée. Problèmes : ' + demande.erreurs.join(' ; ') + '.\\n' : '')\n    + `Découpe cette histoire en exactement ${n} plans, numérotés de 1 à ${n}.\nRÉSUMÉ : ${h.resume}\nFIN : ${h.twist}\nPERSONNAGES : ${h.personnages.map(p => `${p.nom} (${p.genre}, tête : ${p.objet_tete}, ${p.qui_est_il})`).join(' ; ')}\nSCÉNARIO\n${lignes.join('\\n')}`;\n  schema = objet({ personnages: liste(objet({ nom: { type: 'string', enum: h.personnages.map(p => p.nom) }, description: texte, voix: texte }), h.personnages.length, h.personnages.length), decor: texte,\n    plans: liste(objet({ numero: { type: 'integer' }, cadrage: { type: 'string', enum: ['extreme close-up on the face', 'close-up', 'medium shot', 'wide shot', 'insert on hands or object', 'low angle', 'high angle', 'over-the-shoulder shot'] }, emotion: texte, prompt_image: texte, prompt_mouvement: texte }), n, n),\n    legende: { type: 'string', maxLength: 150 }, hashtags: liste(texte, 3, 5) });\n} else {\n  const parles = demande.scenario.scenes.map((sc, i) => ({ sc, i })).filter(x => x.i && x.sc.type !== 'action');\n  consigne = `Cette histoire est un peu trop longue une fois jouée. Raccourcis les paroles pour un total d'environ ${demande.mots_cibles} mots.\nGarde chaque numéro, le sens de chaque ligne, les informations importantes et la question finale. La conversation doit rester parfaitement claire et naturelle.\nParoles :\n${parles.map(({ sc, i }) => (i + 1) + '. ' + (sc.personnage || 'Narrateur') + ' : ' + sc.texte).join('\\n')}`;\n  schema = objet({ paroles: liste(objet({ numero: { type: 'integer' }, texte }), parles.length, parles.length) });\n}\n\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nreturn [{ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/responses', payant: true,\n  cout_estime: tarifs.texte_par_scenario,\n  contexte: { etape, histoire: demande.histoire, scenario: demande.scenario },\n  corps: {\n    model: cfg.MODELE_TEXTE, store: false,\n    // Sans ce réglage, grok-4.7 réfléchit au maximum et peut dépasser le délai d'attente.\n    reasoning: { effort },\n    input: [{ role: 'system', content: systeme }, { role: 'user', content: consigne }],\n    text: { format: { type: 'json_schema', name: etape, schema, strict: true } },\n  },\n} }];"
       },
       "id": "b25eb2a3-14f4-4f16-8ad3-49748d46f6ff",
       "name": "Préparer le scénario",
@@ -879,7 +890,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst r = $input.first().json;\nconst nature = r.contexte.nature;\nconst secours = r.contexte.secours;   // version déjà valide, gardée si la relecture échoue\nif (!r.ok && secours) return [{ json: { suite: 'ok', ...secours, vitesse: 1, raccourci: false } }];\nif (!r.ok) throw new Error('[Écriture du scénario] ' + r.erreur);\n\nconst brut = (r.corps.output || []).filter(o => o.type === 'message')\n  .flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join('');\nconst compter = t => (String(t).match(/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/gu) || []).length;\nconst simple = t => String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst erreurs = [];\nlet s;\ntry { s = JSON.parse(brut); } catch (e) { erreurs.push('la réponse n\\'est pas un JSON valide'); }\n\nlet mots = 0;\nif (s) {\n  for (const c of ['titre', 'resume', 'twist', 'decor', 'legende']) if (typeof s[c] !== 'string' || !s[c].trim()) erreurs.push('champ vide : ' + c);\n  if (!Array.isArray(s.personnages) || !s.personnages.length || s.personnages.some(p => !p.nom || String(p.description).length < 30 || !String(p.voix || '').trim())) erreurs.push('description ou voix des personnages absente ou trop courte');\n  if (!Array.isArray(s.scenes) || s.scenes.length < 17 || s.scenes.length > 22) erreurs.push('il faut 18 à 22 plans');\n  else {\n    s.scenes.forEach((sc, i) => { for (const c of ['texte', 'prompt_image', 'prompt_mouvement']) if (typeof sc[c] !== 'string' || (!sc[c].trim() && !(c === 'texte' && (sc.type === 'action' || i === 0)))) erreurs.push('plan ' + (i + 1) + ' : ' + c + ' vide'); });\n    // Plan 1 : la phrase d'intro, telle quelle. Le choc vient de l'image.\n    s.scenes[0].type = 'voix_off'; s.scenes[0].personnage = ''; s.scenes[0].texte = cfg.PHRASE_INTRO;\n    s.scenes.forEach((sc, i) => { if (sc.type === 'action') { sc.texte = ''; sc.personnage = ''; } });\n    mots = s.scenes.reduce((n, sc) => n + compter(sc.texte), 0);\n    // Dialogues : chaque réplique appartient à un personnage connu.\n    s.scenes.forEach((sc, i) => {\n      if (sc.type !== 'dialogue') { if (sc.type === 'voix_off' && i) erreurs.push('plan ' + (i + 1) + ' : seul le plan 1 peut être en voix_off'); return; }\n      const p = (s.personnages || []).find(x => simple(x.nom) === simple(sc.personnage)) || (s.personnages || []).find(x => simple(sc.personnage) && simple(x.nom).includes(simple(sc.personnage)));\n      if (p) sc.personnage = p.nom; else erreurs.push('plan ' + (i + 1) + ' : « ' + sc.personnage + ' » n\\'est pas dans personnages');\n    });\n    const dialogues = s.scenes.filter(sc => sc.type === 'dialogue');\n    if (dialogues.length < 9) erreurs.push('seulement ' + dialogues.length + ' dialogues, il en faut au moins 11');\n    if (new Set(dialogues.map(sc => sc.personnage)).size < 2) erreurs.push('au moins deux personnages doivent parler');\n    if (s.scenes.length - dialogues.length < 3) erreurs.push('il faut au moins 4 plans de type action, sans parole');\n    const mini = nature === 'raccourci' ? 55 : 75;   // un texte raccourci exprès peut passer sous le minimum\n    if (nature !== 'raccourci') s.scenes.forEach((sc, i) => { const n = compter(sc.texte), max = i === 0 ? 24 : 12; if (n > max) erreurs.push('plan ' + (i + 1) + ' : ' + n + ' mots, ' + max + ' au maximum'); });\n    if (mots < mini || mots > 110) erreurs.push('les textes font ' + mots + ' mots, il en faut ' + mini + ' à 110');\n  }\n  if (nature !== 'raccourci' && !/\\?\\s*$/.test(String(s.scenes?.at?.(-1)?.texte || ''))) erreurs.push('le dernier plan doit se terminer par une question au spectateur');\n  if (String(s.legende || '').length > 150) erreurs.push('légende de plus de 150 caractères');\n  s.hashtags = (Array.isArray(s.hashtags) ? s.hashtags : []).map(h => '#' + String(h).replace(/^#+/, '').replace(/\\s+/g, '')).filter(h => h.length > 1);\n  if (s.hashtags.length < 3 || s.hashtags.length > 5) erreurs.push('il faut 3 à 5 hashtags');\n  if (nature !== 'raccourci' && etat.historique.some(h => simple(h.titre) === simple(s.titre))) erreurs.push('titre déjà utilisé');\n  s.serie = etat.serie;\n}\n\nif (erreurs.length) {\n  if (secours) return [{ json: { suite: 'ok', ...secours, vitesse: 1, raccourci: false } }];\n  if (nature === 'initial') return [{ json: { suite: 'corriger', erreurs, brouillon: brut } }];\n  throw new Error('[Contrôle du scénario] Encore invalide après une nouvelle écriture : ' + erreurs.join(' ; '));\n}\n// Toute histoire valide est relue une fois, pour la cohérence, avant de payer la voix et les images.\nif (['initial', 'correction'].includes(nature)) return [{ json: { suite: 'relire', scenario: s, mots } }];\nreturn [{ json: { suite: 'ok', scenario: s, mots, vitesse: 1, raccourci: nature === 'raccourci' } }];"
+        "jsCode": "// Vérifie la réponse de chaque étape d'écriture et choisit la suivante.\nconst cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst r = $input.first().json;\nconst { etape, histoire, scenario } = r.contexte;\nconst suite = (nom, plus = {}) => [{ json: { suite: nom, ...plus } }];\n\nconst compter = t => (String(t).match(/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/gu) || []).length;\nconst simple = t => String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst plein = t => typeof t === 'string' && t.trim().length > 0;\nconst erreurs = [];\nlet d = null;\nif (r.ok) {\n  const brut = (r.corps.output || []).filter(o => o.type === 'message').flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join('');\n  try { d = JSON.parse(brut); } catch (e) { erreurs.push('la réponse n\\'est pas un JSON valide'); }\n}\n\n// La lecture et la réécriture améliorent une histoire déjà valide : si l'une échoue, on garde la version d'avant.\nif (etape === 'lire') return d ? suite('reecrire', { histoire, avis: d }) : suite('decouper', { histoire });\nif (!r.ok && etape === 'reecrire') return suite('decouper', { histoire });\nif (!r.ok) throw new Error('[Écriture du scénario] ' + r.erreur);\n\nif (['histoire', 'corriger_histoire', 'reecrire'].includes(etape)) {\n  if (d) {\n    for (const c of ['titre', 'resume', 'twist', 'contexte']) if (!plein(d[c])) erreurs.push('champ vide : ' + c);\n    const persos = Array.isArray(d.personnages) ? d.personnages : [], lignes = Array.isArray(d.deroule) ? d.deroule : [];\n    if (persos.length < 2 || persos.some(p => !plein(p.nom) || !plein(p.objet_tete)) || new Set(persos.map(p => simple(p.nom))).size !== persos.length) erreurs.push('il faut 2 ou 3 personnages, avec des noms différents');\n    if (lignes.length < 14 || lignes.length > 19) erreurs.push('« deroule » a ' + lignes.length + ' lignes, il en faut 15 à 18');\n    lignes.forEach((l, i) => {\n      if (!plein(l.on_voit)) erreurs.push('ligne ' + (i + 1) + ' : on_voit vide');\n      if (l.type === 'geste') { l.texte = ''; l.personnage = ''; return; }\n      const n = compter(l.texte);\n      if (!n) erreurs.push('ligne ' + (i + 1) + ' : parole vide');\n      if (n > 13) erreurs.push('ligne ' + (i + 1) + ' : ' + n + ' mots, 11 au maximum');\n      const p = persos.find(x => simple(x.nom) === simple(l.personnage)) || persos.find(x => simple(l.personnage) && simple(x.nom).includes(simple(l.personnage)));\n      if (p) l.personnage = p.nom; else erreurs.push('ligne ' + (i + 1) + ' : « ' + l.personnage + ' » n\\'est pas dans personnages');\n    });\n    const paroles = lignes.filter(l => l.type !== 'geste');\n    if (paroles.length < 9) erreurs.push('seulement ' + paroles.length + ' paroles, il en faut 11 à 13');\n    if (new Set(paroles.map(l => l.personnage)).size < 2) erreurs.push('au moins deux personnages doivent parler');\n    if (lignes.length - paroles.length < 3) erreurs.push('il faut au moins 4 lignes de type geste');\n    if (compter(d.contexte) > 18) erreurs.push('« contexte » : 14 mots au maximum');\n    if (!/\\?\\s*$/.test(String(lignes.at(-1)?.texte || ''))) erreurs.push('la dernière ligne doit être une parole qui pose une question au public');\n    const mots = compter(d.contexte) + paroles.reduce((s, l) => s + compter(l.texte), 0);\n    if (mots < 68 || mots > 108) erreurs.push('les paroles et le contexte font ' + mots + ' mots, il en faut 80 à 100');\n    if (etat.historique.some(h => simple(h.titre) === simple(d.titre))) erreurs.push('titre déjà utilisé');\n  }\n  if (erreurs.length) {\n    if (etape === 'reecrire') return suite('decouper', { histoire });\n    if (etape === 'histoire') return suite('corriger_histoire', { erreurs, brouillon: d ? JSON.stringify(d) : '(illisible)' });\n    throw new Error('[Contrôle du scénario] Encore invalide après une nouvelle écriture : ' + erreurs.join(' ; '));\n  }\n  return suite(etape === 'reecrire' ? 'decouper' : 'lire', { histoire: d });\n}\n\nlet s;\nif (etape === 'raccourcir') {\n  // Seules les paroles changent. Une ligne oubliée garde son ancien texte.\n  s = JSON.parse(JSON.stringify(scenario));\n  for (const p of d?.paroles || []) { const sc = s.scenes[p.numero - 1]; if (p.numero > 1 && sc && sc.type !== 'action' && plein(p.texte)) sc.texte = p.texte.trim(); }\n} else {\n  // Découpage : les paroles viennent de l'histoire validée, jamais du découpage.\n  if (d) {\n    const n = histoire.deroule.length + 2;\n    const plans = (Array.isArray(d.plans) ? d.plans : []).slice().sort((a, b) => a.numero - b.numero);\n    if (plans.length !== n || plans.some((p, i) => p.numero !== i + 1)) erreurs.push('il faut exactement ' + n + ' plans, numérotés de 1 à ' + n);\n    plans.forEach(p => { if (!plein(p.prompt_image) || !plein(p.prompt_mouvement)) erreurs.push('plan ' + p.numero + ' : description vide'); });\n    const persos = histoire.personnages.map(p => ({ ...p, ...((d.personnages || []).find(x => simple(x.nom) === simple(p.nom)) || {}), nom: p.nom }));\n    persos.forEach(p => { if (String(p.description || '').length < 30 || !plein(p.voix)) erreurs.push('description ou voix absente pour ' + p.nom); });\n    if (!plein(d.decor) || !plein(d.legende)) erreurs.push('decor ou legende vide');\n    if (String(d.legende || '').length > 150) erreurs.push('légende de plus de 150 caractères');\n    const hashtags = (Array.isArray(d.hashtags) ? d.hashtags : []).map(h => '#' + String(h).replace(/^#+/, '').replace(/\\s+/g, '')).filter(h => h.length > 1);\n    if (hashtags.length < 3 || hashtags.length > 5) erreurs.push('il faut 3 à 5 hashtags');\n    if (!erreurs.length) {\n      const paroles = [{ type: 'voix_off', personnage: '', texte: cfg.PHRASE_INTRO }, { type: 'voix_off', personnage: '', texte: histoire.contexte },\n        ...histoire.deroule.map(l => ({ type: l.type === 'geste' ? 'action' : 'dialogue', personnage: l.personnage, texte: l.texte }))];\n      s = { titre: histoire.titre, serie: etat.serie, resume: histoire.resume, twist: histoire.twist, personnages: persos, decor: d.decor, legende: d.legende, hashtags,\n        scenes: plans.map((p, i) => ({ ...paroles[i], cadrage: p.cadrage, emotion: p.emotion, prompt_image: p.prompt_image, prompt_mouvement: p.prompt_mouvement })) };\n    }\n  }\n  if (erreurs.length) {\n    if (etape === 'decouper') return suite('corriger_decoupage', { histoire, erreurs });\n    throw new Error('[Découpage en images] Encore invalide après une nouvelle écriture : ' + erreurs.join(' ; '));\n  }\n}\nreturn suite('ok', { scenario: s, mots: s.scenes.reduce((n, sc) => n + compter(sc.texte), 0), vitesse: 1, raccourci: etape === 'raccourcir' });"
       },
       "id": "65b18a62-2049-45ce-8fee-537111549d16",
       "name": "Contrôle du scénario",
@@ -1234,6 +1245,427 @@
       "position": [
         1600,
         420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "932edf33-51e5-480f-858d-0d00e2d8df37",
+              "leftValue": "={{ $('Écrire une histoire (aperçu)').isExecuted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "48df71e1-174d-4040-898c-689f53d78262",
+      "name": "Aperçu seulement ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1820,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Aperçu : l'histoire est écrite et mise de côté. Aucune image ni vidéo n'est payée.\n// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Transcrire les clips', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  if (clip.deja || !clip.ok && !clip.cout_usd) continue;   // payé lors d'un essai précédent, ou refusé\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst cfg = $('Configuration').first().json;\nconst d = $('Contrôle des durées').last().json, s = d.scenario;\nconst lecture = [s.titre.toUpperCase(), '', ...s.scenes.map(sc => sc.type === 'action' ? '   (action)' : (sc.personnage || 'Narrateur') + ' : ' + sc.texte), '', 'Fin expliquée : ' + s.twist, 'Légende : ' + s.legende].join('\\n');\nreturn [{ json: {\n  histoire: lecture, cout_usd: cout, id_reprise: $('Vérifier les limites').first().json.video_id, cree_le: String(Date.now()),\n  etat: JSON.stringify({ scenario: s, clips: d.clips, vitesse: d.vitesse, modele: cfg.MODELE_VIDEO, reference: '', images: {}, ids: {} }),\n} }];"
+      },
+      "id": "0a8ebbdb-e7d3-4580-8ced-c95ba5015321",
+      "name": "Préparer l'aperçu",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        360
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_HISTORIQUE }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "video_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Vérifier les limites').first().json.video_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "cout_usd": "={{ $('Préparer l\\'aperçu').first().json.cout_usd }}",
+            "statut": "apercu",
+            "details": "Histoire écrite, vidéo pas encore payée"
+          },
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "schema": [
+            {
+              "id": "video_id",
+              "displayName": "video_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_jour",
+              "displayName": "date_jour",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_heure",
+              "displayName": "date_heure",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "serie",
+              "displayName": "serie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "titre",
+              "displayName": "titre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "resume",
+              "displayName": "resume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "twist",
+              "displayName": "twist",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "lien",
+              "displayName": "lien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "cout_usd",
+              "displayName": "cout_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7cb47f72-2a0e-4c62-8c63-7cc68de7ddcd",
+      "name": "Noter l'aperçu",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2260,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_REPRISES }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "statut",
+              "condition": "eq",
+              "keyValue": "apercu"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "statut": "remplace"
+          },
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "schema": [
+            {
+              "id": "id_reprise",
+              "displayName": "id_reprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "cree_le",
+              "displayName": "cree_le",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "essais",
+              "displayName": "essais",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "etat",
+              "displayName": "etat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "48b7b739-7d2b-4869-8b4a-88c07c3d351a",
+      "name": "Oublier l'aperçu précédent",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2480,
+        360
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_REPRISES }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_reprise": "={{ $('Préparer l\\'aperçu').first().json.id_reprise }}",
+            "cree_le": "={{ $('Préparer l\\'aperçu').first().json.cree_le }}",
+            "statut": "apercu",
+            "essais": 0,
+            "etat": "={{ $('Préparer l\\'aperçu').first().json.etat }}"
+          },
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "schema": [
+            {
+              "id": "id_reprise",
+              "displayName": "id_reprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "cree_le",
+              "displayName": "cree_le",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "essais",
+              "displayName": "essais",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "etat",
+              "displayName": "etat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "82a4abc2-81ba-4657-8bf0-9839d5b95d15",
+      "name": "Garder l'aperçu",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2480,
+        530
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "62db9e0f-40b3-49a7-8477-88c541dacea3",
+              "name": "histoire",
+              "value": "={{ $('Préparer l\\'aperçu').first().json.histoire }}",
+              "type": "string"
+            },
+            {
+              "id": "885a2be0-2812-445f-8dbb-56177c003c07",
+              "name": "cout_usd",
+              "value": "={{ $('Préparer l\\'aperçu').first().json.cout_usd }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "5a743bec-b220-4e77-877e-68153eecc10a",
+      "name": "Histoire à lire",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2260,
+        530
       ]
     },
     {
@@ -2297,7 +2729,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Transcrire les clips', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  if (clip.deja || !clip.ok && !clip.cout_usd) continue;   // payé lors d'un essai précédent, ou refusé\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst { lien, statut, details } = $input.first().json;\nreturn [{ json: { video_id: etat.video_id, lien, statut, details, cout_usd: cout } }];"
+        "jsCode": "// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Transcrire les clips', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  if (clip.deja || !clip.ok && !clip.cout_usd) continue;   // payé lors d'un essai précédent, ou refusé\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nlet { lien, statut, details } = $input.first().json;\n// Répliques que l'écoute automatique n'a pas reconnues : le personnage a sans doute mal prononcé ou changé son texte.\ntry {\n  const { scenario } = $('Contrôle des durées').last().json;\n  const net = t => String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().match(/[a-z0-9]+/g) || [];\n  const ratees = [];\n  for (const e of tous('Transcrire les clips')) {\n    const sc = scenario.scenes[e.contexte?.index];\n    if (!e.ok || sc?.type !== 'dialogue') continue;\n    const entendu = (e.corps.words || []).map(w => w.text).join(' '), dits = net(entendu), voulus = net(sc.texte);\n    if (voulus.filter(m => dits.includes(m)).length < voulus.length * 0.6) ratees.push('plan ' + (e.contexte.index + 1) + ' (entendu : ' + (entendu.slice(0, 80) || 'rien') + ')');\n  }\n  details += ratees.length ? ' | Répliques mal dites : ' + ratees.join(', ') : '';\n} catch (e) {}\nreturn [{ json: { video_id: etat.video_id, lien, statut, details, cout_usd: cout } }];"
       },
       "id": "c196696c-bde6-4a94-80a7-f5de751afe61",
       "name": "Calculer le coût",
@@ -2474,7 +2906,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Toutes les étapes en échec arrivent ici : on note l'échec et le coût réel, puis on s'arrête.\n// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Transcrire les clips', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  if (clip.deja || !clip.ok && !clip.cout_usd) continue;   // payé lors d'un essai précédent, ou refusé\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst e = $input.first().json;\nconst message = String(e.error?.message || e.error || e.message || 'Erreur inconnue').replace(/\\s*\\[line \\d+[^\\]]*\\]\\s*$/, '');\n// Tout ce qui est déjà payé est gardé : une simple relance reprend où ça s'est arrêté.\nlet etat_reprise = '', reprise = '';\ntry {\n  const lire = nom => { const r = []; for (let t = 0; t < 500; t++) { try { const l = $(nom).all(0, t); if (!l.length) break; r.push(...l.map(i => i.json)); } catch (x) { break; } } return r; };\n  const d = lire('Contrôle des durées').filter(x => x.suite === 'ok').at(-1);\n  if (d && !lire('Publier sur TikTok').length) {\n    const cfg = $('Configuration').first().json;\n    const reference = lire('Créer l\\'image de référence').find(x => x.ok)?.corps.data?.[0]?.url || '';\n    const images = {}, ids = {};\n    for (const x of lire('Créer les images')) if (x.ok && x.corps.data?.[0]?.url) images[x.contexte.index] = x.corps.data[0].url;\n    // Un clip raté ou refusé par xAI n'est pas gardé : il sera refait à la reprise.\n    const rates = new Set(lire('Suivre les clips').filter(x => x.ok ? (!['pending', 'done'].includes(x.corps.status) || x.corps.video?.respect_moderation === false) : !x.temporaire).map(x => x.contexte.request_id));\n    for (const x of lire('Lancer les clips')) if (x.ok && x.corps.request_id && !rates.has(x.corps.request_id)) ids[x.contexte.index] = x.corps.request_id;\n    if (reference) {\n      etat_reprise = JSON.stringify({ scenario: d.scenario, clips: d.clips, vitesse: d.vitesse, modele: cfg.MODELE_VIDEO, reference, images, ids });\n      reprise = ' >>> REPRISE POSSIBLE pendant 20 h : corrige le problème, puis relance simplement ce workflow. Déjà payé et réutilisé : ' + Object.keys(images).length + ' image(s) et ' + Object.keys(ids).length + ' clip(s) sur ' + d.clips.length + '.';\n    }\n  }\n} catch (x) {}\nlet essais = 0;\ntry { const a = $('Nouvelle histoire ou reprise ?').first().json; if (a.reprise) essais = a.essais + 1; } catch (x) {}\nif (essais >= 3) reprise = '';\nreturn [{ json: { video_id: etat.video_id, statut: 'echec', details: message.slice(0, 1500) + reprise, cout_usd: cout, etat_reprise, essais, statut_reprise: reprise ? 'a_reprendre' : 'non' } }];"
+        "jsCode": "// Toutes les étapes en échec arrivent ici : on note l'échec et le coût réel, puis on s'arrête.\n// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Transcrire les clips', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  if (clip.deja || !clip.ok && !clip.cout_usd) continue;   // payé lors d'un essai précédent, ou refusé\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst e = $input.first().json;\nconst message = String(e.error?.message || e.error || e.message || 'Erreur inconnue').replace(/\\s*\\[line \\d+[^\\]]*\\]\\s*$/, '');\n// Tout ce qui est déjà payé est gardé : une simple relance reprend où ça s'est arrêté.\nlet etat_reprise = '', reprise = '';\ntry {\n  const lire = nom => { const r = []; for (let t = 0; t < 500; t++) { try { const l = $(nom).all(0, t); if (!l.length) break; r.push(...l.map(i => i.json)); } catch (x) { break; } } return r; };\n  const d = lire('Contrôle des durées').filter(x => x.suite === 'ok').at(-1);\n  if (d && !lire('Publier sur TikTok').length) {\n    const cfg = $('Configuration').first().json;\n    const reference = lire('Créer l\\'image de référence').find(x => x.ok)?.corps.data?.[0]?.url || '';\n    const images = {}, ids = {};\n    for (const x of lire('Créer les images')) if (x.ok && x.corps.data?.[0]?.url) images[x.contexte.index] = x.corps.data[0].url;\n    // Un clip raté ou refusé par xAI n'est pas gardé : il sera refait à la reprise.\n    const rates = new Set(lire('Suivre les clips').filter(x => x.ok ? (!['pending', 'done'].includes(x.corps.status) || x.corps.video?.respect_moderation === false) : !x.temporaire).map(x => x.contexte.request_id));\n    for (const x of lire('Lancer les clips')) if (x.ok && x.corps.request_id && !rates.has(x.corps.request_id)) ids[x.contexte.index] = x.corps.request_id;\n    let deja = false; try { deja = $('Nouvelle histoire ou reprise ?').first().json.reprise; } catch (x) {}\n    if (reference || deja) {\n      etat_reprise = JSON.stringify({ scenario: d.scenario, clips: d.clips, vitesse: d.vitesse, modele: cfg.MODELE_VIDEO, reference, images, ids });\n      reprise = ' >>> REPRISE POSSIBLE pendant 20 h : corrige le problème, puis relance simplement ce workflow. Déjà payé et réutilisé : ' + Object.keys(images).length + ' image(s) et ' + Object.keys(ids).length + ' clip(s) sur ' + d.clips.length + '.';\n    }\n  }\n} catch (x) {}\nlet essais = 0;\ntry { const a = $('Nouvelle histoire ou reprise ?').first().json; if (a.reprise) essais = a.essais + 1; } catch (x) {}\nif (essais >= 3) reprise = '';\nreturn [{ json: { video_id: etat.video_id, statut: 'echec', details: message.slice(0, 1500) + reprise, cout_usd: cout, etat_reprise, essais, statut_reprise: reprise ? 'a_reprendre' : 'non' } }];"
       },
       "id": "62f459ec-48f9-4bfc-808f-d01a1bfd4f89",
       "name": "Consigner l'échec",
@@ -3419,7 +3851,7 @@
     },
     {
       "parameters": {
-        "content": "## ⚙️ À faire une seule fois\n1. **Nœud « Configuration »** : remplis `PROFIL_UPLOAD_POST` et `EMAIL_ALERTE`. Tout le reste a déjà une valeur.\n2. **Clés** : crée 2 credentials « Header Auth » nommés exactement **xAI** et **Upload-Post** (voir GUIDE.md), puis vérifie-les dans les 6 nœuds du bloc « Moteur d'appels », tout en bas.\n3. Menu **⋯ > Settings > Error Workflow** : choisis « Minuit Une - Alertes ».\n4. Lance **Test manuel** : la vidéo est publiée en privé (`MODE` = TEST).\n5. Quand le résultat te plaît : `MODE` = **AUTO**, puis active (Publish) le workflow.",
+        "content": "## ⚙️ À faire une seule fois\n1. **Nœud « Configuration »** : remplis `PROFIL_UPLOAD_POST` et `EMAIL_ALERTE`. Tout le reste a déjà une valeur.\n2. **Clés** : crée 2 credentials « Header Auth » nommés exactement **xAI** et **Upload-Post** (voir GUIDE.md), puis vérifie-les dans les 6 nœuds du bloc « Moteur d'appels », tout en bas.\n3. Menu **⋯ > Settings > Error Workflow** : choisis « Minuit Une - Alertes ».\n4. **Écrire une histoire (aperçu)** : écrit une histoire sans payer la vidéo. Lis-la dans « Histoire à lire ». **Test manuel** la filme ensuite et la publie en privé (`MODE` = TEST).\n5. Quand le résultat te plaît : `MODE` = **AUTO**, puis active (Publish) le workflow.",
         "width": 760,
         "height": 360,
         "color": 4
@@ -3451,7 +3883,7 @@
     },
     {
       "parameters": {
-        "content": "## 2. Histoire, voix et durée\nScénario refusé : une seule réécriture. Trop long : voix accélérée (1.1 maximum), puis texte raccourci une seule fois. Trop court : les derniers clips sont allongés. **Aucune image ni vidéo n'est payée tant que le total n'est pas entre 61 et 70 s.**",
+        "content": "## 2. Histoire, voix et durée\nUn appel par étape : histoire et dialogues, lecture par un « spectateur » qui n'a pas le résumé, réécriture, puis découpage en images. Scénario refusé : une seule correction. Trop long : voix accélérée (1.1 maximum), puis texte raccourci une seule fois. Trop court : les derniers clips sont allongés. **Aucune image ni vidéo n'est payée tant que le total n'est pas entre 61 et 70 s.**",
         "width": 2080,
         "height": 130,
         "color": 5
@@ -3559,6 +3991,17 @@
       ]
     },
     "Test manuel": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Écrire une histoire (aperçu)": {
       "main": [
         [
           {
@@ -4002,7 +4445,76 @@
       "main": [
         [
           {
+            "node": "Aperçu seulement ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aperçu seulement ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer l'aperçu",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
             "node": "Préparer l'image de référence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer l'aperçu": {
+      "main": [
+        [
+          {
+            "node": "Noter l'aperçu",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noter l'aperçu": {
+      "main": [
+        [
+          {
+            "node": "Oublier l'aperçu précédent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Oublier l'aperçu précédent": {
+      "main": [
+        [
+          {
+            "node": "Garder l'aperçu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Garder l'aperçu": {
+      "main": [
+        [
+          {
+            "node": "Histoire à lire",
             "type": "main",
             "index": 0
           }
