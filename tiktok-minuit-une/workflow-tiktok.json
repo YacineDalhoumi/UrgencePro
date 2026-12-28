@@ -1,0 +1,3947 @@
+{
+  "name": "Minuit Une - Vidéos TikTok",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 12 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 19 * * *"
+            }
+          ]
+        }
+      },
+      "id": "206a8f2a-24df-4da8-8f3b-679cf143182c",
+      "name": "Tous les jours à 12h et 19h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -460,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e8140961-4fa9-4aff-82ed-08fecb755940",
+      "name": "Test manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "33d0cf1b-ac3e-4ef5-85bc-4dd2ad5ccc2a",
+              "name": "MODE",
+              "value": "TEST",
+              "type": "string"
+            },
+            {
+              "id": "bb0c4c44-7067-48e5-8b2e-8c08b1e36832",
+              "name": "NOM_CHAINE",
+              "value": "Minuit Une",
+              "type": "string"
+            },
+            {
+              "id": "8072e63d-0876-465d-8cdc-d68bada88af6",
+              "name": "PHRASE_INTRO",
+              "value": "Il est minuit une. Écoute bien.",
+              "type": "string"
+            },
+            {
+              "id": "6862eaad-9b0a-4c09-86eb-8a7745b75512",
+              "name": "STYLE_VISUEL",
+              "value": "cinematic 3D animation, original character design, night-time atmosphere, moonlight and warm practical lights, deep blue and amber palette, volumetric light, shallow depth of field, highly detailed, vertical 9:16 composition",
+              "type": "string"
+            },
+            {
+              "id": "bd06a165-50e5-4dea-8366-27e6c869dd7c",
+              "name": "MODELE_TEXTE",
+              "value": "grok-4.7",
+              "type": "string"
+            },
+            {
+              "id": "7cd24d79-9f75-4d01-8018-d9d390540c82",
+              "name": "MODELE_IMAGE",
+              "value": "grok-imagine-image-2.0",
+              "type": "string"
+            },
+            {
+              "id": "3e473beb-f073-4d96-8a93-840ac8b628eb",
+              "name": "MODELE_VIDEO",
+              "value": "grok-imagine-video-1.5-lite",
+              "type": "string"
+            },
+            {
+              "id": "47740e74-726c-4cfd-831a-144927c012b3",
+              "name": "RESOLUTION",
+              "value": "720p",
+              "type": "string"
+            },
+            {
+              "id": "f0240dc8-1054-4b64-8dee-64a82b6f8430",
+              "name": "VOIX",
+              "value": "leo",
+              "type": "string"
+            },
+            {
+              "id": "ad38dd27-b910-4799-8e56-0dd2ace08674",
+              "name": "PROFIL_UPLOAD_POST",
+              "value": "A_REMPLIR",
+              "type": "string"
+            },
+            {
+              "id": "4da026fc-dcc9-4561-86c9-ede7ef292e77",
+              "name": "EMAIL_ALERTE",
+              "value": "A_REMPLIR",
+              "type": "string"
+            },
+            {
+              "id": "9f6bbc00-4294-4600-8cfd-436807906d79",
+              "name": "MAX_VIDEOS_PAR_JOUR",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "3c24d253-a3e0-417e-8b7f-cc8162a58832",
+              "name": "BUDGET_MAX_JOUR_USD",
+              "value": 6,
+              "type": "number"
+            },
+            {
+              "id": "e8b30bb3-c82e-45c6-8bac-d7ab9ee469f7",
+              "name": "TABLE_HISTORIQUE",
+              "value": "minuit_une_historique",
+              "type": "string"
+            },
+            {
+              "id": "e6de9919-c49f-4244-81b5-696fbcf3d474",
+              "name": "URL_XAI",
+              "value": "https://api.grok.com/v1",
+              "type": "string"
+            },
+            {
+              "id": "77ad4548-35aa-47f2-8c5c-90a5d84475f3",
+              "name": "URL_UPLOAD_POST",
+              "value": "https://api.upload-post.com",
+              "type": "string"
+            },
+            {
+              "id": "a847a780-84c2-4e33-865b-7976801c093d",
+              "name": "TARIFS",
+              "value": "{\"texte_par_scenario\":0.05,\"image_par_image\":{\"grok-imagine-image\":0.02,\"grok-imagine-image-2.0\":0.04},\"video_par_seconde\":{\"grok-imagine-video-1.5-lite\":0.02,\"grok-imagine-video\":0.05,\"grok-imagine-video-1.5\":0.08},\"voix_par_million_de_caracteres\":15}",
+              "type": "object"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "55f88c7a-22cf-436f-86c3-0ee6efb9a7ab",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "9cfd6808-871b-452e-8ad4-63dd20b3b461",
+              "leftValue": "={{ $('Appel interne').isExecuted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "8794bfa1-214e-41d4-8303-463b9eb44f2f",
+      "name": "Simple lecture des réglages ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        60,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "6bc826d9-5776-4ebe-8b2b-49ee62b3b961",
+      "name": "Renvoyer les réglages",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        280,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "={{ $('Configuration').first().json.TABLE_HISTORIQUE }}",
+        "columns": {
+          "column": [
+            {
+              "name": "video_id",
+              "type": "string"
+            },
+            {
+              "name": "date_jour",
+              "type": "string"
+            },
+            {
+              "name": "date_heure",
+              "type": "string"
+            },
+            {
+              "name": "mode",
+              "type": "string"
+            },
+            {
+              "name": "serie",
+              "type": "string"
+            },
+            {
+              "name": "titre",
+              "type": "string"
+            },
+            {
+              "name": "resume",
+              "type": "string"
+            },
+            {
+              "name": "twist",
+              "type": "string"
+            },
+            {
+              "name": "lien",
+              "type": "string"
+            },
+            {
+              "name": "cout_usd",
+              "type": "number"
+            },
+            {
+              "name": "statut",
+              "type": "string"
+            },
+            {
+              "name": "details",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "e3f447f0-2271-4862-8d06-979d953e7acf",
+      "name": "Créer la table si absente",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_HISTORIQUE }}"
+        },
+        "matchType": "anyCondition",
+        "filters": {},
+        "returnAll": true
+      },
+      "id": "bd60bd12-dddf-4364-8b23-2fb01abd822b",
+      "name": "Lire l'historique",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        500,
+        0
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Contrôles gratuits, AVANT toute dépense : réglages, nombre de vidéos, budget du jour, choix de la série.\nconst cfg = $('Configuration').first().json;\nconst lignes = $input.all().map(i => i.json).filter(l => l.video_id);\n\nconst problemes = [];\nif (!['TEST', 'AUTO'].includes(cfg.MODE)) problemes.push('MODE doit valoir TEST ou AUTO');\nif (!cfg.PROFIL_UPLOAD_POST || cfg.PROFIL_UPLOAD_POST === 'A_REMPLIR') problemes.push('PROFIL_UPLOAD_POST est à remplir');\nif (!String(cfg.EMAIL_ALERTE).includes('@')) problemes.push('EMAIL_ALERTE est à remplir');\nif (!['480p', '720p', '1080p'].includes(cfg.RESOLUTION)) problemes.push('RESOLUTION doit valoir 480p, 720p ou 1080p');\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst prixImage = tarifs.image_par_image[cfg.MODELE_IMAGE];\nconst prixVideo = tarifs.video_par_seconde[cfg.MODELE_VIDEO];\nif (prixImage === undefined) problemes.push('MODELE_IMAGE absent de TARIFS : ' + cfg.MODELE_IMAGE);\nif (prixVideo === undefined) problemes.push('MODELE_VIDEO absent de TARIFS : ' + cfg.MODELE_VIDEO);\nif (problemes.length) throw new Error('[Configuration] ' + problemes.join(' ; '));\n\nconst maintenant = DateTime.now().setZone('Europe/Paris');\nconst jour = maintenant.toFormat('yyyy-MM-dd');\nconst duJour = lignes.filter(l => l.date_jour === jour);\n\n// Pire cas : 3 scénarios, 4 passages de voix, 7 scènes, 70 s de vidéo.\nconst coutMax = 3 * tarifs.texte_par_scenario\n  + 4 * 1300 * tarifs.voix_par_million_de_caracteres / 1e6\n  + (1 + 7) * prixImage + 7 * prixImage   // l'image envoyée à une retouche est facturée aussi\n  + 70 * prixVideo;\nconst depense = duJour.reduce((s, l) => s + Number(l.cout_usd || 0), 0);\nconst publiees = duJour.filter(l => l.mode === 'AUTO' && String(l.statut).startsWith('publie')).length;\n\nif (cfg.MODE === 'AUTO' && publiees >= Number(cfg.MAX_VIDEOS_PAR_JOUR)) {\n  return [{ json: { continuer: false, raison: publiees + ' vidéo(s) déjà publiée(s) aujourd\\'hui : maximum atteint.' } }];\n}\nif (depense + coutMax > Number(cfg.BUDGET_MAX_JOUR_USD)) {\n  throw new Error('[Budget] Déjà ' + depense.toFixed(2) + ' $ engagés aujourd\\'hui. Une vidéo de plus peut coûter jusqu\\'à '\n    + coutMax.toFixed(2) + ' $, ce qui dépasserait BUDGET_MAX_JOUR_USD (' + cfg.BUDGET_MAX_JOUR_USD + ' $). Rien n\\'a été dépensé.');\n}\n\n// Série la moins récente : celle qui n'a jamais servi, sinon celle dont la dernière ligne est la plus ancienne.\nconst SERIES = ['Émotion', 'Frisson', 'Et si…', 'Leçon de vie'];\nconst triees = [...lignes].sort((a, b) => String(a.date_heure).localeCompare(String(b.date_heure)));\nconst dernier = s => triees.map(l => l.serie).lastIndexOf(s);\nconst serie = [...SERIES].sort((a, b) => dernier(a) - dernier(b))[0];\n\nreturn [{ json: {\n  continuer: true,\n  video_id: 'video-' + maintenant.toFormat('yyyyMMdd-HHmmss') + '-' + $execution.id,\n  jour, date_heure: maintenant.toFormat(\"yyyy-MM-dd'T'HH:mm:ss\"), serie, cout_max: Number(coutMax.toFixed(4)),\n  historique: triees.filter(l => l.titre).slice(-60).map(l => ({ titre: l.titre, resume: l.resume, twist: l.twist })),\n} }];"
+      },
+      "id": "6872426f-09e6-4aeb-8556-d7fb500a9dcd",
+      "name": "Vérifier les limites",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "e58fcb0a-4ef1-4302-8731-6fd9e91bdeb6",
+              "leftValue": "={{ $json.continuer }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "05ce3669-daba-4b77-8794-b550764bb7f0",
+      "name": "On continue ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e7ebf36f-6cb5-4f15-8468-5123bf18cfe1",
+      "name": "Fin : maximum du jour atteint",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Trois lectures gratuites : clé xAI, compte TikTok, minutes de montage restantes.\nconst cfg = $('Configuration').first().json;\nreturn [\n  { service: 'xai', url: cfg.URL_XAI + '/tts/voices', nom: 'xai' },\n  { service: 'upload_post', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/tiktok/settings?user=' + encodeURIComponent(cfg.PROFIL_UPLOAD_POST), nom: 'tiktok' },\n  { service: 'upload_post', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/consumption', nom: 'ffmpeg' },\n].map(a => ({ json: { action: 'api', methode: 'GET', service: a.service, url: a.url, contexte: { nom: a.nom } } }));"
+      },
+      "id": "100fdc4d-f66f-4946-8e62-187d6f6a3b0b",
+      "name": "Préparer les vérifications",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "e5e2e049-7fba-4a40-88a0-66d17ce05768",
+      "name": "Vérifier les comptes",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1380,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nfor (const { json: r } of $input.all()) {\n  if (!r.ok) throw new Error('[Vérification des comptes : ' + r.contexte.nom + '] ' + r.erreur);\n}\nconst lire = nom => $input.all().find(i => i.json.contexte.nom === nom).json.corps;\nconst voulu = cfg.MODE === 'AUTO' ? 'PUBLIC_TO_EVERYONE' : 'SELF_ONLY';\nconst permis = lire('tiktok').privacy_level_options || [];\nif (!permis.includes(voulu)) throw new Error('[Compte TikTok] Le niveau ' + voulu + ' n\\'est pas proposé par ce compte. Niveaux possibles : ' + permis.join(', '));\nconst reste = lire('ffmpeg').consumption?.remaining_minutes;\nif (reste !== undefined && reste < 4) throw new Error('[Montage] Il ne reste que ' + reste + ' minute(s) FFmpeg ce mois-ci chez Upload-Post (il en faut environ 2,5 par vidéo).');\n\n// Ligne de suivi créée avant la première dépense, avec le coût maximal réservé : un plantage reste compté dans le budget.\nreturn [{ json: {\n  video_id: etat.video_id, date_jour: etat.jour, date_heure: etat.date_heure, mode: cfg.MODE, serie: etat.serie,\n  titre: '', resume: '', twist: '', lien: '', cout_usd: etat.cout_max, statut: 'en_cours', details: '',\n} }];"
+      },
+      "id": "e30b035f-c1fe-47f9-8d78-cc5c145bfe43",
+      "name": "Contrôle des comptes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_HISTORIQUE }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "e801c4b7-b929-4171-87ac-9a15ef9f40e7",
+      "name": "Ouvrir la ligne de suivi",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Première écriture, correction (1 fois) ou raccourcissement (1 fois), selon ce qui arrive en entrée.\nconst cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst demande = $input.first().json;\nconst nature = demande.suite === 'corriger' ? 'correction' : demande.suite === 'raccourcir' ? 'raccourci' : 'initial';\n\nconst SERIES = {\n  'Émotion': 'une histoire qui serre la gorge puis réchauffe le cœur ; le twist révèle un geste d\\'amour caché.',\n  'Frisson': 'un mystère nocturne inquiétant mais tout public : aucune violence, aucun sang ; le twist change le sens de tout ce qu\\'on a vu.',\n  'Et si…': 'une hypothèse vertigineuse poussée au bout (« Et si… ») ; le twist en montre la conséquence inattendue.',\n  'Leçon de vie': 'une fable moderne ; le twist retourne le jugement du spectateur, sans morale récitée.',\n};\n\nconst systeme = `Tu es scénariste pour « ${cfg.NOM_CHAINE} », chaîne TikTok française d'histoires courtes en animation 3D, ambiance de nuit.\nOBJECTIF : que le spectateur regarde jusqu'à la dernière seconde, puis commente ou partage.\nCONTENU\n- Histoire 100 % originale. Aucun personnage existant, aucune marque, aucune célébrité, aucune personne réelle, aucun lieu privé identifiable.\n- Tout public : pas de violence montrée, de sang, de sexualité, de drogue, d'automutilation, de haine, de politique ni de religion.\n- Personnages nouveaux, créés pour cette histoire.\nVOIX OFF (français oral, phrases courtes, présent)\n- La voix_off de la scène 1 commence exactement par : « ${cfg.PHRASE_INTRO} »\n- La phrase qui suit est l'accroche : 8 mots au maximum, une situation étrange ou un enjeu immédiat.\n- Entre 135 et 165 mots AU TOTAL, intro comprise (vise 148), répartis de façon équilibrée : 18 à 32 mots par scène.\n- Chaque scène relance la curiosité. Le twist arrive dans la dernière scène, préparé par un indice visible plus tôt.\n- Les nombres sont écrits en lettres. Pas d'émoji, de didascalie ni de guillemets dans la voix off.\nIMAGES\n- 5 à 7 scènes. personnages[].description : âge, visage, coiffure, corpulence, vêtements et couleurs exactes, en anglais.\n- prompt_image (anglais) : une seule image fixe verticale ; cadrage, décor, lumière de nuit, action, et le nom des personnages présents. Aucun texte, logo ou écran lisible.\n- prompt_mouvement (anglais) : un mouvement de caméra et une action simple, réalisables en 5 à 15 secondes. Personne ne parle.\nPUBLICATION\n- legende : 150 caractères maximum, donne envie de regarder sans dévoiler le twist, sans hashtag.\n- hashtags : 3 à 5, en français, chacun commence par #, sans espace.`;\n\nlet consigne;\nif (nature === 'initial') {\n  const deja = etat.historique.map(h => `- ${h.titre} | ${h.resume} | twist : ${h.twist}`).join('\\n') || '(aucune)';\n  consigne = `Écris une histoire pour la série « ${etat.serie} » : ${SERIES[etat.serie]}\nN'utilise ni un thème, ni un décor principal, ni un mécanisme de twist déjà présents dans cette liste :\n${deja}`;\n} else if (nature === 'correction') {\n  consigne = `Ta version précédente est refusée. Problèmes : ${demande.erreurs.join(' ; ')}.\nCorrige-les et renvoie l'histoire complète (série « ${etat.serie} »).\nVersion précédente :\n${demande.brouillon}`;\n} else {\n  consigne = `Cette histoire est trop longue une fois lue. Réécris la voix_off pour un total d'environ ${demande.mots_cibles} mots, intro comprise, 25 mots maximum par scène.\nGarde le même nombre de scènes, les mêmes personnages, le même twist et les mêmes prompts d'image.\nHistoire :\n${JSON.stringify(demande.scenario)}`;\n}\n\nconst texte = { type: 'string' };\nconst schema = {\n  type: 'object', additionalProperties: false,\n  required: ['titre', 'serie', 'resume', 'twist', 'personnages', 'scenes', 'legende', 'hashtags'],\n  properties: {\n    titre: texte, serie: { type: 'string', enum: [etat.serie] }, resume: texte, twist: texte,\n    personnages: { type: 'array', minItems: 1, maxItems: 4, items: {\n      type: 'object', additionalProperties: false, required: ['nom', 'description'], properties: { nom: texte, description: texte } } },\n    scenes: { type: 'array', minItems: 5, maxItems: 7, items: {\n      type: 'object', additionalProperties: false, required: ['voix_off', 'prompt_image', 'prompt_mouvement'],\n      properties: { voix_off: texte, prompt_image: texte, prompt_mouvement: texte } } },\n    legende: { type: 'string', maxLength: 150 },\n    hashtags: { type: 'array', minItems: 3, maxItems: 5, items: texte },\n  },\n};\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nreturn [{ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/responses', payant: true,\n  cout_estime: tarifs.texte_par_scenario, contexte: { nature },\n  corps: {\n    model: cfg.MODELE_TEXTE, store: false,\n    input: [{ role: 'system', content: systeme }, { role: 'user', content: consigne }],\n    text: { format: { type: 'json_schema', name: 'histoire', schema, strict: true } },\n  },\n} }];"
+      },
+      "id": "b25eb2a3-14f4-4f16-8ad3-49748d46f6ff",
+      "name": "Préparer le scénario",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        420
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "3d50e165-6e65-4ba6-8415-687e30043f6a",
+      "name": "Écrire le scénario",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        60,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst r = $input.first().json;\nconst nature = r.contexte.nature;\nif (!r.ok) throw new Error('[Écriture du scénario] ' + r.erreur);\n\nconst brut = (r.corps.output || []).filter(o => o.type === 'message')\n  .flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join('');\nconst compter = t => (String(t).match(/[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/gu) || []).length;\nconst simple = t => String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst erreurs = [];\nlet s;\ntry { s = JSON.parse(brut); } catch (e) { erreurs.push('la réponse n\\'est pas un JSON valide'); }\n\nlet mots = 0;\nif (s) {\n  for (const c of ['titre', 'resume', 'twist', 'legende']) if (typeof s[c] !== 'string' || !s[c].trim()) erreurs.push('champ vide : ' + c);\n  if (!Array.isArray(s.personnages) || !s.personnages.length || s.personnages.some(p => !p.nom || String(p.description).length < 30)) erreurs.push('description des personnages absente ou trop courte');\n  if (!Array.isArray(s.scenes) || s.scenes.length < 5 || s.scenes.length > 7) erreurs.push('il faut 5 à 7 scènes');\n  else {\n    s.scenes.forEach((sc, i) => { for (const c of ['voix_off', 'prompt_image', 'prompt_mouvement']) if (typeof sc[c] !== 'string' || !sc[c].trim()) erreurs.push('scène ' + (i + 1) + ' : ' + c + ' vide'); });\n    const premiere = String(s.scenes[0].voix_off || '').trim();\n    if (!simple(premiere).startsWith(simple(cfg.PHRASE_INTRO))) s.scenes[0].voix_off = cfg.PHRASE_INTRO + ' ' + premiere;\n    const nbIntro = compter(cfg.PHRASE_INTRO);\n    const accroche = String(s.scenes[0].voix_off).split(/(?<=[.!?…])\\s+/).reduce((a, p) => {\n      if (a.vus < nbIntro) a.vus += compter(p); else if (!a.texte) a.texte = p; return a; }, { vus: 0, texte: '' }).texte;\n    if (compter(accroche) > 10) erreurs.push('accroche trop longue (« ' + accroche + ' ») : 8 mots maximum après l\\'intro');\n    mots = s.scenes.reduce((n, sc) => n + compter(sc.voix_off), 0);\n    const mini = nature === 'raccourci' ? 100 : 135;   // un texte raccourci exprès peut passer sous 135 mots\n    // Au-delà d'environ 35 mots, une scène dépasse les 15 s d'un clip.\n    if (nature !== 'raccourci') s.scenes.forEach((sc, i) => { if (compter(sc.voix_off) > 35) erreurs.push('scène ' + (i + 1) + ' : plus de 35 mots'); });\n    if (mots < mini || mots > 165) erreurs.push('la voix off fait ' + mots + ' mots, il en faut ' + mini + ' à 165');\n  }\n  if (String(s.legende || '').length > 150) erreurs.push('légende de plus de 150 caractères');\n  s.hashtags = (Array.isArray(s.hashtags) ? s.hashtags : []).map(h => '#' + String(h).replace(/^#+/, '').replace(/\\s+/g, '')).filter(h => h.length > 1);\n  if (s.hashtags.length < 3 || s.hashtags.length > 5) erreurs.push('il faut 3 à 5 hashtags');\n  if (nature !== 'raccourci' && etat.historique.some(h => simple(h.titre) === simple(s.titre))) erreurs.push('titre déjà utilisé');\n  s.serie = etat.serie;\n}\n\nif (erreurs.length) {\n  if (nature === 'initial') return [{ json: { suite: 'corriger', erreurs, brouillon: brut } }];\n  throw new Error('[Contrôle du scénario] Encore invalide après une nouvelle écriture : ' + erreurs.join(' ; '));\n}\nreturn [{ json: { suite: 'ok', scenario: s, mots, vitesse: 1, raccourci: nature === 'raccourci' } }];"
+      },
+      "id": "65b18a62-2049-45ce-8fee-537111549d16",
+      "name": "Contrôle du scénario",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        420
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "08d9feb8-bb03-4d30-8751-55987228416c",
+              "leftValue": "={{ $json.suite === 'ok' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "63ee9bb6-e807-4fed-8ed1-3126ee787875",
+      "name": "Scénario valide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        500,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Une piste audio par scène.\nconst cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst { scenario, vitesse, raccourci, mots } = $input.first().json;\nreturn scenario.scenes.map((sc, index) => ({ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/tts', payant: true,\n  cout_estime: sc.voix_off.length * tarifs.voix_par_million_de_caracteres / 1e6,\n  // Le scénario ne voyage qu'avec la première scène, pour ne pas alourdir l'exécution.\n  contexte: { index, ...(index === 0 ? { scenario, vitesse, raccourci, mots } : {}) },\n  corps: {\n    text: sc.voix_off, voice_id: cfg.VOIX, language: 'fr', speed: vitesse, with_timestamps: true,\n    output_format: { codec: 'mp3', sample_rate: 44100, bit_rate: 128000 },\n  },\n} }));"
+      },
+      "id": "4d275377-b653-4b03-803b-5070767efc74",
+      "name": "Préparer les voix",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        420
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "33fc9953-ab9a-4b6f-8ada-17b047dbf104",
+      "name": "Générer les voix",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        940,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fixe la durée de chaque clip AVANT de payer les images et la vidéo. Total visé : 61 à 70 s.\nconst MIN = 61, CIBLE = 65, MAX = 70;\nconst voix = $input.all().map(i => i.json).sort((a, b) => a.contexte.index - b.contexte.index);\nfor (const v of voix) {\n  if (!v.ok) throw new Error('[Voix off, scène ' + (v.contexte.index + 1) + '] ' + v.erreur);\n  if (!v.corps.audio || !(v.corps.duration > 0)) throw new Error('[Voix off, scène ' + (v.contexte.index + 1) + '] Réponse sans audio ou sans durée.');\n}\nconst { scenario, vitesse, raccourci, mots } = voix[0].contexte;\nconst audio = voix.map(v => v.corps.duration);\nconst clip = d => Math.max(5, Math.ceil(Number((d + 0.5).toFixed(3))));\nconst somme = t => t.reduce((a, b) => a + b, 0);\nconst clips = audio.map(clip);\nconst tropLong = t => somme(t) > MAX || t.some(d => d > 15);\n\nif (tropLong(clips)) {\n  if (vitesse === 1) {   // 1) accélérer juste ce qu'il faut, 1.1 au plus\n    let v = 1.1;\n    for (let c = 102; c <= 110; c += 2) if (!tropLong(audio.map(d => clip(d * 100 / c)))) { v = c / 100; break; }\n    return [{ json: { suite: 'accelerer', scenario, mots, raccourci, vitesse: v } }];\n  }\n  if (!raccourci) {      // 2) raccourcir le texte, une seule fois\n    const parole = somme(audio) * vitesse;\n    const mots_cibles = Math.max(105, Math.min(150, Math.floor(mots * (CIBLE - clips.length) / parole)));\n    return [{ json: { suite: 'raccourcir', scenario, mots_cibles } }];\n  }\n  throw new Error('[Contrôle de durée] Toujours trop long après accélération et raccourcissement : ' + somme(clips) + ' s au total, scène la plus longue ' + Math.max(...clips) + ' s (15 au plus). Aucune image ni vidéo payée.');\n}\n\n// Trop court : on allonge en partant du dernier clip. Marge d'une seconde au-dessus de 61, pour l'encodage.\nif (somme(clips) < MIN + 1) {\n  for (let i = clips.length - 1; i >= 0 && somme(clips) < CIBLE; i--) clips[i] = Math.min(15, clips[i] + CIBLE - somme(clips));\n}\nconst total = somme(clips);\nif (total < MIN || total > MAX) throw new Error('[Contrôle de durée] Total impossible à régler : ' + total + ' s. Aucune image ni vidéo payée.');\nreturn [{ json: { suite: 'ok', scenario, vitesse, clips, audio, total } }];"
+      },
+      "id": "207f17c5-c1ab-46b7-88e4-ef1f5eda5660",
+      "name": "Contrôle des durées",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        420
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "85cc80d7-63e8-40fe-8b36-f4c0875c6f8f",
+                    "leftValue": "={{ $json.suite }}",
+                    "rightValue": "ok",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Durée bonne"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "b9a60a32-ab9a-4fdc-803c-deba42470de5",
+                    "leftValue": "={{ $json.suite }}",
+                    "rightValue": "accelerer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Accélérer la voix"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "198906a1-b37c-465d-8558-7f01f4d34ef1",
+                    "leftValue": "={{ $json.suite }}",
+                    "rightValue": "raccourcir",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Raccourcir le texte"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7527d73a-7593-442d-819c-7d409a52d501",
+      "name": "Durée totale ?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1380,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_HISTORIQUE }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "video_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Vérifier les limites').first().json.video_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "titre": "={{ $json.scenario.titre }}",
+            "resume": "={{ $json.scenario.resume }}",
+            "twist": "={{ $json.scenario.twist }}"
+          },
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "schema": [
+            {
+              "id": "video_id",
+              "displayName": "video_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_jour",
+              "displayName": "date_jour",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_heure",
+              "displayName": "date_heure",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "serie",
+              "displayName": "serie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "titre",
+              "displayName": "titre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "resume",
+              "displayName": "resume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "twist",
+              "displayName": "twist",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "lien",
+              "displayName": "lien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "cout_usd",
+              "displayName": "cout_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1e8dfeed-6006-46c7-8358-6a3fdb8ca165",
+      "name": "Enregistrer l'histoire",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst { scenario } = $('Contrôle des durées').last().json;\nconst fiche = scenario.personnages.map(p => p.nom + ': ' + p.description).join('\\n');\nreturn [{ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/images/generations', payant: true,\n  cout_estime: tarifs.image_par_image[cfg.MODELE_IMAGE], contexte: { scenario },\n  corps: {\n    model: cfg.MODELE_IMAGE, n: 1, aspect_ratio: '9:16', resolution: '1k', response_format: 'url',\n    prompt: 'Character reference sheet for an original animated short film. Style: ' + cfg.STYLE_VISUEL\n      + '\\nShow every character once, full body, side by side, neutral pose, faces clearly visible, plain dark blue background.\\nCharacters:\\n' + fiche\n      + '\\nOriginal designs only. No text, no letters, no logo, no watermark.',\n  },\n} }];"
+      },
+      "id": "f96696ae-2c9e-485e-8847-83635bff634b",
+      "name": "Préparer l'image de référence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        840
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "a9ff0b41-3678-455e-84e4-ae03f1c448cc",
+      "name": "Créer l'image de référence",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        60,
+        840
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Une image 9:16 par scène, créée à partir de l'image de référence.\nconst cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst r = $input.first().json;\nif (!r.ok) throw new Error('[Image de référence] ' + r.erreur);\nconst url = r.corps.data?.[0]?.url;\nif (!url) throw new Error('[Image de référence] Réponse sans adresse d\\'image.');\nconst { scenario } = r.contexte;\nconst fiche = scenario.personnages.map(p => p.nom + ': ' + p.description).join('\\n');\nreturn scenario.scenes.map((sc, index) => ({ json: {\n  action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/images/edits', payant: true,\n  cout_estime: 2 * tarifs.image_par_image[cfg.MODELE_IMAGE],\n  contexte: { index, mouvement: sc.prompt_mouvement },\n  corps: {\n    model: cfg.MODELE_IMAGE, n: 1, aspect_ratio: '9:16', resolution: '1k', response_format: 'url',\n    image: { url, type: 'image_url' },\n    prompt: 'Using the characters of the reference image, with exactly the same faces, hair, clothes, colors and art style, create a completely new vertical film still (do not keep the plain background or the line-up).'\n      + '\\nScene: ' + sc.prompt_image + '\\nOnly show the characters named in the scene. Character details:\\n' + fiche\n      + '\\nStyle: ' + cfg.STYLE_VISUEL + '\\nNo text, no letters, no logo, no watermark.',\n  },\n} }));"
+      },
+      "id": "745b6d5d-78a6-4f2f-8ff5-c21efea8572e",
+      "name": "Préparer les images",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        840
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "aeb4427d-aa41-43f9-831c-13558f7a64f1",
+      "name": "Créer les images",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        500,
+        840
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Toutes les images doivent être prêtes avant de lancer le premier clip payant.\nconst cfg = $('Configuration').first().json;\nconst tarifs = typeof cfg.TARIFS === 'string' ? JSON.parse(cfg.TARIFS) : cfg.TARIFS;\nconst { clips } = $('Contrôle des durées').last().json;\nconst images = $input.all().map(i => i.json);\nfor (const im of images) if (!im.ok || !im.corps.data?.[0]?.url) throw new Error('[Image, scène ' + (im.contexte.index + 1) + '] ' + (im.erreur || 'réponse sans adresse d\\'image'));\nreturn images.map(im => {\n  const { index, mouvement } = im.contexte;\n  const duree = clips[index];\n  return { json: {\n    action: 'api', service: 'xai', methode: 'POST', url: cfg.URL_XAI + '/videos/generations', payant: true,\n    cout_estime: duree * tarifs.video_par_seconde[cfg.MODELE_VIDEO], contexte: { index, duree },\n    corps: {\n      model: cfg.MODELE_VIDEO, image: { url: im.corps.data[0].url }, duration: duree, resolution: cfg.RESOLUTION, generate_audio: false,\n      prompt: mouvement + ' Smooth cinematic motion, consistent characters, nobody speaks, no text appears.',\n    },\n  } };\n});"
+      },
+      "id": "ac42de0d-3e15-4e2d-8c2d-7f1f7b06294b",
+      "name": "Préparer les clips",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        840
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "9cfa207a-112e-4301-81b4-2c1bbdd3eb1b",
+      "name": "Un clip à la fois",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        940,
+        840
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "d1d9cf5c-4368-472f-8672-b2fd9ea3ac99",
+      "name": "Lancer les clips",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        940,
+        1010
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Un refus arrête tout de suite : on ne paie pas les clips suivants.\nconst r = $input.first().json;\nif (!r.ok || !r.corps.request_id) {\n  const ids = [];\n  for (let tour = 0; tour < 10; tour++) { try { ids.push(...$('Lancer les clips').all(0, tour).map(i => i.json)); } catch (e) { break; } }\n  const acceptes = ids.filter(x => x.ok && x.corps.request_id).map(x => 'scène ' + (x.contexte.index + 1) + ' = ' + x.corps.request_id);\n  throw new Error('[Lancement du clip, scène ' + (r.contexte.index + 1) + '] ' + (r.erreur || 'réponse sans request_id')\n    + (acceptes.length ? ' | Clips déjà acceptés : ' + acceptes.join(', ') : ''));\n}\nreturn [{ json: r }];"
+      },
+      "id": "dfe08ee7-8cbc-434e-8a18-e64029e412d4",
+      "name": "Clip accepté ?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        1010
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tous les clips sont acceptés : on prépare leur suivi.\nconst cfg = $('Configuration').first().json;\nconst rep = $input.all().map(i => i.json);\nconst ids = rep.map(r => 'scène ' + (r.contexte.index + 1) + ' = ' + r.corps.request_id).join(', ');\nreturn rep.map(r => ({ json: {\n  action: 'api', service: 'xai', methode: 'GET', url: cfg.URL_XAI + '/videos/' + r.corps.request_id,\n  contexte: { ...r.contexte, request_id: r.corps.request_id, tour: 0 }, resume_ids: ids,\n} }));"
+      },
+      "id": "28e266fb-aecb-44dd-89b3-e8d1c94d6d87",
+      "name": "Contrôle du lancement",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        840
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "0eeea1e8-785f-47ad-81ae-c31d2ae0f69f",
+      "name": "Attendre 15 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1380,
+        1000
+      ],
+      "webhookId": "8f7448af-1183-4626-8f57-2c9458f205c2"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "79698e76-50e4-4169-8567-8d3892a9e0e3",
+      "name": "Suivre les clips",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1600,
+        840
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Sort un élément par clip : prêt (à télécharger tout de suite) ou à revérifier dans 15 s. On ne relance jamais un clip accepté.\nconst cfg = $('Configuration').first().json;\nconst TOURS_MAX = 60;   // 60 x 15 s = 15 minutes\nreturn $input.all().map(({ json: r }) => {\n  const c = r.contexte, nom = '[Clip, scène ' + (c.index + 1) + ', ' + c.request_id + '] ';\n  if (r.ok && r.corps.status === 'done') {\n    if (r.corps.video?.respect_moderation === false) throw new Error(nom + 'Refusé par la modération de xAI.');\n    if (!r.corps.video?.url) throw new Error(nom + 'Terminé, mais sans adresse de vidéo.');\n    return { json: { pret: true, action: 'api', service: 'fichier', methode: 'GET', url: r.corps.video.url, contexte: { index: c.index, duree: c.duree } } };\n  }\n  if (r.ok && !['pending', 'done'].includes(r.corps.status)) {\n    throw new Error(nom + 'Échec chez xAI (' + r.corps.status + ') : ' + (r.corps.error?.message || 'sans détail'));\n  }\n  if (!r.ok && !r.temporaire) throw new Error(nom + r.erreur);   // panne passagère : on reprend le suivi au tour suivant\n  const tour = c.tour + 1;\n  if (tour >= TOURS_MAX) throw new Error(nom + 'Toujours pas prêt après 15 minutes.');\n  return { json: { pret: false, action: 'api', service: 'xai', methode: 'GET', url: cfg.URL_XAI + '/videos/' + c.request_id, contexte: { ...c, tour } } };\n});"
+      },
+      "id": "dba22a41-ec96-4077-893a-dee8739ef710",
+      "name": "Contrôle des clips",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        840
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "be4ece5e-d758-402d-8eb4-95e70ec3f2eb",
+              "leftValue": "={{ $json.pret }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "5444a287-4bd9-4517-8ce5-02297623dfa8",
+      "name": "Clip prêt ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2040,
+        840
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_HISTORIQUE }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "video_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Vérifier les limites').first().json.video_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "details": "=Clips xAI lancés : {{ $json.resume_ids }}"
+          },
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "schema": [
+            {
+              "id": "video_id",
+              "displayName": "video_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_jour",
+              "displayName": "date_jour",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_heure",
+              "displayName": "date_heure",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "serie",
+              "displayName": "serie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "titre",
+              "displayName": "titre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "resume",
+              "displayName": "resume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "twist",
+              "displayName": "twist",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "lien",
+              "displayName": "lien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "cout_usd",
+              "displayName": "cout_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cc985507-a312-4bcb-83d4-51fde82962d7",
+      "name": "Noter les clips lancés",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1380,
+        820
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "c93057b5-607b-4583-8762-7f37f3458964",
+      "name": "Télécharger les clips",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Associe chaque clip à sa voix. Durée forcée au nombre exact de secondes, format identique pour toutes les scènes.\nconst cfg = $('Configuration').first().json;\nconst [l, h] = { '480p': [480, 854], '720p': [720, 1280], '1080p': [1080, 1920] }[cfg.RESOLUTION];\nconst voix = $('Générer les voix');\n// Dernier passage des voix : c'est celui que « Contrôle des durées » a accepté.\nlet pistes = [];\nfor (let tour = 0; tour < 10; tour++) { try { const t = voix.all(0, tour); if (!t.length) break; pistes = t; } catch (e) { break; } }\nreturn $input.all().map(item => {\n  const r = item.json, { index, duree } = r.contexte;\n  if (!r.ok || !item.binary?.data) throw new Error('[Téléchargement du clip, scène ' + (index + 1) + '] ' + (r.erreur || 'fichier absent'));\n  const piste = pistes.find(p => p.json.contexte.index === index).json.corps.audio;\n  return {\n    json: {\n      action: 'api', service: 'montage', methode: 'POST', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/upload', contexte: { index, duree },\n      commande: 'ffmpeg -y -i {input0} -i {input1} -map 0:v:0 -map 1:a:0'\n        + ` -vf \"scale=${l}:${h}:force_original_aspect_ratio=increase,crop=${l}:${h},setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=2,format=yuv420p\"`\n        + ' -af \"aresample=48000,apad\" -ac 2 -c:v libx264 -preset medium -crf 20 -c:a aac -b:a 160k'\n        + ` -t ${duree} -movflags +faststart {output}`,\n    },\n    binary: {\n      data: { ...item.binary.data, fileName: 'clip.mp4', mimeType: 'video/mp4' },\n      voix: { data: piste, fileName: 'voix.mp3', mimeType: 'audio/mpeg', fileExtension: 'mp3' },\n    },\n  };\n});"
+      },
+      "id": "50147393-6484-4b95-8fe2-e94b40689fc2",
+      "name": "Ajouter la voix au clip",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        60,
+        1260
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "06b1459b-305e-4e4b-88a1-d4c476865d0a",
+      "name": "Lancer le montage",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        280,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Attend que toutes les scènes soient parties au montage, puis continue une seule fois.\nconst cfg = $('Configuration').first().json;\nconst attendu = $('Contrôle des durées').last().json.clips.length;\nconst jobs = [];\nfor (let tour = 0; tour < 200; tour++) {\n  try { const t = $('Lancer le montage').all(0, tour); if (!t.length) break; jobs.push(...t.map(i => i.json)); } catch (e) { break; }\n}\nconst rate = jobs.find(j => !j.ok || !j.corps.job_id);\nif (rate) throw new Error('[Montage, scène ' + (rate.contexte.index + 1) + '] ' + (rate.erreur || 'réponse sans job_id'));\nif (jobs.length < attendu) return [];\nreturn jobs.sort((a, b) => a.contexte.index - b.contexte.index).map(j => ({ json: {\n  action: 'api', service: 'upload_post', methode: 'GET', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/' + j.corps.job_id,\n  contexte: { index: j.contexte.index, tour: 0 },\n} }));"
+      },
+      "id": "da1cf38d-d9ca-4bf3-86cf-a09ac4ae393a",
+      "name": "Rassembler les scènes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        1260
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "id": "25ed5773-2edb-4947-8503-2200f0a72985",
+      "name": "Attendre 10 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        1260
+      ],
+      "webhookId": "2ee099c4-6c8b-493c-8dd2-70fe634836bf"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "a640b9c9-732e-4510-8d74-6b6cb5e6333d",
+      "name": "Suivre le montage",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        940,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Même contrôle pour le montage des scènes et pour l'assemblage final.\nconst ETAPE = 'Montage des scènes', TOURS_MAX = 90;   // 90 x 10 s = 15 minutes\nconst jobs = $input.all().map(i => i.json);\nfor (const j of jobs) {\n  if (j.ok && j.corps.status === 'ERROR') throw new Error('[' + ETAPE + '] Le travail FFmpeg a échoué : ' + JSON.stringify(j.corps).slice(0, 500));\n  if (!j.ok && !j.temporaire) throw new Error('[' + ETAPE + '] ' + j.erreur);\n  if (j.ok && j.corps.status === 'FINISHED' && !j.corps.result?.media_url) throw new Error('[' + ETAPE + '] Travail terminé, mais sans lien media_url.');\n}\nif (jobs.every(j => j.ok && j.corps.status === 'FINISHED')) {\n  return [{ json: { pret: true, urls: jobs.sort((a, b) => a.contexte.index - b.contexte.index).map(j => j.corps.result.media_url) } }];\n}\nconst tour = jobs[0].contexte.tour + 1;\nif (tour >= TOURS_MAX) throw new Error('[' + ETAPE + '] Toujours pas fini après 15 minutes.');\nreturn jobs.map(j => ({ json: { pret: false, action: 'api', service: 'upload_post', methode: 'GET', url: j.url, contexte: { ...j.contexte, tour } } }));"
+      },
+      "id": "5c65700d-7714-4000-85fe-5e07e11bee8c",
+      "name": "Contrôle du montage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        1260
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "be4ece5e-d758-402d-8eb4-95e70ec3f2eb",
+              "leftValue": "={{ $json.pret }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "f2697c13-c688-4aa4-8ef7-b68b37d67e34",
+      "name": "Montage fini ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1380,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Filtre concat en une seule chaîne : Upload-Post bloque « ; » et refuse « -f concat ».\nconst cfg = $('Configuration').first().json;\nconst { urls } = $input.first().json;\nconst n = urls.length;\nreturn [{ json: {\n  action: 'api', service: 'upload_post', methode: 'POST', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/upload', contexte: { index: 0 },\n  corps: {\n    files: urls, output_extension: 'mp4',\n    full_command: 'ffmpeg -y ' + urls.map((_, i) => `-i {input${i}}`).join(' ')\n      + ' -filter_complex \"' + urls.map((_, i) => `[${i}:v:0][${i}:a:0]`).join('') + `concat=n=${n}:v=1:a=1[v][a]\"`\n      + ' -map \"[v]\" -map \"[a]\" -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -ar 48000 -movflags +faststart {output}',\n  },\n} }];"
+      },
+      "id": "ec67b75d-dc9d-48ba-815d-d74f85467067",
+      "name": "Préparer l'assemblage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        1260
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "23743a73-fe88-461c-811a-8be4fa78d314",
+      "name": "Lancer l'assemblage",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1820,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configuration').first().json;\nconst j = $input.first().json;\nif (!j.ok || !j.corps.job_id) throw new Error('[Assemblage final] ' + (j.erreur || 'réponse sans job_id'));\nreturn [{ json: { action: 'api', service: 'upload_post', methode: 'GET', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/ffmpeg/jobs/' + j.corps.job_id, contexte: { index: 0, tour: 0 } } }];"
+      },
+      "id": "057e3c11-adfb-41dc-8112-570dc082b378",
+      "name": "Contrôle de l'envoi à l'assemblage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        1260
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "id": "a0cbc187-a766-4d18-8213-2b9ced1bfdf7",
+      "name": "Attendre l'assemblage",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -160,
+        1680
+      ],
+      "webhookId": "2b6d44e9-dc6b-486d-8b0b-505e738041ba"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "261328a7-6211-4e59-822b-21a49f2c9afe",
+      "name": "Suivre l'assemblage",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        60,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Même contrôle pour le montage des scènes et pour l'assemblage final.\nconst ETAPE = 'Assemblage final', TOURS_MAX = 90;   // 90 x 10 s = 15 minutes\nconst jobs = $input.all().map(i => i.json);\nfor (const j of jobs) {\n  if (j.ok && j.corps.status === 'ERROR') throw new Error('[' + ETAPE + '] Le travail FFmpeg a échoué : ' + JSON.stringify(j.corps).slice(0, 500));\n  if (!j.ok && !j.temporaire) throw new Error('[' + ETAPE + '] ' + j.erreur);\n  if (j.ok && j.corps.status === 'FINISHED' && !j.corps.result?.media_url) throw new Error('[' + ETAPE + '] Travail terminé, mais sans lien media_url.');\n}\nif (jobs.every(j => j.ok && j.corps.status === 'FINISHED')) {\n  return [{ json: { pret: true, urls: jobs.sort((a, b) => a.contexte.index - b.contexte.index).map(j => j.corps.result.media_url) } }];\n}\nconst tour = jobs[0].contexte.tour + 1;\nif (tour >= TOURS_MAX) throw new Error('[' + ETAPE + '] Toujours pas fini après 15 minutes.');\nreturn jobs.map(j => ({ json: { pret: false, action: 'api', service: 'upload_post', methode: 'GET', url: j.url, contexte: { ...j.contexte, tour } } }));"
+      },
+      "id": "4e459cbf-d130-434c-808d-5d962f27886d",
+      "name": "Contrôle de l'assemblage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        1680
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "be4ece5e-d758-402d-8eb4-95e70ec3f2eb",
+              "leftValue": "={{ $json.pret }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "c0aa68d7-59e9-48d8-8d12-7e26f8cca0a1",
+      "name": "Assemblage fini ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        500,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const url = $input.first().json.urls[0];\nreturn [{ json: { action: 'api', service: 'fichier', methode: 'GET', url, contexte: { url } } }];"
+      },
+      "id": "3e751d4a-c369-4211-80ec-224679666bfb",
+      "name": "Préparer le téléchargement",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        1680
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "ef9c4573-49e4-4704-893a-c3f1534ca5ec",
+      "name": "Télécharger la vidéo finale",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        940,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lit la durée, la taille et les codecs directement dans le fichier MP4, puis prépare la publication.\nconst cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst { scenario } = $('Contrôle des durées').last().json;\nconst r = $input.first().json;\nif (!r.ok || !$input.first().binary?.data) throw new Error('[Contrôle final] Vidéo introuvable : ' + (r.erreur || 'fichier absent'));\nconst b = await this.helpers.getBinaryDataBuffer(0, 'data');\n\nfunction boites(debut, fin) {\n  const liste = [];\n  let p = debut;\n  while (p + 8 <= fin) {\n    let taille = b.readUInt32BE(p), entete = 8;\n    const type = b.toString('latin1', p + 4, p + 8);\n    if (taille === 1) { taille = Number(b.readBigUInt64BE(p + 8)); entete = 16; }\n    if (taille === 0) taille = fin - p;\n    if (taille < entete) break;\n    liste.push({ type, debut: p + entete, fin: Math.min(p + taille, fin) });\n    p += taille;\n  }\n  return liste;\n}\nconst dans = (x, type) => x && boites(x.debut, x.fin).find(y => y.type === type);\nconst moov = boites(0, b.length).find(x => x.type === 'moov');\nconst mvhd = dans(moov, 'mvhd');\nif (!mvhd) throw new Error('[Contrôle final] Le fichier reçu n\\'est pas un MP4 lisible (' + b.length + ' octets).');\nconst v1 = b[mvhd.debut] === 1;\nconst echelle = b.readUInt32BE(mvhd.debut + (v1 ? 20 : 12));\nconst duree = (v1 ? Number(b.readBigUInt64BE(mvhd.debut + 24)) : b.readUInt32BE(mvhd.debut + 16)) / echelle;\nlet largeur = 0, hauteur = 0;\nconst codecs = [];\nfor (const trak of boites(moov.debut, moov.fin).filter(x => x.type === 'trak')) {\n  const tkhd = dans(trak, 'tkhd'), mdia = dans(trak, 'mdia');\n  const stsd = dans(dans(dans(mdia, 'minf'), 'stbl'), 'stsd');\n  if (stsd) codecs.push(b.toString('latin1', stsd.debut + 12, stsd.debut + 16));\n  const hdlr = dans(mdia, 'hdlr');\n  if (hdlr && b.toString('latin1', hdlr.debut + 8, hdlr.debut + 12) === 'vide') {\n    largeur = b.readUInt32BE(tkhd.fin - 8) / 65536;\n    hauteur = b.readUInt32BE(tkhd.fin - 4) / 65536;\n  }\n}\nconst mesure = duree.toFixed(2) + ' s, ' + largeur + 'x' + hauteur + ', ' + codecs.join('+');\nconst soucis = [];\nif (Number(duree.toFixed(2)) < 61 || duree > 70.5) soucis.push('durée hors de 61-70 s');\nif (!hauteur || Math.abs(largeur / hauteur - 9 / 16) > 0.01) soucis.push('format différent de 9:16');\nif (!codecs.includes('avc1') || !codecs.includes('mp4a')) soucis.push('image H.264 ou son AAC absent');\nif (soucis.length) throw new Error('[Contrôle final] ' + soucis.join(' ; ') + ' (mesuré : ' + mesure + '). Rien n\\'a été publié.');\n\nreturn [{ json: {\n  action: 'api', service: 'upload_post', methode: 'POST', url: cfg.URL_UPLOAD_POST + '/api/upload',\n  entetes: { 'Idempotency-Key': etat.video_id },   // même vidéo = même clé : jamais deux publications\n  contexte: { mesure },\n  corps: {\n    user: cfg.PROFIL_UPLOAD_POST, 'platform[]': ['tiktok'], video: r.contexte.url,\n    title: scenario.legende + ' ' + scenario.hashtags.join(' '),\n    is_aigc: true,                                 // obligatoire : ne pas retirer\n    privacy_level: cfg.MODE === 'AUTO' ? 'PUBLIC_TO_EVERYONE' : 'SELF_ONLY',\n    post_mode: 'DIRECT_POST', disable_inbox_fallback: true, async_upload: true, request_id: etat.video_id,\n  },\n} }];"
+      },
+      "id": "e3d2efc6-aca7-4502-88ea-576d1ef16f0a",
+      "name": "Contrôle final",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        1680
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "03f7036d-7de7-40b2-8203-485387c789c1",
+      "name": "Publier sur TikTok",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1380,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configuration').first().json;\nconst etat = $('Vérifier les limites').first().json;\nconst r = $input.first().json;\n// Réponse perdue (coupure, 5xx) : la vidéo est peut-être partie. On interroge le statut avec notre identifiant, sans renvoyer.\nif (!r.ok && !r.temporaire) throw new Error('[Publication TikTok] ' + r.erreur);\nif (r.ok && r.corps.success === false) throw new Error('[Publication TikTok] ' + JSON.stringify(r.corps).slice(0, 500));\nconst id = (r.ok && r.corps.request_id) || etat.video_id;\nreturn [{ json: { action: 'api', service: 'upload_post', methode: 'GET', url: cfg.URL_UPLOAD_POST + '/api/uploadposts/status?request_id=' + encodeURIComponent(id), contexte: { mesure: r.contexte.mesure, tour: 0 } } }];"
+      },
+      "id": "5403dfa6-3f48-4831-80fa-90574a6ef33c",
+      "name": "Contrôle de la publication",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        1680
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "14aca989-f376-4fee-8315-5654b399b873",
+      "name": "Attendre la publication",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1820,
+        1680
+      ],
+      "webhookId": "b21ae724-419c-43e5-802a-5ad5d1bf4781"
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "102b08d7-f8ff-4e93-88e9-a29367f911bc",
+      "name": "Suivre la publication",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2040,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const TOURS_MAX = 40;   // 40 x 15 s = 10 minutes\nconst r = $input.first().json, c = r.contexte;\nif (!r.ok && !r.temporaire && r.statut_http !== 404) throw new Error('[Suivi de publication] ' + r.erreur);\nconst res = r.ok ? (Array.isArray(r.corps.results) ? r.corps.results : []).find(x => x.platform === 'tiktok') : undefined;\nconst fini = r.ok && r.corps.status === 'completed';\nif (r.ok && (r.corps.status === 'failed' || r.corps.status === 'retryable' || (fini && (!res || res.success !== true || res.skipped)))) {\n  throw new Error('[Publication TikTok] Refusée : ' + JSON.stringify(res || r.corps).slice(0, 500));\n}\nif (fini) {\n  if (res.fallback_to_inbox) throw new Error('[Publication TikTok] Vidéo envoyée dans les brouillons au lieu d\\'être publiée : ouvre l\\'application TikTok.');\n  const lien = /^https?:/.test(res.post_url || '') ? res.post_url : '';\n  return [{ json: { pret: true, lien, statut: $('Configuration').first().json.MODE === 'AUTO' ? 'publie' : 'test_prive',\n    details: c.mesure + (lien ? '' : ' | TikTok n\\'a pas encore donné le lien') + ((res.warnings || []).length ? ' | ' + res.warnings.join(' ; ') : '') } }];\n}\nconst tour = c.tour + 1;\nif (tour >= TOURS_MAX) throw new Error('[Suivi de publication] Pas de réponse finale après 10 minutes. La vidéo a peut-être été publiée : vérifie sur TikTok avant toute relance.');\nreturn [{ json: { pret: false, action: 'api', service: 'upload_post', methode: 'GET', url: r.url, contexte: { ...c, tour } } }];"
+      },
+      "id": "d2ede272-9168-4695-88eb-0c7503055735",
+      "name": "Contrôle du statut TikTok",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2260,
+        1680
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "be4ece5e-d758-402d-8eb4-95e70ec3f2eb",
+              "leftValue": "={{ $json.pret }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "55c9bc14-310d-48f7-8ea1-80c9bb93f563",
+      "name": "Publication terminée ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2480,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst { lien, statut, details } = $input.first().json;\nreturn [{ json: { video_id: etat.video_id, lien, statut, details, cout_usd: cout } }];"
+      },
+      "id": "c196696c-bde6-4a94-80a7-f5de751afe61",
+      "name": "Calculer le coût",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2700,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_HISTORIQUE }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "video_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Vérifier les limites').first().json.video_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lien": "={{ $json.lien }}",
+            "cout_usd": "={{ $json.cout_usd }}",
+            "statut": "={{ $json.statut }}",
+            "details": "={{ $json.details }}"
+          },
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "schema": [
+            {
+              "id": "video_id",
+              "displayName": "video_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_jour",
+              "displayName": "date_jour",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_heure",
+              "displayName": "date_heure",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "serie",
+              "displayName": "serie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "titre",
+              "displayName": "titre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "resume",
+              "displayName": "resume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "twist",
+              "displayName": "twist",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "lien",
+              "displayName": "lien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "cout_usd",
+              "displayName": "cout_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ca0adff9-f4e3-4031-8a50-bc327130b008",
+      "name": "Enregistrer le résultat",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2920,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Toutes les étapes en échec arrivent ici : on note l'échec et le coût réel, puis on s'arrête.\n// Coût xAI : montant réel renvoyé par xAI quand il existe, sinon tarif de la configuration.\nconst tous = nom => {\n  const l = [];\n  for (let tour = 0; tour < 200; tour++) { try { const t = $(nom).all(0, tour); if (!t.length) break; l.push(...t.map(i => i.json)); } catch (e) { break; } }\n  return l;\n};\nlet cout = ['Écrire le scénario', 'Générer les voix', 'Créer l\\'image de référence', 'Créer les images'].flatMap(tous).reduce((s, r) => s + (r.cout_usd || 0), 0);\nconst suivis = tous('Suivre les clips');\nfor (const clip of tous('Lancer les clips')) {\n  const reel = suivis.find(s => s.contexte.index === clip.contexte.index && s.ok && s.cout_reel !== undefined);\n  cout += reel ? reel.cout_reel : (clip.cout_usd || 0);\n}\ncout = Number(cout.toFixed(4));\nconst etat = $('Vérifier les limites').first().json;\nconst e = $input.first().json;\nconst message = String(e.error?.message || e.error || e.message || 'Erreur inconnue').replace(/\\s*\\[line \\d+[^\\]]*\\]\\s*$/, '');\nreturn [{ json: { video_id: etat.video_id, statut: 'echec', details: message.slice(0, 1500), cout_usd: cout } }];"
+      },
+      "id": "62f459ec-48f9-4bfc-808f-d01a1bfd4f89",
+      "name": "Consigner l'échec",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2700,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configuration').first().json.TABLE_HISTORIQUE }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "video_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Vérifier les limites').first().json.video_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "cout_usd": "={{ $json.cout_usd }}",
+            "statut": "={{ $json.statut }}",
+            "details": "={{ $json.details }}"
+          },
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "schema": [
+            {
+              "id": "video_id",
+              "displayName": "video_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_jour",
+              "displayName": "date_jour",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "date_heure",
+              "displayName": "date_heure",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "serie",
+              "displayName": "serie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "titre",
+              "displayName": "titre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "resume",
+              "displayName": "resume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "twist",
+              "displayName": "twist",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "lien",
+              "displayName": "lien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "cout_usd",
+              "displayName": "cout_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a05b844a-e31e-4617-8403-2d0b212bf1e1",
+      "name": "Enregistrer l'échec",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2920,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $('Consigner l\\'échec').first().json.details }}"
+      },
+      "id": "afb3e40a-25dd-4dce-8078-bb4a70c560b1",
+      "name": "Arrêt propre",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        3140,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "0690a9f6-5d6f-4908-8c34-f5a7107cee62",
+      "name": "Appel interne",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -460,
+        2400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ae368b67-e34e-4f65-8c0e-67d7aba83770",
+              "leftValue": "={{ $json.action === 'config' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "6d5e53a6-093f-4e5c-8f5a-bf831215e4cf",
+      "name": "Demande des réglages ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -240,
+        2400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: i.json, ...(i.binary ? { binary: i.binary } : {}) }));"
+      },
+      "id": "fd9cf649-9f26-48e0-87e4-1013ae732e64",
+      "name": "Préparer l'appel",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -20,
+        2400
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "752abb37-7dda-4d43-8680-bfdb4b0e94da",
+                    "leftValue": "={{ $json.service + ' ' + $json.methode }}",
+                    "rightValue": "xai GET",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "xai GET"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "f9bd7b11-1c0d-49cf-89de-9a5ece08e688",
+                    "leftValue": "={{ $json.service + ' ' + $json.methode }}",
+                    "rightValue": "xai POST",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "xai POST"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "1e55893b-75fe-46dc-80e2-09087f51c79a",
+                    "leftValue": "={{ $json.service + ' ' + $json.methode }}",
+                    "rightValue": "upload_post GET",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "upload_post GET"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "7c037d6c-2631-4b6b-8864-7dde446a8fbd",
+                    "leftValue": "={{ $json.service + ' ' + $json.methode }}",
+                    "rightValue": "upload_post POST",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "upload_post POST"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "02392055-a69a-4878-80e0-2b5f8174eb8b",
+                    "leftValue": "={{ $json.service + ' ' + $json.methode }}",
+                    "rightValue": "montage POST",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "montage POST"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "0cd69488-fd5b-4b71-8349-bc9208db62a0",
+                    "leftValue": "={{ $json.service + ' ' + $json.methode }}",
+                    "rightValue": "fichier GET",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "fichier GET"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a2de9826-be68-4f3d-8e9c-e15ec7bdfd26",
+      "name": "Aiguillage du service",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        200,
+        2400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.methode }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "f71e8463-ef3a-4b00-8924-a6fd2db7545b",
+      "name": "Lire chez xAI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        1950
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_xAI",
+          "name": "xAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.methode }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.corps) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "0d5570a0-720a-4b01-8455-e9a5a4ae2545",
+      "name": "Créer chez xAI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        2130
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_xAI",
+          "name": "xAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.methode }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "d97d19e2-c6e1-47bc-8052-7231336a449a",
+      "name": "Lire chez Upload-Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        2310
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_UploadPost",
+          "name": "Upload-Post"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.methode }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ JSON.stringify($json.entetes || {}) }}",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.corps) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "de5bb9f7-425e-4844-8ba4-fe680e3d2e02",
+      "name": "Envoyer à Upload-Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        2490
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_UploadPost",
+          "name": "Upload-Post"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.methode }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file1",
+              "inputDataFieldName": "voix"
+            },
+            {
+              "parameterType": "formData",
+              "name": "full_command",
+              "value": "={{ $json.commande }}"
+            },
+            {
+              "parameterType": "formData",
+              "name": "output_extension",
+              "value": "mp4"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "135b70fe-4ba4-4331-823d-c3e888e4c8b6",
+      "name": "Envoyer des fichiers à Upload-Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        2670
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A_CHOISIR_UploadPost",
+          "name": "Upload-Post"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.methode }}",
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "4d8498bb-2135-4d19-868f-ad2659c8e0f2",
+      "name": "Télécharger un fichier",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        2850
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Classe la réponse : réussie, à réessayer (réseau, 429, 5xx : 2 fois au plus) ou définitive.\nreturn $input.all().map((item, i) => {\n  const d = $('Préparer l\\'appel').first().json;\n  const essai = $runIndex + 1;\n  const r = item.json;\n  const http = r.statusCode;\n  let corps = r.data !== undefined ? r.data : r.body;\n  if (typeof corps === 'string') { try { corps = JSON.parse(corps); } catch (e) { corps = { texte: corps.slice(0, 500) }; } }\n  corps = corps || {};\n  const binaire = d.service === 'fichier' && http >= 200 && http < 300 && item.binary;\n  const ok = http >= 200 && http < 300 && !r.error;\n  const estime = Number(d.cout_estime || 0);\n  const sortie = { ok, statut_http: http || 0, contexte: d.contexte || {}, url: d.url, essais: essai, corps: binaire ? {} : corps, cout_usd: 0 };\n\n  if (ok) {\n    const ticks = corps.usage?.cost_in_usd_ticks;   // 10 000 000 000 ticks = 1 $\n    if (ticks > 0) sortie.cout_reel = ticks / 1e10;\n    if (d.payant) sortie.cout_usd = sortie.cout_reel ?? estime;\n    return binaire ? { json: sortie, binary: item.binary } : { json: sortie };\n  }\n\n  const e = r.error || {};\n  const code = String(e.code || e.cause?.code || e.errorCode || '');\n  const texteErreur = typeof e === 'string' ? e : (e.message || '');\n  const reseau = !http;\n  sortie.temporaire = reseau || http === 429 || http >= 500;\n  // Coupure après l'envoi d'une demande payante : xAI l'a peut-être acceptée. La renvoyer pourrait la payer deux fois.\n  const jamaisPartie = /ENOTFOUND|EAI_AGAIN|ECONNREFUSED|EHOSTUNREACH|ENETUNREACH/.test(code + ' ' + texteErreur + ' ' + JSON.stringify(e).slice(0, 2000));\n  const ambigu = reseau && d.payant && !jamaisPartie;\n  sortie.reessayer = sortie.temporaire && !ambigu && essai < 3;\n  const attente = Number(r.headers?.['retry-after']);\n  sortie.pause = Math.min(60, attente > 0 ? attente : essai * 5);\n  if (ambigu) sortie.cout_usd = estime;\n  const detail = corps.error?.message || (typeof corps.error === 'string' ? corps.error : '') || corps.message || corps.detail || corps.texte || texteErreur || 'sans détail';\n  sortie.erreur = (http ? 'HTTP ' + http : 'Erreur réseau ' + code) + ' après ' + essai + ' essai(s) : ' + String(detail).slice(0, 600)\n    + (ambigu ? ' | Coupure pendant une demande payante : non renvoyée, car elle a peut-être été acceptée. Vérifie la console xAI.' : '');\n  // n8n remplace tout message contenant un code comme « ECONN… » par un texte générique : on le coupe d'un tiret.\n  sortie.erreur = sortie.erreur.replace(/\\bE([A-Z][A-Z_]{4,})\\b/g, 'E-$1');\n  return { json: sortie };\n});"
+      },
+      "id": "468ee87d-621b-4453-88f8-900e6727ff15",
+      "name": "Analyser la réponse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        2400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "69a6141f-de61-42c7-8427-d774c940b2d8",
+              "leftValue": "={{ $json.reessayer }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "07b57b2b-953c-4934-8bc5-f67cdd6204bd",
+      "name": "Réessayer ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        2400
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": "={{ $json.pause }}",
+        "unit": "seconds"
+      },
+      "id": "27d851e1-2c0f-4806-8e3b-c29b6c052509",
+      "name": "Pause avant relance",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        2300
+      ],
+      "webhookId": "ec1b8196-5109-465d-86b3-8cd92c1e39f9"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reprend la demande d'origine, fichiers compris.\nreturn $('Préparer l\\'appel').all();"
+      },
+      "id": "289aa77e-80f7-4111-8362-49bd93d99e2b",
+      "name": "Reprendre la demande",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1340,
+        2300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "fa612e81-42b5-44b3-8d78-de28e45ec73f",
+      "name": "Renvoyer la réponse",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        2500
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ⚙️ À faire une seule fois\n1. **Nœud « Configuration »** : remplis `PROFIL_UPLOAD_POST` et `EMAIL_ALERTE`. Tout le reste a déjà une valeur.\n2. **Clés** : crée 2 credentials « Header Auth » nommés exactement **xAI** et **Upload-Post** (voir GUIDE.md), puis vérifie-les dans les 5 nœuds du bloc « Moteur d'appels », tout en bas.\n3. Menu **⋯ > Settings > Error Workflow** : choisis « Minuit Une - Alertes ».\n4. Lance **Test manuel** : la vidéo est publiée en privé (`MODE` = TEST).\n5. Quand le résultat te plaît : `MODE` = **AUTO**, puis active (Publish) le workflow.",
+        "width": 760,
+        "height": 360,
+        "color": 4
+      },
+      "id": "c5bb2c67-21ce-47f4-8cb3-d0c5bcc9a7df",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        -520
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Démarrage : contrôles gratuits\nLa table d'historique est créée toute seule au premier lancement. Avant la moindre dépense, on vérifie : les réglages, le nombre de vidéos du jour (mode AUTO), le budget du jour, la clé xAI, le compte TikTok et les minutes de montage restantes.\nLa ligne de suivi est créée avec le **coût maximal réservé**, remplacé à la fin par le coût calculé. Ainsi, un plantage reste compté dans le budget.\nLa série choisie est celle qui a servi il y a le plus longtemps.",
+        "width": 1760,
+        "height": 300,
+        "color": 7
+      },
+      "id": "34e20a5d-bfa8-46ea-80ac-0330d796e94d",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -520
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Histoire, voix et durée\nScénario refusé : une seule réécriture. Trop long : voix accélérée (1.1 maximum), puis texte raccourci une seule fois. Trop court : les derniers clips sont allongés. **Aucune image ni vidéo n'est payée tant que le total n'est pas entre 61 et 70 s.**",
+        "width": 2080,
+        "height": 130,
+        "color": 5
+      },
+      "id": "4643d85c-90fc-41d0-8e5f-1a1d651d711a",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Images et clips\nUne image de référence des personnages, puis une image 9:16 par scène à partir de cette référence, puis un clip muet par image. Suivi toutes les 15 s, 15 minutes au plus. **Un clip accepté n'est jamais relancé**, on reprend seulement son suivi.",
+        "width": 2500,
+        "height": 130,
+        "color": 6
+      },
+      "id": "060a0469-ece3-49b0-8aea-989d1d85785c",
+      "name": "Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        670
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Montage chez Upload-Post\nLa voix est ajoutée à chaque clip (durée exacte, 30 images/s, H.264, AAC), puis les scènes sont collées avec le filtre concat en une seule chaîne, car le point-virgule est bloqué.",
+        "width": 2500,
+        "height": 130,
+        "color": 3
+      },
+      "id": "2efc91eb-ccca-4f4d-8bae-e534b9ee07a5",
+      "name": "Note 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        1090
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Contrôle final et publication\nLe fichier MP4 est lu pour vérifier durée, format 9:16 et codecs. Publication avec `is_aigc=true` (obligatoire) et une `Idempotency-Key` unique : jamais deux publications de la même vidéo. Le lien TikTok peut rester vide si TikTok tarde à le donner.",
+        "width": 3360,
+        "height": 130,
+        "color": 3
+      },
+      "id": "b98b4431-d287-46bd-8b01-e501574baf25",
+      "name": "Note 6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        1510
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## En cas d'échec\nToutes les étapes arrivent ici : l'échec et le coût sont notés dans la table, puis l'arrêt déclenche l'e-mail d'alerte (workflow activé uniquement).",
+        "width": 660,
+        "height": 130,
+        "color": 2
+      },
+      "id": "171629ef-a4a7-4e9b-8c7c-ed6cca8c7c9c",
+      "name": "Note 7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🔑 Moteur d'appels : c'est ici que se branchent les clés\nTous les nœuds « Vérifier, Créer, Lancer, Suivre… » appellent ce bloc : le workflow s'appelle lui-même. Il fait 2 nouvelles tentatives au plus sur les erreurs réseau, 429 et 5xx. Une demande payante coupée en plein envoi n'est pas renvoyée, car elle a peut-être été acceptée.",
+        "width": 2100,
+        "height": 150,
+        "color": 4
+      },
+      "id": "a2559104-af82-4183-80cc-9b8ec17e0c71",
+      "name": "Note 8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        1760
+      ]
+    }
+  ],
+  "connections": {
+    "Tous les jours à 12h et 19h": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test manuel": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration": {
+      "main": [
+        [
+          {
+            "node": "Simple lecture des réglages ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple lecture des réglages ?": {
+      "main": [
+        [
+          {
+            "node": "Renvoyer les réglages",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Créer la table si absente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer la table si absente": {
+      "main": [
+        [
+          {
+            "node": "Lire l'historique",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire l'historique": {
+      "main": [
+        [
+          {
+            "node": "Vérifier les limites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérifier les limites": {
+      "main": [
+        [
+          {
+            "node": "On continue ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On continue ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer les vérifications",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin : maximum du jour atteint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer les vérifications": {
+      "main": [
+        [
+          {
+            "node": "Vérifier les comptes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérifier les comptes": {
+      "main": [
+        [
+          {
+            "node": "Contrôle des comptes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle des comptes": {
+      "main": [
+        [
+          {
+            "node": "Ouvrir la ligne de suivi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ouvrir la ligne de suivi": {
+      "main": [
+        [
+          {
+            "node": "Préparer le scénario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer le scénario": {
+      "main": [
+        [
+          {
+            "node": "Écrire le scénario",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle du scénario": {
+      "main": [
+        [
+          {
+            "node": "Scénario valide ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer les voix": {
+      "main": [
+        [
+          {
+            "node": "Générer les voix",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle des durées": {
+      "main": [
+        [
+          {
+            "node": "Durée totale ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Écrire le scénario": {
+      "main": [
+        [
+          {
+            "node": "Contrôle du scénario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scénario valide ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer les voix",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Préparer le scénario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Générer les voix": {
+      "main": [
+        [
+          {
+            "node": "Contrôle des durées",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Durée totale ?": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer l'histoire",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Préparer les voix",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Préparer le scénario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer l'histoire": {
+      "main": [
+        [
+          {
+            "node": "Préparer l'image de référence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer l'image de référence": {
+      "main": [
+        [
+          {
+            "node": "Créer l'image de référence",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer les images": {
+      "main": [
+        [
+          {
+            "node": "Créer les images",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer les clips": {
+      "main": [
+        [
+          {
+            "node": "Un clip à la fois",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clip accepté ?": {
+      "main": [
+        [
+          {
+            "node": "Un clip à la fois",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle du lancement": {
+      "main": [
+        [
+          {
+            "node": "Noter les clips lancés",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Attendre 15 s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle des clips": {
+      "main": [
+        [
+          {
+            "node": "Clip prêt ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer l'image de référence": {
+      "main": [
+        [
+          {
+            "node": "Préparer les images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer les images": {
+      "main": [
+        [
+          {
+            "node": "Préparer les clips",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un clip à la fois": {
+      "main": [
+        [
+          {
+            "node": "Contrôle du lancement",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lancer les clips",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lancer les clips": {
+      "main": [
+        [
+          {
+            "node": "Clip accepté ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre 15 s": {
+      "main": [
+        [
+          {
+            "node": "Suivre les clips",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suivre les clips": {
+      "main": [
+        [
+          {
+            "node": "Contrôle des clips",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clip prêt ?": {
+      "main": [
+        [
+          {
+            "node": "Télécharger les clips",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attendre 15 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ajouter la voix au clip": {
+      "main": [
+        [
+          {
+            "node": "Lancer le montage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rassembler les scènes": {
+      "main": [
+        [
+          {
+            "node": "Attendre 10 s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle du montage": {
+      "main": [
+        [
+          {
+            "node": "Montage fini ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer l'assemblage": {
+      "main": [
+        [
+          {
+            "node": "Lancer l'assemblage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle de l'envoi à l'assemblage": {
+      "main": [
+        [
+          {
+            "node": "Attendre l'assemblage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger les clips": {
+      "main": [
+        [
+          {
+            "node": "Ajouter la voix au clip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lancer le montage": {
+      "main": [
+        [
+          {
+            "node": "Rassembler les scènes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre 10 s": {
+      "main": [
+        [
+          {
+            "node": "Suivre le montage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suivre le montage": {
+      "main": [
+        [
+          {
+            "node": "Contrôle du montage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montage fini ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer l'assemblage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attendre 10 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lancer l'assemblage": {
+      "main": [
+        [
+          {
+            "node": "Contrôle de l'envoi à l'assemblage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle de l'assemblage": {
+      "main": [
+        [
+          {
+            "node": "Assemblage fini ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer le téléchargement": {
+      "main": [
+        [
+          {
+            "node": "Télécharger la vidéo finale",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle final": {
+      "main": [
+        [
+          {
+            "node": "Publier sur TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle de la publication": {
+      "main": [
+        [
+          {
+            "node": "Attendre la publication",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle du statut TikTok": {
+      "main": [
+        [
+          {
+            "node": "Publication terminée ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consigner l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre l'assemblage": {
+      "main": [
+        [
+          {
+            "node": "Suivre l'assemblage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suivre l'assemblage": {
+      "main": [
+        [
+          {
+            "node": "Contrôle de l'assemblage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemblage fini ?": {
+      "main": [
+        [
+          {
+            "node": "Préparer le téléchargement",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attendre l'assemblage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger la vidéo finale": {
+      "main": [
+        [
+          {
+            "node": "Contrôle final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publier sur TikTok": {
+      "main": [
+        [
+          {
+            "node": "Contrôle de la publication",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre la publication": {
+      "main": [
+        [
+          {
+            "node": "Suivre la publication",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suivre la publication": {
+      "main": [
+        [
+          {
+            "node": "Contrôle du statut TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publication terminée ?": {
+      "main": [
+        [
+          {
+            "node": "Calculer le coût",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attendre la publication",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculer le coût": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer le résultat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consigner l'échec": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer l'échec": {
+      "main": [
+        [
+          {
+            "node": "Arrêt propre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appel interne": {
+      "main": [
+        [
+          {
+            "node": "Demande des réglages ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demande des réglages ?": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Préparer l'appel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer l'appel": {
+      "main": [
+        [
+          {
+            "node": "Aiguillage du service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aiguillage du service": {
+      "main": [
+        [
+          {
+            "node": "Lire chez xAI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Créer chez xAI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lire chez Upload-Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Envoyer à Upload-Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Envoyer des fichiers à Upload-Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Télécharger un fichier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire chez xAI": {
+      "main": [
+        [
+          {
+            "node": "Analyser la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer chez xAI": {
+      "main": [
+        [
+          {
+            "node": "Analyser la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire chez Upload-Post": {
+      "main": [
+        [
+          {
+            "node": "Analyser la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer à Upload-Post": {
+      "main": [
+        [
+          {
+            "node": "Analyser la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer des fichiers à Upload-Post": {
+      "main": [
+        [
+          {
+            "node": "Analyser la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger un fichier": {
+      "main": [
+        [
+          {
+            "node": "Analyser la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyser la réponse": {
+      "main": [
+        [
+          {
+            "node": "Réessayer ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Réessayer ?": {
+      "main": [
+        [
+          {
+            "node": "Pause avant relance",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Renvoyer la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pause avant relance": {
+      "main": [
+        [
+          {
+            "node": "Reprendre la demande",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reprendre la demande": {
+      "main": [
+        [
+          {
+            "node": "Aiguillage du service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris",
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "active": false
+}

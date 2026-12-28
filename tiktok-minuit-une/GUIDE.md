@@ -1,0 +1,167 @@
+# Minuit Une : guide d'installation
+
+Durée : environ 30 minutes. Aucune ligne de code à écrire.
+
+**Dans ce dossier**
+- `workflow-tiktok.json` : le workflow principal
+- `workflow-erreurs.json` : les alertes par e-mail
+
+**Il te faut**
+- n8n (Cloud ou autre), dans une version récente qui propose les Data Tables avec création automatique. Testé avec la version 2.50.20.
+- Un compte développeur xAI (Grok) avec des crédits
+- Un compte Upload-Post, offre **Basic** au minimum : l'offre gratuite ne publie pas sur TikTok
+- Ton compte TikTok, en compte **public** pour le mode AUTO
+
+---
+
+## 1. Clé xAI
+
+1. Va sur <https://console.x.ai> et ajoute des crédits (10 $ suffisent pour plusieurs essais).
+2. Menu **API Keys** > crée une clé. Copie-la.
+
+## 2. Upload-Post et TikTok
+
+1. Crée ton compte sur <https://app.upload-post.com> et prends l'offre **Basic**.
+2. Menu **Manage Users** : crée un profil, par exemple `minuit-une`. **Note ce nom exact.**
+3. Sur ce profil, clique sur la connexion TikTok et autorise l'accès.
+4. Menu **API Keys** : crée une clé. Copie-la.
+
+## 3. Les deux clés dans n8n (avant l'import)
+
+Crée-les **avant** d'importer et avec **exactement ces noms** : n8n les branchera tout seul.
+
+n8n > **Credentials** > **Create credential** > **Header Auth**, deux fois :
+
+| Nom du credential | Name | Value |
+|---|---|---|
+| `xAI` | `Authorization` | `Bearer TA_CLE_XAI` |
+| `Upload-Post` | `Authorization` | `Apikey TA_CLE_UPLOAD_POST` |
+
+Garde bien le mot `Bearer` ou `Apikey`, puis **un espace**, puis la clé.
+
+## 4. Importer les workflows
+
+1. Crée un workflow vide > menu **⋯** > **Import from file** > `workflow-erreurs.json`. Enregistre.
+2. Recommence avec `workflow-tiktok.json`. Enregistre.
+3. Dans le workflow principal, tout en bas, bloc **« Moteur d'appels »** : ouvre les 5 nœuds ci-dessous et vérifie que la clé est sélectionnée.
+   - Clé `xAI` : « Lire chez xAI », « Créer chez xAI »
+   - Clé `Upload-Post` : « Lire chez Upload-Post », « Envoyer à Upload-Post », « Envoyer des fichiers à Upload-Post »
+
+## 5. Le nœud « Configuration »
+
+Deux lignes à remplir :
+
+| Réglage | Quoi mettre |
+|---|---|
+| `PROFIL_UPLOAD_POST` | le nom du profil créé à l'étape 2 |
+| `EMAIL_ALERTE` | l'adresse qui reçoit les alertes |
+
+Le reste est déjà réglé :
+
+| Réglage | Valeur | À savoir |
+|---|---|---|
+| `MODE` | `TEST` | `TEST` = vidéo privée ; `AUTO` = vidéo publique |
+| `VOIX` | `leo` | écoute les voix dans la console xAI et mets l'identifiant de ton choix |
+| `MODELE_VIDEO` | `grok-imagine-video-1.5-lite` | voir la remarque ci-dessous |
+| `MODELE_IMAGE` | `grok-imagine-image-2.0` | `grok-imagine-image` coûte moitié moins |
+| `RESOLUTION` | `720p` | |
+| `MAX_VIDEOS_PAR_JOUR` | `2` | compte les vidéos publiées en mode AUTO |
+| `BUDGET_MAX_JOUR_USD` | `6` | compte aussi les tests et les échecs |
+| `TARIFS` | tarifs xAI | à modifier seulement si xAI change ses prix |
+
+> **Si tu passes à `grok-imagine-video-1.5`**, une vidéo peut coûter jusqu'à 6,43 $. Avec un budget de 6 $, le workflow refusera de démarrer. Mets `BUDGET_MAX_JOUR_USD` à **13** pour deux vidéos par jour.
+
+## 6. La Data Table
+
+**Rien à faire.** La table `minuit_une_historique` est créée au premier lancement. Tu la retrouves dans l'onglet **Data tables**.
+
+Si ta version de n8n ne sait pas la créer, fais-le à la main avec ce nom et ces colonnes, toutes en texte (**String**), sauf `cout_usd` en nombre (**Number**) :
+`video_id`, `date_jour`, `date_heure`, `mode`, `serie`, `titre`, `resume`, `twist`, `lien`, `cout_usd`, `statut`, `details`
+
+## 7. Les alertes par e-mail
+
+1. Ouvre « Minuit Une - Alertes ».
+2. Tu utilises **Outlook ou Hotmail** : ouvre « Envoyer avec Outlook » et connecte ton compte.
+   Tu utilises **Gmail** : active « Envoyer avec Gmail », désactive celui d'Outlook, puis connecte ton compte.
+3. Publie ce workflow.
+4. Dans le workflow principal : menu **⋯** > **Settings** > **Error Workflow** > choisis « Minuit Une - Alertes ». Enregistre.
+
+n8n n'envoie **aucune alerte pour un test manuel**. L'erreur s'affiche alors à l'écran et dans la table.
+
+## 8. Tester
+
+> Un test est **payant** : environ 1,90 $ chez xAI.
+
+1. Vérifie que `MODE` vaut `TEST`.
+2. Clique sur **Execute workflow** et choisis **Test manuel**.
+3. Compte 5 à 20 minutes selon la vitesse de xAI.
+4. Ouvre TikTok avec ton compte : la vidéo est dans tes vidéos **privées**.
+
+Vérifie les visages d'une scène à l'autre, la voix, la chute de l'histoire et la mention « contenu généré par IA ».
+
+## 9. Activer
+
+1. Mets `MODE` sur `AUTO` et enregistre.
+2. Active le workflow (**Publish**).
+
+Il publiera chaque jour à 12h00 et 19h00, heure de Paris. Après **chaque** modification, publie de nouveau, sinon n8n garde l'ancienne version.
+
+Pour tout arrêter : désactive le workflow.
+
+---
+
+## Combien ça coûte
+
+Tarifs lus dans la documentation officielle le 28 décembre 2026. Calcul pour 65 secondes et 6 scènes.
+
+| Poste | Calcul | Coût par vidéo |
+|---|---|---|
+| Vidéo (`1.5-lite`) | 65 s × 0,02 $ | 1,30 $ |
+| Images (`image-2.0`) | 7 images créées + 6 images relues × 0,04 $ | 0,52 $ |
+| Histoire (`grok-4.7`) | environ 0,05 $ | 0,05 $ |
+| Voix | environ 900 caractères × 15 $ / million | 0,01 $ |
+| **Total** | | **environ 1,90 $** |
+
+| | Par mois (60 vidéos) |
+|---|---|
+| xAI | environ 113 $ |
+| Upload-Post Basic | 24 $ (ou 16 $ en payant à l'année) |
+| **Total** | **environ 137 $**, plus ton abonnement n8n |
+
+- Avec `grok-imagine-video-1.5` : environ 5,80 $ par vidéo, soit environ 370 $ par mois avec Upload-Post.
+- Le montage utilise environ 2,2 minutes FFmpeg par vidéo, soit 130 à 140 minutes par mois sur les 300 de l'offre Basic.
+- Le prix des images **envoyées** pour retouche n'est pas publié. Je l'ai supposé égal à celui d'une image créée.
+- La table note le montant réel renvoyé par xAI quand il est fourni, sinon l'estimation.
+
+---
+
+## Comprendre la table
+
+| `statut` | Signification |
+|---|---|
+| `en_cours` | en fabrication, ou arrêtée par un plantage. Le coût maximal reste réservé dans le budget du jour |
+| `test_prive` | publiée en privé (mode TEST) |
+| `publie` | publiée en public (mode AUTO) |
+| `echec` | arrêtée. La raison est dans `details` |
+
+`lien` peut rester vide : TikTok met parfois des heures à donner l'adresse, et une vidéo privée peut ne pas en avoir.
+
+## En cas de problème
+
+| Message | Que faire |
+|---|---|
+| `[Configuration] …` | corrige le réglage indiqué |
+| `[Vérification des comptes : xai] HTTP 401` ou `400` | la clé xAI est fausse, ou il manque `Bearer ` devant |
+| `[Vérification des comptes : tiktok] …` | vérifie `PROFIL_UPLOAD_POST`, puis reconnecte TikTok dans Manage Users |
+| `[Compte TikTok] Le niveau PUBLIC_TO_EVERYONE…` | ton compte TikTok est privé : passe-le en public |
+| `[Budget] …` | normal, c'est la protection. Attends demain ou augmente le budget |
+| `Coupure pendant une demande payante` | la demande n'a pas été renvoyée pour ne pas payer deux fois. Vérifie la console xAI, puis relance |
+| `[Suivi de publication] Pas de réponse finale` | regarde **d'abord** sur TikTok si la vidéo est en ligne |
+| L'exécution s'arrête en plein milieu sans message | ton offre n8n Cloud limite peut-être la durée d'une exécution : regarde **Settings > Timeout Workflow** et demande la limite au support n8n |
+
+## Bon à savoir
+
+- **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 135 mots. C'est voulu : la durée passe avant.
+- **Un clip accepté puis raté par xAI** arrête la vidéo. Il n'est pas relancé, pour ne jamais payer deux fois.
+- **Mention IA** : `is_aigc=true` est toujours envoyé. Ne le retire pas.
+- **Rémunération TikTok** : le Creator Rewards Program demanderait 18 ans, 10 000 abonnés, 100 000 vues sur 30 jours et des vidéos originales de plus d'une minute. Selon un article tiers, TikTok en **exclurait les contenus entièrement générés par IA**. Je n'ai pas pu le confirmer sur le site de TikTok : vérifie-le dans l'application avant de compter sur ce revenu.

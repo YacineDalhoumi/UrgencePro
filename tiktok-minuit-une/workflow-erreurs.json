@@ -1,0 +1,208 @@
+{
+  "name": "Minuit Une - Alertes",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "2e6c308a-4179-43c6-866c-ab8c16ad34d0",
+      "name": "En cas d'erreur",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "316c9c3e-d45a-43ee-818b-1f859d9b8b79",
+              "name": "action",
+              "value": "config",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "0d8a88c0-5f68-4da2-881a-32b4164cd5c3",
+      "name": "Demander les réglages",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('En cas d\\'erreur').first().json.workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "bd9b8674-2c3e-4de3-8047-7ddfc5903230",
+      "name": "Lire la configuration",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Adresse de secours, utilisée seulement si la configuration du workflow principal est illisible.\nconst EMAIL_SECOURS = '';\n\nconst e = $('En cas d\\'erreur').first().json;\nconst cfg = $input.first().json;\nconst destinataire = String(cfg.EMAIL_ALERTE || '').includes('@') ? cfg.EMAIL_ALERTE : EMAIL_SECOURS;\nif (!destinataire) throw new Error('Aucune adresse : remplis EMAIL_ALERTE dans le workflow principal, ou EMAIL_SECOURS dans ce nœud.');\n\nconst erreur = e.execution?.error || e.trigger?.error || {};\nlet message = String(erreur.message || 'Erreur sans message');\nmessage = message.replace(/\\s*\\[line \\d+[^\\]]*\\]\\s*$/, '');\nlet etape = e.execution?.lastNodeExecuted || 'Déclencheur';\nconst m = message.match(/^\\[([^\\]]+)\\]\\s*([\\s\\S]*)$/);   // nos messages commencent par [Étape]\nif (m) { etape = m[1]; message = m[2]; }\nconst html = t => String(t).replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst lien = e.execution?.url || '';\nreturn [{ json: {\n  destinataire,\n  sujet: '⚠️ ' + (cfg.NOM_CHAINE || e.workflow?.name || 'n8n') + ' : échec à l\\'étape « ' + etape.slice(0, 80) + ' »',\n  corps: '<p><b>Étape en échec :</b> ' + html(etape) + '</p><p><b>Message :</b> ' + html(message) + '</p>'\n    + '<p><b>Workflow :</b> ' + html(e.workflow?.name || '') + '<br><b>Exécution :</b> ' + (lien ? '<a href=\"' + html(lien) + '\">ouvrir dans n8n</a>' : html(e.execution?.id || 'inconnue')) + '</p>',\n} }];"
+      },
+      "id": "05cd37e8-37c6-4e30-800a-b80eacb3f48b",
+      "name": "Rédiger l'alerte",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "toRecipients": "={{ $json.destinataire }}",
+        "subject": "={{ $json.sujet }}",
+        "bodyContent": "={{ $json.corps }}",
+        "additionalFields": {
+          "bodyContentType": "html"
+        }
+      },
+      "id": "fec7dafa-9214-444d-8070-790f54911ad2",
+      "name": "Envoyer avec Outlook",
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        900,
+        -100
+      ],
+      "webhookId": "cd0fbb78-49b9-49d8-8c4f-8e48e7301ecf",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "A_CHOISIR_Outlook",
+          "name": "Outlook"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.destinataire }}",
+        "subject": "={{ $json.sujet }}",
+        "emailType": "html",
+        "message": "={{ $json.corps }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "8e3ea310-d929-4d6c-8f30-f5430643e840",
+      "name": "Envoyer avec Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        900,
+        100
+      ],
+      "webhookId": "de01c1d4-8db6-4321-8637-457113ed80d5",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## 📧 Alertes par e-mail\n1. Choisis ta messagerie : **Outlook** (déjà actif) ou **Gmail** (clic droit > Activate, puis désactive Outlook). Connecte ton compte dans le nœud.\n2. Publie ce workflow, puis choisis-le dans les réglages du workflow principal (**Settings > Error Workflow**).\nL'adresse du destinataire est lue toute seule dans la « Configuration » du workflow principal (`EMAIL_ALERTE`).\nn8n ne lance pas ce workflow pour un test manuel : seulement quand le workflow principal est activé.",
+        "width": 1140,
+        "height": 250,
+        "color": 4
+      },
+      "id": "231ed5ef-1269-4fd4-8a89-f721dbaa0c35",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -420
+      ]
+    }
+  ],
+  "connections": {
+    "En cas d'erreur": {
+      "main": [
+        [
+          {
+            "node": "Demander les réglages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demander les réglages": {
+      "main": [
+        [
+          {
+            "node": "Lire la configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire la configuration": {
+      "main": [
+        [
+          {
+            "node": "Rédiger l'alerte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rédiger l'alerte": {
+      "main": [
+        [
+          {
+            "node": "Envoyer avec Outlook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Envoyer avec Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "active": false
+}
