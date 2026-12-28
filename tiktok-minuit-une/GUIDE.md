@@ -62,6 +62,7 @@ Le reste est déjà réglé :
 |---|---|---|
 | `MODE` | `TEST` | `TEST` = vidéo privée ; `AUTO` = vidéo publique |
 | `UNIVERS` | des objets à corps humain vivent leurs drames à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
+| `REFLEXION_TEXTE` | `medium` | temps de réflexion pour écrire l'histoire. Si `[Écriture du scénario]` dépasse encore le délai, mets `low` |
 | `VOIX` | `leo` | voix de la phrase d'intro seulement |
 | `SOUS_TITRES` | `OUI` | sous-titres mot par mot. `NON` pour les enlever |
 | `MUSIQUE_URL` | vide | lien direct `https://….mp3` d'une musique que tu as le droit d'utiliser. Elle tourne en boucle : prends un extrait d'une minute au plus, car Upload-Post compte la durée du fichier le plus long |
