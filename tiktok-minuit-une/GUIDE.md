@@ -72,10 +72,10 @@ Le reste est déjà réglé :
 | `MODELE_IMAGE` | `grok-imagine-image-2.0` | `grok-imagine-image` coûte moitié moins |
 | `RESOLUTION` | `720p` | |
 | `MAX_VIDEOS_PAR_JOUR` | `2` | compte les vidéos publiées en mode AUTO |
-| `BUDGET_MAX_JOUR_USD` | `8` | compte aussi les tests et les échecs |
+| `BUDGET_MAX_JOUR_USD` | `10` | compte aussi les tests et les échecs |
 | `TARIFS` | tarifs xAI | à modifier seulement si xAI change ses prix |
 
-> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 10,80 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **23** pour deux vidéos par jour.
+> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 11,40 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **25** pour deux vidéos par jour.
 
 ## 6. La Data Table
 
@@ -96,9 +96,9 @@ n8n n'envoie **aucune alerte pour un test manuel**. L'erreur s'affiche alors à 
 
 ## 8. Tester
 
-> **Lis l'histoire avant de payer la vidéo.** Dans « Configuration », `APERCU` vaut `OUI` : **Test manuel** écrit seulement une histoire (environ 0,20 $, sans image ni vidéo). Lis-la dans le nœud « Histoire à lire ». Elle ne te plaît pas ? Relance **Test manuel** pour en avoir une autre. Elle te plaît ? Mets `APERCU` à `NON` et relance **Test manuel** : il filme exactement celle-là. Remets ensuite `OUI`. Le lancement automatique ignore ce réglage et écrit toujours sa propre histoire.
+> **Lis l'histoire avant de payer la vidéo.** Dans « Configuration », `APERCU` vaut `OUI` : **Test manuel** écrit seulement une histoire (environ 0,25 $, sans image ni vidéo). Lis-la dans le nœud « Histoire à lire ». Elle ne te plaît pas ? Relance **Test manuel** pour en avoir une autre. Elle te plaît ? Mets `APERCU` à `NON` et relance **Test manuel** : il filme exactement celle-là. Remets ensuite `OUI`. Le lancement automatique ignore ce réglage et écrit toujours sa propre histoire.
 
-> Un test est **payant** : environ 3,50 $ chez xAI.
+> Un test est **payant** : environ 4 $ chez xAI.
 
 1. Vérifie que `MODE` vaut `TEST`.
 2. Clique sur **Execute workflow** et choisis **Test manuel**.
@@ -120,21 +120,22 @@ Pour tout arrêter : désactive le workflow.
 
 ## Combien ça coûte
 
-Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul pour 67 secondes et 20 plans, en 720p.
+Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul pour 67 secondes et 22 plans, en 720p.
 
 | Poste | Calcul | Coût par vidéo |
 |---|---|---|
-| Vidéo (`1.5-lite`) | 67 s × 0,03 $ + 20 images envoyées × 0,01 $ | 2,21 $ |
-| Images (`image-2.0`) | 21 images créées × 0,04 $ + 20 envoyées × 0,01 $ | 1,04 $ |
-| Histoire (`grok-4.7`) | 4 étapes d'écriture, environ 0,05 $ chacune | 0,20 $ |
+| Vidéo (`1.5-lite`) | 67 s × 0,03 $ + 22 images envoyées × 0,01 $ | 2,23 $ |
+| Images (`image-2.0`) | 25 images créées × 0,04 $ + 44 envoyées × 0,01 $ | 1,44 $ |
+| Images refaites après le contrôle visuel | 0,06 $ chacune, 6 au plus | 0 à 0,36 $ |
+| Histoire (`grok-4.7`) | 5 étapes d'écriture + 1 contrôle visuel, environ 0,05 $ chacun | 0,30 $ |
 | Voix d'intro et calage des sous-titres | 15 $ / million de caractères, 0,10 $ / heure | 0,01 $ |
-| **Total** | | **environ 3,50 $** |
+| **Total** | | **environ 4 $** |
 
 | Par mois (60 vidéos) | `1.5-lite` | `1.5` (voix fixes) |
 |---|---|---|
-| xAI | environ 208 $ | environ 650 $ |
+| xAI | environ 240 $ | environ 685 $ |
 | Upload-Post Basic | 24 $ | 24 $ |
-| **Total**, plus ton abonnement n8n | **environ 232 $** | **environ 674 $** |
+| **Total**, plus ton abonnement n8n | **environ 264 $** | **environ 709 $** |
 
 - La page générale des prix affiche 0,02 $ et 0,08 $ par seconde : c'est le tarif 480p. En 720p, c'est 0,03 $ et 0,14 $.
 - Le montage utilise environ 2,2 minutes FFmpeg par vidéo, soit 130 à 140 minutes par mois sur les 300 de l'offre Basic.
@@ -173,7 +174,9 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 
 ## Bon à savoir
 
-- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. L'histoire et les dialogues sont écrits d'abord, sans penser aux images. Un « spectateur » qui n'a pas le résumé dit ce qu'il n'a pas compris, puis l'histoire est réécrite, et seulement après découpée en 17 à 20 plans courts. Elle finit par une question qui divise.
+- **Les histoires** suivent 4 séries en alternance : Trahison, Secret de famille, Injustice, Choix impossible. L'histoire et les dialogues sont écrits d'abord, sans penser aux images. Un « spectateur » qui n'a pas le résumé dit ce qu'il n'a pas compris, puis l'histoire est réécrite, et seulement après découpée en 20 à 23 plans courts, dans deux lieux. Elle finit par une question qui divise.
+- **Contrôle visuel** : avant de payer la vidéo, chaque image est comparée à la fiche des personnages. Une tête ratée (visage humain, cheveux…) est refaite une fois. Si le contrôle ne répond pas, la vidéo continue sans lui.
+- **Têtes des personnages** : seulement des objets pleins et opaques. Avec du verre ou une ampoule, le modèle dessine un visage humain à l'intérieur.
 - **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.7) dans le nœud « Contrôle des durées ».
 - **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 70 mots. C'est voulu : la durée passe avant.
 - **Un clip accepté puis raté par xAI** arrête la vidéo. À la relance suivante, seul ce clip est refait (et repayé).
