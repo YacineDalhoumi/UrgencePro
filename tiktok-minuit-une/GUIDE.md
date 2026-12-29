@@ -64,6 +64,7 @@ Le reste est déjà réglé :
 | `PHRASE_INTRO` | vide | vide = la vidéo démarre tout de suite dans l'action (conseillé). Sinon, une phrase dite par un narrateur au début |
 | `UNIVERS` | des gourmandises à visage humain (pop-corn, caramel, camembert…) vivent des histoires folles à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
 | `APERCU` | `OUI` | `OUI` : Test manuel écrit une histoire sans la filmer. `NON` : il la filme |
+| `HISTOIRES` | `BANQUE` | `BANQUE` : filme les histoires déjà écrites dans le nœud « Banque d'histoires », dans l'ordre et une seule fois chacune. Quand il n'y en a plus, tout s'arrête sans rien payer. `GROK` : l'IA invente les histoires, moins fiable |
 | `REFLEXION_TEXTE` | `medium` | temps de réflexion pour écrire l'histoire. Si `[Écriture du scénario]` dépasse encore le délai, mets `low` |
 | `VOIX` | `leo` | voix de `PHRASE_INTRO`, si tu en mets une |
 | `SOUS_TITRES` | `OUI` | sous-titres mot par mot. `NON` pour les enlever |
@@ -98,7 +99,7 @@ n8n n'envoie **aucune alerte pour un test manuel**. L'erreur s'affiche alors à 
 
 ## 8. Tester
 
-> **Lis l'histoire avant de payer la vidéo.** Dans « Configuration », `APERCU` vaut `OUI` : **Test manuel** écrit seulement une histoire (environ 0,25 $, sans image ni vidéo). Lis-la dans le nœud « Histoire à lire », avec sa note de clarté et ce qui gêne. Elle ne te plaît pas ? Relance **Test manuel** pour en avoir une autre. Elle te plaît ? Mets `APERCU` à `NON` et relance **Test manuel** : il filme exactement celle-là. Remets ensuite `OUI`. Le lancement automatique ignore ce réglage et écrit toujours sa propre histoire.
+> **Lis l'histoire avant de payer la vidéo.** Dans « Configuration », `APERCU` vaut `OUI` : **Test manuel** prépare seulement une histoire, sans image ni vidéo (environ 0,05 $ avec la banque, 0,25 à 0,40 $ avec `GROK`). Lis-la dans le nœud « Histoire à lire », avec sa note de clarté et ce qui gêne. Elle ne te plaît pas ? Relance **Test manuel** pour en avoir une autre. Elle te plaît ? Mets `APERCU` à `NON` et relance **Test manuel** : il filme exactement celle-là. Remets ensuite `OUI`. Le lancement automatique ignore ce réglage et prend la première histoire de la banque pas encore filmée.
 
 > Un test est **payant** : environ 4 $ chez xAI.
 
@@ -166,6 +167,7 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 | `[Compte TikTok] Le niveau PUBLIC_TO_EVERYONE…` | ton compte TikTok est privé : passe-le en public |
 | `[Essai du montage] …` | rien n'est payé. Si ça recommence, mets `SOUS_TITRES` à `NON` et relance |
 | `[Cohérence de l'histoire] …` | deux histoires jugées trop confuses : rien n'est filmé, seulement 0,50 à 0,90 $ de texte. Relance |
+| `[Banque d'histoires] …` | la banque est vide, ou une ligne est mal écrite : le message dit laquelle. Rien n'est payé |
 | `[Budget] …` | normal, c'est la protection. Attends demain ou augmente le budget |
 | `Coupure pendant une demande payante` | la demande n'a pas été renvoyée pour ne pas payer deux fois. Vérifie la console xAI, puis relance |
 | `REPRISE POSSIBLE pendant 20 h` | corrige le problème, puis relance simplement le workflow principal : il termine la même vidéo avec les images et les clips déjà payés (3 reprises au plus). Fais-le vite : xAI n'indique pas combien de temps il garde les fichiers |
@@ -177,7 +179,8 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 
 ## Bon à savoir
 
-- **Les histoires** suivent 4 séries en alternance : Défi fou, Arnaque, Revanche, Double vie. Une idée absurde qui tient en une phrase, un héros avec un but chiffré, un rival arrogant, puis un lieu spectaculaire. La logique est inventée d'abord, en phrases simples et sans dialogue : ce qui arrive au héros, son problème, la règle du jeu, la chute. Les dialogues viennent ensuite : chaque ligne doit avoir une cause, et on sait toujours qui parle à qui. Un « spectateur » qui n'a pas le résumé dit ce qu'il a compris et note la clarté sur 10 (6 au plus si une règle importante n'est pas expliquée), puis l'histoire est réécrite deux fois au plus. La version la mieux comprise est gardée. En aperçu, l'histoire est toujours montrée, même mal notée. Pour une vraie vidéo, **sous 7/10, elle est jetée** et une autre est écrite ; si la deuxième est ratée aussi, tout s'arrête avant de payer les images. Elle est ensuite découpée en 17 à 20 plans courts, dans deux lieux. Elle finit par une chute. La question pour les commentaires est dans la légende.
+- **Ajouter des histoires** : ouvre le nœud « Banque d'histoires » et colle les nouvelles juste avant la dernière ligne, au même format. Pour en retirer une, efface-la de son `#` jusqu'au `#` suivant. Le nombre d'histoires restantes est noté dans la colonne `details` de la table.
+- **Avec `HISTOIRES` = `GROK`, les histoires** suivent 4 séries en alternance : Défi fou, Arnaque, Revanche, Double vie. Une idée absurde qui tient en une phrase, un héros avec un but chiffré, un rival arrogant, puis un lieu spectaculaire. La logique est inventée d'abord, en phrases simples et sans dialogue : ce qui arrive au héros, son problème, la règle du jeu, la chute. Les dialogues viennent ensuite : chaque ligne doit avoir une cause, et on sait toujours qui parle à qui. Un « spectateur » qui n'a pas le résumé dit ce qu'il a compris et note la clarté sur 10 (6 au plus si une règle importante n'est pas expliquée), puis l'histoire est réécrite deux fois au plus. La version la mieux comprise est gardée. En aperçu, l'histoire est toujours montrée, même mal notée. Pour une vraie vidéo, **sous 7/10, elle est jetée** et une autre est écrite ; si la deuxième est ratée aussi, tout s'arrête avant de payer les images. Elle est ensuite découpée en 17 à 20 plans courts, dans deux lieux. Elle finit par une chute. La question pour les commentaires est dans la légende.
 - **Contrôle visuel** : avant de payer la vidéo, chaque image est comparée à la fiche des personnages. Un personnage raté (mauvaise couleur, ornement oublié, visage coupé…) est refait une fois. Le contrôle regarde aussi si les plans se suivent : même lieu, même heure, objets qui ne disparaissent pas. Si le contrôle ne répond pas, la vidéo continue sans lui.
 - **Personnages** : un vrai visage humain expressif, la peau couleur de la gourmandise et un morceau de celle-ci sur la tête. Un seul personnage par plan, en gros plan : c'est plus lisible et le modèle se trompe moins.
 - **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.7) dans le nœud « Contrôle des durées ».
