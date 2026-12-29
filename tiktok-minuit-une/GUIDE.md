@@ -129,7 +129,7 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 | Vidéo (`1.5-lite`) | 67 s × 0,03 $ + 22 images envoyées × 0,01 $ | 2,23 $ |
 | Images (`image-2.0`) | 25 images créées × 0,04 $ + 44 envoyées × 0,01 $ | 1,44 $ |
 | Images refaites après le contrôle visuel | 0,06 $ chacune, 6 au plus | 0 à 0,36 $ |
-| Histoire (`grok-4.7`) | 6 à 8 étapes d'écriture + 1 contrôle visuel, environ 0,05 $ chacun (le double si l'histoire est recommencée) | 0,35 à 0,85 $ |
+| Histoire (`grok-4.7`) | 7 à 9 étapes d'écriture + 1 contrôle visuel, environ 0,05 $ chacun (le double si l'histoire est recommencée) | 0,40 à 0,90 $ |
 | Voix d'intro et calage des sous-titres | 15 $ / million de caractères, 0,10 $ / heure | 0,01 $ |
 | **Total** | | **environ 4 $** |
 
@@ -177,7 +177,7 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 
 ## Bon à savoir
 
-- **Les histoires** suivent 4 séries en alternance : Défi fou, Arnaque, Revanche, Double vie. Une idée absurde qui tient en une phrase, un héros avec un but chiffré, un rival arrogant, puis un lieu spectaculaire. L'histoire et les dialogues sont écrits d'abord : chaque ligne doit avoir une cause, et on sait toujours qui parle à qui. Un « spectateur » qui n'a pas le résumé note la clarté sur 10, puis l'histoire est réécrite deux fois au plus. La version la mieux comprise est gardée. En aperçu, l'histoire est toujours montrée, même mal notée. Pour une vraie vidéo, **sous 7/10, elle est jetée** et une autre est écrite ; si la deuxième est ratée aussi, tout s'arrête avant de payer les images. Elle est ensuite découpée en 19 à 22 plans courts, dans deux lieux. Elle finit par une chute. La question pour les commentaires est dans la légende.
+- **Les histoires** suivent 4 séries en alternance : Défi fou, Arnaque, Revanche, Double vie. Une idée absurde qui tient en une phrase, un héros avec un but chiffré, un rival arrogant, puis un lieu spectaculaire. La logique est inventée d'abord, en phrases simples et sans dialogue : ce qui arrive au héros, son problème, la règle du jeu, la chute. Les dialogues viennent ensuite : chaque ligne doit avoir une cause, et on sait toujours qui parle à qui. Un « spectateur » qui n'a pas le résumé dit ce qu'il a compris et note la clarté sur 10 (6 au plus si une règle importante n'est pas expliquée), puis l'histoire est réécrite deux fois au plus. La version la mieux comprise est gardée. En aperçu, l'histoire est toujours montrée, même mal notée. Pour une vraie vidéo, **sous 7/10, elle est jetée** et une autre est écrite ; si la deuxième est ratée aussi, tout s'arrête avant de payer les images. Elle est ensuite découpée en 17 à 20 plans courts, dans deux lieux. Elle finit par une chute. La question pour les commentaires est dans la légende.
 - **Contrôle visuel** : avant de payer la vidéo, chaque image est comparée à la fiche des personnages. Un personnage raté (mauvaise couleur, ornement oublié, visage coupé…) est refait une fois. Le contrôle regarde aussi si les plans se suivent : même lieu, même heure, objets qui ne disparaissent pas. Si le contrôle ne répond pas, la vidéo continue sans lui.
 - **Personnages** : un vrai visage humain expressif, la peau couleur de la gourmandise et un morceau de celle-ci sur la tête. Un seul personnage par plan, en gros plan : c'est plus lisible et le modèle se trompe moins.
 - **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.7) dans le nœud « Contrôle des durées ».
