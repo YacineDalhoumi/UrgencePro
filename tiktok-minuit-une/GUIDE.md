@@ -62,7 +62,7 @@ Le reste est déjà réglé :
 |---|---|---|
 | `MODE` | `TEST` | `TEST` = vidéo privée ; `AUTO` = vidéo publique |
 | `PHRASE_INTRO` | vide | vide = la vidéo démarre tout de suite dans l'action (conseillé). Sinon, une phrase dite par un narrateur au début |
-| `UNIVERS` | des gourmandises à visage humain (pop-corn, caramel, camembert…) vivent des histoires folles à minuit une | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
+| `UNIVERS` | des gourmandises à visage humain (pop-corn, caramel, camembert…) vivent les mêmes histoires que nous : couple, famille, argent, travail | le monde de tes histoires, en français. Si tu le changes, adapte aussi `STYLE_VISUEL` (en anglais) |
 | `APERCU` | `OUI` | `OUI` : Test manuel écrit une histoire sans la filmer. `NON` : il la filme |
 | `HISTOIRES` | `BANQUE` | `BANQUE` : filme les histoires déjà écrites dans le nœud « Banque d'histoires », dans l'ordre et une seule fois chacune. Quand il n'y en a plus, tout s'arrête sans rien payer. `GROK` : l'IA invente les histoires, moins fiable |
 | `REFLEXION_TEXTE` | `medium` | temps de réflexion pour écrire l'histoire. Si `[Écriture du scénario]` dépasse encore le délai, mets `low` |
@@ -71,6 +71,7 @@ Le reste est déjà réglé :
 | `MUSIQUE` | `OUI` | une petite musique composée pour toi est déjà dans le workflow, sans droits à payer. `NON` pour l'enlever |
 | `MUSIQUE_URL` | vide | pour utiliser une autre musique : lien direct `https://….mp3` d'une musique que tu as le droit d'utiliser. Elle tourne en boucle : prends un extrait d'une minute au plus, car Upload-Post compte la durée du fichier le plus long |
 | `VOLUME_MUSIQUE` | `0.3` | de 0.1 (discret) à 0.5 (fort) |
+| `VITESSE_VIDEO` | `1.15` | rythme de la vidéo, de 1 (normal) à 1.3 (très rapide). Les personnages parlent trop vite ? Mets `1.08`. Encore trop lent ? Mets `1.25` |
 | `MODELE_VIDEO` | `grok-imagine-video-1.5-lite` | voir la remarque ci-dessous |
 | `MODELE_IMAGE` | `grok-imagine-image-2.0` | `grok-imagine-image` coûte moitié moins |
 | `RESOLUTION` | `720p` | |
@@ -78,7 +79,7 @@ Le reste est déjà réglé :
 | `BUDGET_MAX_JOUR_USD` | `10` | compte aussi les tests et les échecs |
 | `TARIFS` | tarifs xAI | à modifier seulement si xAI change ses prix |
 
-> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 11,40 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **25** pour deux vidéos par jour.
+> **Voix des personnages.** Avec `1.5-lite`, la voix est décrite dans la demande : elle peut varier un peu d'un plan à l'autre. Avec `grok-imagine-video-1.5`, chaque personnage garde une voix fixe, mais la vidéo coûte environ 12,50 $. Il faut alors mettre `BUDGET_MAX_JOUR_USD` à **25** pour deux vidéos par jour.
 
 ## 6. La Data Table
 
@@ -123,22 +124,22 @@ Pour tout arrêter : désactive le workflow.
 
 ## Combien ça coûte
 
-Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul pour 67 secondes et 22 plans, en 720p.
+Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul pour 23 plans : 75 secondes de clips filmées, accélérées pour donner une vidéo de 62 à 69 secondes, en 720p.
 
 | Poste | Calcul | Coût par vidéo |
 |---|---|---|
-| Vidéo (`1.5-lite`) | 67 s × 0,03 $ + 22 images envoyées × 0,01 $ | 2,23 $ |
-| Images (`image-2.0`) | 25 images créées × 0,04 $ + 44 envoyées × 0,01 $ | 1,44 $ |
+| Vidéo (`1.5-lite`) | 75 s × 0,03 $ + 23 images envoyées × 0,01 $ | 2,48 $ |
+| Images (`image-2.0`) | 26 images créées × 0,04 $ + 46 envoyées × 0,01 $ | 1,50 $ |
 | Images refaites après le contrôle visuel | 0,06 $ chacune, 6 au plus | 0 à 0,36 $ |
-| Histoire (`grok-4.7`) | 7 à 9 étapes d'écriture + 1 contrôle visuel, environ 0,05 $ chacun (le double si l'histoire est recommencée) | 0,40 à 0,90 $ |
+| Texte (`grok-4.7`) | banque : découpage et contrôle visuel. `GROK` : 7 à 9 étapes d'écriture en plus | 0,10 $ (banque) ou 0,40 à 0,90 $ (`GROK`) |
 | Voix d'intro et calage des sous-titres | 15 $ / million de caractères, 0,10 $ / heure | 0,01 $ |
 | **Total** | | **environ 4 $** |
 
 | Par mois (60 vidéos) | `1.5-lite` | `1.5` (voix fixes) |
 |---|---|---|
-| xAI | environ 240 $ | environ 685 $ |
+| xAI | environ 255 $ | environ 750 $ |
 | Upload-Post Basic | 24 $ | 24 $ |
-| **Total**, plus ton abonnement n8n | **environ 264 $** | **environ 709 $** |
+| **Total**, plus ton abonnement n8n | **environ 279 $** | **environ 774 $** |
 
 - La page générale des prix affiche 0,02 $ et 0,08 $ par seconde : c'est le tarif 480p. En 720p, c'est 0,03 $ et 0,14 $.
 - Le montage utilise environ 2,2 minutes FFmpeg par vidéo, soit 130 à 140 minutes par mois sur les 300 de l'offre Basic.
@@ -180,10 +181,10 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 ## Bon à savoir
 
 - **Ajouter des histoires** : ouvre le nœud « Banque d'histoires » et colle les nouvelles juste avant la dernière ligne, au même format. Pour en retirer une, efface-la de son `#` jusqu'au `#` suivant. Le nombre d'histoires restantes est noté dans la colonne `details` de la table.
-- **Avec `HISTOIRES` = `GROK`, les histoires** suivent 4 séries en alternance : Défi fou, Arnaque, Revanche, Double vie. Une idée absurde qui tient en une phrase, un héros avec un but chiffré, un rival arrogant, puis un lieu spectaculaire. La logique est inventée d'abord, en phrases simples et sans dialogue : ce qui arrive au héros, son problème, la règle du jeu, la chute. Les dialogues viennent ensuite : chaque ligne doit avoir une cause, et on sait toujours qui parle à qui. Un « spectateur » qui n'a pas le résumé dit ce qu'il a compris et note la clarté sur 10 (6 au plus si une règle importante n'est pas expliquée), puis l'histoire est réécrite deux fois au plus. La version la mieux comprise est gardée. En aperçu, l'histoire est toujours montrée, même mal notée. Pour une vraie vidéo, **sous 7/10, elle est jetée** et une autre est écrite ; si la deuxième est ratée aussi, tout s'arrête avant de payer les images. Elle est ensuite découpée en 17 à 20 plans courts, dans deux lieux. Elle finit par une chute. La question pour les commentaires est dans la légende.
+- **Avec `HISTOIRES` = `GROK`**, l'IA invente des histoires du quotidien sur 4 thèmes en alternance : Couple et tromperie, Famille, Argent entre amis, Travail et mensonges. Un « spectateur » relit chaque histoire et la fait corriger si elle est confuse. C'est moins fiable que la banque.
 - **Contrôle visuel** : avant de payer la vidéo, chaque image est comparée à la fiche des personnages. Un personnage raté (mauvaise couleur, ornement oublié, visage coupé…) est refait une fois. Le contrôle regarde aussi si les plans se suivent : même lieu, même heure, objets qui ne disparaissent pas. Si le contrôle ne répond pas, la vidéo continue sans lui.
-- **Personnages** : un vrai visage humain expressif, la peau couleur de la gourmandise et un morceau de celle-ci sur la tête. Un seul personnage par plan, en gros plan : c'est plus lisible et le modèle se trompe moins.
-- **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (2.7) dans le nœud « Contrôle des durées ».
+- **Personnages** : un vrai visage humain expressif, la peau couleur de la gourmandise et un morceau de celle-ci sur la tête. Un plan à deux ouvre chaque lieu pour situer la scène. Ensuite, un gros plan par réplique, et chacun garde son côté de l'image.
+- **Si des phrases sont coupées**, baisse `MOTS_PAR_SECONDE` (3.2) dans le nœud « Contrôle des durées ».
 - **Une histoire raccourcie** parce que la voix était trop lente peut descendre sous 70 mots. C'est voulu : la durée passe avant.
 - **Un clip accepté puis raté par xAI** arrête la vidéo. À la relance suivante, seul ce clip est refait (et repayé).
 - **Après un échec**, la relance automatique du créneau suivant termine d'abord la vidéo en attente.

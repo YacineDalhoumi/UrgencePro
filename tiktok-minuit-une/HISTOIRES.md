@@ -1,302 +1,394 @@
-# Les 7 premières histoires
+# Les 7 prochaines histoires
 
+Elles sont déjà dans le workflow. Il les filme dans cet ordre, une seule fois chacune.
 
-## 1. T'ES TROP BEAU
 
-*[la cage d'escalier d'un petit immeuble, le soir, lumière jaune]*
+## 1. MON PLOMBIER S'APPELLE CARLA
 
-**Mia** : T'es encore coincé dans la porte ?
+Inès découvre un message amoureux sur le téléphone de Yann. Il jure que c'est son plombier, elle va vérifier.
 
-**Ludo** : La voisine m'a dit que j'étais beau !
+*[la cuisine d'un appartement moderne, le soir, lumière chaude, table dressée pour deux]*
 
-**Mia** : Mais tu sais bien que tu gonfles à chaque compliment !
+**Inès** : Yann, c'est qui, Carla avec un petit cœur ?
 
-*(La porte craque et tombe, Ludo se retrouve assis par terre avec le cadre en bois autour du ventre)*
+**Yann** : Carla ? Mais… c'est mon plombier !
 
-**Mia** : Le proprio va nous réclamer trois mille euros !
+**Inès** : Ton plombier t'écrit « tu me manques » à minuit ?
 
-**Ludo** : Et si j'allais les gagner à la télé ce soir ?
+*(Yann avale de travers et recrache son verre d'eau sur la table)*
 
-*[un immense plateau télé, projecteurs violets, public dans l'ombre]*
+**Yann** : On est très proches, il a réparé tout l'immeuble !
 
-**Nina** : Celui qui casse sa cabine a perdu !
+**Inès** : Parfait. Alors on va aller le voir tout de suite !
 
-**Nina** : L'autre repart avec trois mille euros !
+**Yann** : Non ! Il dort, il se lève super tôt !
 
-**Rico** : Dis donc Ludo, t'as des yeux magnifiques.
+**Inès** : Un plombier qui dort avec un petit cœur ? On y va !
 
-*(Dans sa cabine, les joues de Ludo gonflent et s'écrasent contre la vitre)*
+*[le palier d'un immeuble, la nuit, une porte verte ouverte sur une entrée éclairée]*
 
-**Rico** : Et ce sourire, on dirait une star de cinéma !
+**Inès** : Bonsoir. Je suis la femme de Yann !
 
-**Mia** : Ludo, écoute-moi ! T'es moche et tu pues des pieds !
+**Carla** : Sa femme ? Mais non, sa femme, c'est moi !
 
-**Ludo** : Oh merci, ça fait du bien !
+**Inès** : Pardon ? On est mariés depuis cinq ans !
 
-*(Rico, furieux, tape du poing sur sa propre vitre, qui se brise en mille morceaux)*
+**Carla** : Et nous depuis quatre ! On a même un chien !
 
-**Nina** : Rico a cassé la sienne, Ludo a gagné !
+**Yann** : Les filles, attendez, je peux tout vous expliquer !
 
-**Nina** : Bravo, vous êtes notre plus beau champion !
+**Inès** : Vas-y, on t'écoute, monsieur le plombier !
 
-**Mia** : Non ! Surtout pas de compliment !
+**Carla** : Plombier ? Moi, il m'a dit qu'il était pilote !
 
-*(Ludo gonfle comme un ballon géant et arrache tout le plateau, les projecteurs tombent en étincelles)*
+**Yann** : Mais je peux faire les deux ! J'ai plein de talents !
 
-**Nina** : Le décor, c'est trois mille euros.
+**Samira** : Yann ? Pourquoi tu réponds plus, mon amour ?
 
+*(Inès et Carla tournent la tête en même temps vers l'escalier, bouche ouverte)*
 
-## 2. LE MARIÉ EXPLOSE
+**Samira** : Quoi ? Moi, il m'a juré qu'il était veuf !
 
-*[une petite chambre en désordre, le matin, soleil doux, grand miroir]*
+*(Yann recule contre le mur, des miettes tombent de partout, il voudrait disparaître)*
 
-**Sam** : T'as encore explosé dans ton costume ?
+**Carla** : Bon. Les filles, j'ai du thé et une grande valise.
 
-**Hugo** : C'est le troisième depuis ce matin !
+**Inès** : La valise, c'est pour lui. Le thé, c'est pour nous !
 
-**Sam** : Normal, tu exploses dès que t'es stressé !
+> Question pour les commentaires : Tu lui pardonnerais, toi ?
 
-*(Hugo se regarde dans le miroir, il panique et une gerbe de pop-corn jaillit de son col)*
 
-**Hugo** : Lola n'est pas au courant. Si elle l'apprend, elle me quitte !
+## 2. JE LUI DIS OU PAS ?
 
-**Sam** : Alors respire, et dis juste oui à la mairie.
+Léa voit le mari de sa meilleure amie tenir la main d'une autre femme au restaurant. Elle décide de tout lui dire.
 
-*[une grande salle de mariage fleurie, invités en arrière-plan, lumières roses et dorées]*
+*[un restaurant chic, le soir, bougies, banquettes rouges]*
 
-**Odile** : Au moindre scandale, j'annule ce mariage !
+**Léa** : Te retourne pas. C'est pas le mari de Manon, là-bas ?
 
-**Hugo** : Tout va très bien, belle-maman.
+**Tom** : Si ! Mais la dame en rouge, c'est pas Manon !
 
-*(Un pop-corn saute de l'oreille de Hugo, il l'attrape au vol et l'avale)*
+*(À une table éclairée à la bougie, Karim rit et prend la main d'une femme en robe rouge vue de dos)*
 
-**Odile** : Il vient de manger son oreille ?
+**Léa** : Il lui tient la main ! Oh, le traître !
 
-**Lola** : Avant de dire oui, je dois t'avouer un secret.
+**Tom** : Attends, tu vas quand même pas lui dire ?
 
-**Hugo** : Un secret ? Maintenant ? Devant tout le monde ?
+**Léa** : C'est ma meilleure amie depuis quinze ans !
 
-**Sam** : Respire, Hugo ! Pense à des petits chats !
+**Tom** : Si tu parles, tu vas briser son couple !
 
-**Lola** : Quand je suis heureuse, moi, je déborde !
+**Léa** : Et si je me tais, je suis complice !
 
-*(Un geyser de mousse orange jaillit de la tête de Lola et arrose toute la salle)*
+**Tom** : Moi, à ta place, je m'en mêlerais pas.
 
-**Hugo** : Mais alors, on est faits pour être ensemble !
+**Léa** : Trop tard, j'y vais. Finis mon dessert !
 
-*(Hugo explose de joie, une tempête de pop-corn recouvre toute la salle)*
+*[le salon cosy de Manon, canapé bleu, lampe douce, la nuit]*
 
-**Odile** : Bon. Au moins, on a déjà le buffet.
+**Léa** : Manon, assieds-toi. C'est à propos de ton mari.
 
+**Manon** : Mon mari ? Il a eu un accident ?
 
-## 3. IL SENT LES MENSONGES
+**Léa** : Pire ! Il est au restaurant avec une autre femme !
 
-*[l'arrière-cuisine d'un restaurant, casseroles en cuivre, lumière chaude]*
+*(Manon lâche sa tasse blanche, qui explose sur le sol)*
 
-**Inès** : C'est toi qui sens aussi mauvais ?
+**Manon** : Et elle ressemble à quoi, cette femme ?
 
-**Marcel** : C'est pas ma faute, quelqu'un ment ici !
+**Léa** : Grande, rousse, avec une robe rouge.
 
-**Marcel** : Dès qu'on ment près de moi, je pue !
+**Manon** : Rousse ? Avec des grosses boucles d'oreilles ?
 
-**Victor** : Marcel, j'ai pas d'argent pour te payer ce mois-ci.
+**Léa** : Oui ! Tu la connais, cette voleuse de mari ?
 
-*(Un énorme nuage vert jaillit de la tête de Marcel, les casseroles tombent du mur)*
+**Manon** : Mais c'est ma mère ! C'est son anniversaire !
 
-**Inès** : Oh là là, mais il ment énormément !
+**Manon** : Il l'a invitée parce que je suis malade !
 
-**Victor** : Vous sentez trop mauvais, vous êtes viré !
+*(Léa devient toute rouge et s'enfonce dans le canapé bleu)*
 
-**Marcel** : Ce soir, il fait un grand discours. J'y serai !
+**Léa** : Ah… Et il lui tient toujours la main comme ça ?
 
-*[une grande salle de gala, lustres dorés, scène avec micro, invités élégants dans l'ombre]*
+**Manon** : Comment ça, il lui tenait la main ?
 
-**Victor** : Mes amis, j'ai toujours bien payé mes employés !
+> Question pour les commentaires : Toi, tu lui dirais ou tu te tairais ?
 
-*(Dans le public, un nuage vert monte de la tête de Marcel et les invités se bouchent le nez)*
 
-**Marcel** : Continuez, patron, moi je sens tout !
+## 3. BELLE-MAMAN A LES CLÉS
 
-**Victor** : Je vous jure que je ne lui dois rien !
+Un matin, Chloé trouve sa belle-mère dans l'appartement. Son mari lui avait donné les clés en cachette.
 
-**Inès** : Dites la vérité, on étouffe tous !
+*[la chambre d'un couple, tôt le matin, draps blancs, rideaux à moitié ouverts]*
 
-**Victor** : D'accord ! Je lui dois trois mois de salaire !
+**Chloé** : Mathis, réveille-toi, il y a quelqu'un dans la cuisine !
 
-*(La fumée disparaît d'un coup, Marcel respire, des fleurs se redressent derrière lui)*
+**Mathis** : Rendors-toi, c'est sûrement le frigo.
 
-**Inès** : Bravo Marcel ! Moi, je t'ai toujours trouvé très beau.
+**Chloé** : Le frigo chante et passe l'aspirateur ?
 
-*(Un tout petit filet de fumée verte sort de la tête de Marcel)*
+*(La porte s'ouvre en grand, Monique entre avec un aspirateur, rayonnante)*
 
-**Marcel** : Inès, tu viens de mentir, là ?
+**Monique** : Debout là-dedans, il est déjà sept heures !
 
+**Chloé** : Mais on est dimanche ! Vous êtes sérieuse, là ?
 
-## 4. MAMIE FAIT DU TRICOT
+**Chloé** : Monique ? Mais comment vous êtes entrée ?
 
-*[un salon de grand-mère, napperons, lampe orange, la nuit]*
+**Monique** : Avec mes clés ! C'est mon fils qui me les a données !
 
-**Enzo** : Mamie, pourquoi t'as des paillettes dans le chignon ?
+**Chloé** : Tu lui as donné nos clés ? T'es sérieux ?
 
-**Suzette** : C'est du sucre, mon chéri. Va te coucher !
+**Mathis** : C'était juste pour les urgences, mon cœur !
 
-**Enzo** : Tu pars encore au tricot à minuit ?
+**Monique** : Mais c'est une urgence ! Vous avez vu cette poussière ?
 
-**Suzette** : Le tricot, c'est sérieux, ça n'attend pas !
+*[la cuisine du même appartement, le matin, carrelage bleu, frigo ouvert]*
 
-*(Suzette met des lunettes de soleil fluo et sort en claquant la porte)*
+**Chloé** : Vous avez jeté tout ce qu'il y avait dans mon frigo !
 
-**Enzo** : Elle a oublié ses aiguilles. Je vais la suivre !
+**Monique** : Il y avait que de la salade ! Mon bébé a maigri !
 
-*[une immense salle de concert, lasers roses et bleus, foule dans l'ombre]*
+**Mathis** : Maman, j'ai trente-quatre ans !
 
-**Karim** : Faites du bruit pour la reine des platines, Mamie Crêpe !
+**Monique** : Et alors ? Ouvre la bouche, voilà l'avion !
 
-*(Suzette surgit en faisant un salto comme une crêpe et atterrit derrière les platines, casque doré sur la tête)*
+*(Monique essuie la bouche de Mathis avec un mouchoir, il se laisse faire)*
 
-**Enzo** : Mamie ? C'est toi, la reine des platines ?
+**Chloé** : Ça suffit ! Mathis, c'est elle ou c'est moi !
 
-**Suzette** : Enzo ! Euh, le tricot est annulé !
+**Mathis** : Maman… rends-moi les clés, s'il te plaît.
 
-**Enzo** : Ça fait trois ans que tu me mens !
+**Monique** : Très bien. J'ai compris, on veut plus de moi.
 
-**Suzette** : J'avais peur que t'aies honte de moi.
+**Chloé** : Merci, mon amour. Je suis fière de toi !
 
-**Enzo** : Honte ? J'ai ton affiche au-dessus de mon lit !
+**Monique** : Oh, c'est pas grave. J'en ai fait faire douze !
 
-*(Suzette pleure de joie, du sirop coule sur ses joues, les lasers explosent derrière elle)*
+*(Chloé reste figée, un œil qui tremble, de la fumée lui sort des oreilles)*
 
-**Suzette** : Alors monte, mon chéri, on finit ensemble !
+> Question pour les commentaires : Tu donnerais tes clés à ta belle-mère ?
 
-**Enzo** : Attends, il y a maman au premier rang !
 
-**Lina** : Maman ? Tu m'avais dit que tu gardais Enzo !
+## 4. LES PÂTES SANS BEURRE
 
-**Suzette** : Vite, monte le son, j'entends rien !
+Dylan doit cinq cents euros à Sofiane et jure qu'il n'a plus rien. Maya le trouve en photo sur une plage de rêve.
 
+*[le salon d'un petit appartement, le soir, canapé orange, plante verte]*
 
-## 5. IL COLLE À TOUT
+**Sofiane** : Dylan, mes cinq cents euros, ça fait huit mois !
 
-*[le vestiaire des gardiens d'un musée, casiers verts, néon doux]*
+**Dylan** : Frérot, je te jure, j'ai plus rien !
 
-**Colette** : Pourquoi vous avez une chaise collée aux fesses ?
+**Sofiane** : Même pas dix euros ? Même pas cinq ?
 
-**Gino** : Je me suis juste assis, madame !
+**Dylan** : Je mange des pâtes sans beurre depuis mardi !
 
-**Colette** : Vous collez à tout ce que vous touchez !
+*(Dylan retourne ses poches vides, un papillon s'en échappe)*
 
-*(Gino tire sur la chaise, sa main reste collée, des fils de chewing-gum rose s'étirent partout)*
+**Sofiane** : Bon, laisse tomber. Tiens, prends vingt euros.
 
-**Colette** : Encore une bêtise cette nuit et vous êtes viré !
+**Dylan** : T'es un frère ! Je te rembourse tout lundi !
 
-**Gino** : C'est promis, je ne touche plus à rien !
+**Maya** : Viens voir. C'est pas Dylan, sur cette photo ?
 
-*[une grande salle de musée la nuit, marbre bleu, un projecteur sur la couronne]*
+**Sofiane** : Il est à la plage ? Sur un jet-ski ?
 
-**Basile** : À moi la couronne à un million d'euros !
+**Maya** : Fais ta valise. On prend le premier avion !
 
-**Gino** : Hé ! Reposez ça tout de suite !
+**Sofiane** : Mais les billets coûtent huit cents euros !
 
-**Basile** : Sinon quoi ? Tu vas me faire un câlin ?
+**Maya** : C'est plus une question d'argent, c'est une question de principe !
 
-**Gino** : Ah ben oui, tiens, c'est une bonne idée !
+*[une plage de luxe, soleil éclatant, mer turquoise, parasols blancs]*
 
-*(Gino serre Basile dans ses bras, du chewing-gum rose les emballe tous les deux)*
+**Sofiane** : Alors, elles sont bonnes, tes pâtes sans beurre ?
 
-**Basile** : Mais lâche-moi ! Lâche-moi, je te dis !
+*(Dylan, allongé sur un transat, recrache son jus de coco)*
 
-**Gino** : J'aimerais bien, mais je peux pas !
+**Dylan** : Frérot ! C'est pas ce que tu crois, j'ai gagné un concours !
 
-**Colette** : Vous avez sauvé la couronne, vous êtes un héros !
+**Maya** : Un concours de mensonges, oui !
 
-**Gino** : Alors, je suis plus viré ?
+**Dylan** : Mais non, un vrai ! J'ai même gagné le peignoir !
 
-**Colette** : Viré ? Mais venez là que je vous embrasse !
+**Sofiane** : Mes cinq cent vingt euros. Tout de suite !
 
-*(Colette est collée joue contre joue à Gino, Basile coincé entre les deux, tous les trois immobiles)*
+**Dylan** : Ça va, ça va, les voilà, tes sous !
 
-**Basile** : Bon. On prend le bus tous les trois ?
+**Sofiane** : Ben tu vois, c'était pas compliqué !
 
+**Dylan** : Par contre… tu me prêtes de quoi rentrer ?
 
-## 6. LE SECRET DE KEVIN
+*(Sofiane et Maya se regardent très lentement, dépités)*
 
-*[une cuisine familiale en désordre, l'après-midi, carrelage jaune]*
+> Question pour les commentaires : Tu as déjà prêté de l'argent à un ami ? Tu l'as revu ?
 
-**Jade** : Kevin, jure-moi que tu diras rien à papa !
 
-**Kevin** : Non, tais-toi ! Quand je garde un secret, je déborde !
+## 5. MALADE À LA PLAGE
 
-**Jade** : Ce soir, on lui fait un anniversaire surprise.
+Théo fait croire à son patron qu'il est mourant pour aller à la mer. Sur la plage, il tombe sur son patron.
 
-*(Les joues de Kevin gonflent, de la mousse rose sort de ses oreilles)*
+*[une chambre en désordre, le matin, volets entrouverts]*
 
-**Kevin** : Mais pourquoi tu me l'as dit ?
+**Théo** : Allô, patron ? Je peux pas venir, je suis mourant !
 
-**Gérard** : Mon grand, t'as de la mousse dans les oreilles !
+*(Théo tousse très fort dans le téléphone en faisant un clin d'œil)*
 
-**Kevin** : C'est du shampoing, papa !
+**Julie** : T'as même pas honte de mentir comme ça ?
 
-**Gérard** : Allez, viens, je t'emmène au restaurant.
+**Théo** : Il m'a cru ! Il m'a dit de rester au lit !
 
-*[une salle des fêtes plongée dans le noir, guirlandes éteintes, un rayon de lumière par la porte]*
+**Julie** : Et si quelqu'un te voit à la plage ?
 
-**Gérard** : C'est bizarre, ce restaurant est tout noir.
+**Théo** : Un mardi ? Il y aura que des retraités !
 
-**Kevin** : Papa, je tiens plus, je te jure !
+**Julie** : Moi, à ta place, je lui dirais la vérité.
 
-**Jade** : Encore dix secondes, Kevin, retiens-toi !
+**Théo** : La vérité, c'est que j'ai pas vu la mer depuis trois ans !
 
-*(Kevin explose en geyser de mousse rose jusqu'au plafond, toutes les guirlandes s'allument)*
+**Julie** : Et si ton patron l'apprend, tu fais quoi ?
 
-**Kevin** : C'est ton anniversaire, tout le monde est caché, y a un gâteau !
+**Théo** : Mon patron ? Il sort jamais de son bureau !
 
-**Jade** : Trois mois de préparation, et t'as tout gâché !
+*[une grande plage ensoleillée, sable doré, serviettes colorées, mer calme]*
 
-**Gérard** : Mes enfants, c'est magnifique, je suis tellement touché.
+**Théo** : Ah, ça, c'est de la vraie médecine !
 
-**Gérard** : Mais mon anniversaire, c'est le mois prochain.
+**Gilbert** : Pardon, jeune homme, vous auriez de la crème solaire ?
 
-*(Jade tourne très lentement la tête vers Kevin, de la mousse lui coule sur le visage)*
+*(Théo se retourne, voit qui c'est, et des pop-corn jaillissent de ses cheveux)*
 
-**Kevin** : Ouf ! Alors, on garde le secret jusque-là ?
+**Théo** : Patron ?
 
+**Gilbert** : Théo ? Vous étiez pas mourant, vous ?
 
-## 7. DES MIETTES À MINUIT
+**Théo** : Si ! Mais vous, vous étiez pas en réunion ?
 
-*[l'entrée d'un petit appartement, la nuit, lumière tamisée orange]*
+**Gilbert** : Si, si. C'est une réunion… avec la mer.
 
-**Nora** : Pourquoi il y a des miettes jusqu'à l'ascenseur ?
+**Julie** : Donc en fait, vous avez menti tous les deux !
 
-**Bastien** : J'ai juste descendu la poubelle, mon cœur !
+**Gilbert** : Écoutez, si vous dites rien, je dis rien non plus.
 
-**Nora** : À minuit ? En costume ?
+**Théo** : Marché conclu ! Je vous mets de la crème dans le dos ?
 
-**Bastien** : C'était une poubelle très chic.
+**Sylvie** : Eh bien, messieurs ! Elle se passe bien, cette réunion ?
 
-*(Bastien s'enfuit en courant dans un nuage de miettes dorées)*
+*(Théo et Gilbert, le visage plein de crème, se figent, les yeux énormes)*
 
-**Nora** : Il perd des miettes à chaque pas. Je vais le suivre !
+> Question pour les commentaires : T'as déjà fait semblant d'être malade ?
 
-*[une grande salle de bal, parquet brillant, boule à facettes, lumières bleues]*
 
-**Nora** : Ah ! Je te tiens ! C'est qui, cette femme ?
+## 6. ON PARTAGE ?
 
-**Paloma** : Moi ? Je suis sa prof de danse, madame !
+Premier rendez-vous parfait, jusqu'à l'addition : Lucas sort sa calculatrice. Emma paie tout et s'en va.
 
-**Nora** : Sa prof de quoi ?
+*[un petit restaurant romantique, le soir, nappe blanche, bougie, guirlandes]*
 
-**Bastien** : Samedi, ça fait dix ans qu'on est mariés.
+**Lucas** : Franchement, c'est la plus belle soirée de ma vie !
 
-**Bastien** : Et t'as toujours rêvé d'une vraie valse.
+**Emma** : Moi aussi. T'es drôle, t'es gentil, t'es parfait !
 
-*(Nora fond en larmes, une main sur la bouche, la boule à facettes brille derrière elle)*
+**Paul** : Et voilà l'addition ! Quatre-vingt-dix euros.
 
-**Nora** : Et moi qui croyais que tu me trompais !
+*(Lucas sort une énorme calculatrice de sa veste et la pose sur la nappe)*
 
-*(Bastien et Nora valsent à toute vitesse dans un tourbillon de miettes dorées)*
+**Emma** : Euh… tu fais quoi avec cette calculatrice ?
 
-**Paloma** : Ralentissez ! Il s'émiette complètement !
+**Lucas** : Ben, je divise. T'as pris un dessert, toi !
 
-**Nora** : Chéri, ils sont passés où, tes cheveux ?
+**Emma** : T'en as mangé la moitié, de mon dessert !
 
-**Bastien** : Par terre ! Mais je danse bien, non ?
+**Emma** : Pardon ? Mais c'est toi qui m'as invitée !
+
+**Lucas** : Je t'ai invitée à venir, pas à manger !
+
+**Paul** : Ouh là là… Je vous laisse deux minutes ?
+
+**Emma** : Et l'eau, tu la comptes aussi ?
+
+**Lucas** : T'en as bu trois verres, quand même.
+
+**Emma** : Tiens, je paie tout. Et oublie mon numéro !
+
+*[la rue devant le restaurant, la nuit, pavés mouillés, voiture de sport rouge garée]*
+
+**Lucas** : Emma, attends ! C'était juste un test !
+
+**Emma** : Un test de quoi ? De radinerie ?
+
+**Lucas** : Je voulais voir si tu m'aimais pour mon argent !
+
+*(Lucas appuie sur la clé, une voiture de sport rouge s'allume derrière lui)*
+
+**Emma** : Attends, elle est à toi, cette voiture ?
+
+**Lucas** : Eh oui ! Et toi, t'as réussi le test !
+
+**Emma** : Dommage. Parce que toi, t'as raté le mien !
+
+**Lucas** : Même avec les sièges chauffants ?
+
+**Paul** : Monsieur ! Vous pouvez me rendre mes clés, s'il vous plaît ?
+
+*(Lucas glisse lentement le long de la voiture, Emma éclate de rire derrière lui)*
+
+> Question pour les commentaires : Au premier rendez-vous, qui doit payer ?
+
+
+## 7. MAMIE VIENT DE PARTIR
+
+Brigitte et Franck se disputent déjà la maison de leur mère. Leur nièce les emmène chez le notaire.
+
+*[le salon de mamie, l'après-midi, papier peint fleuri, vieille télévision en bois]*
+
+**Brigitte** : La maison est pour moi, je suis l'aînée !
+
+**Franck** : Et moi ? J'ai repeint tout le garage !
+
+**Brigitte** : T'as peint un mur, Franck ! Un seul mur !
+
+**Élodie** : Vous avez pas honte ? Mamie vient juste de partir !
+
+**Franck** : Justement, faut s'organiser ! Moi, je prends la télé !
+
+*(Brigitte et Franck tirent chacun d'un côté de la télévision en bois)*
+
+**Brigitte** : Lâche ça ! C'est moi qu'elle préférait !
+
+**Franck** : Toi ? Elle t'appelait la casse-pieds !
+
+**Brigitte** : Et toi, elle t'appelait même pas !
+
+**Élodie** : Stop ! On va chez le notaire, il va décider !
+
+*[le bureau d'un notaire, boiseries sombres, grand fauteuil en cuir, lampe verte]*
+
+**Brigitte** : Maître, dites-lui que la maison est à moi !
+
+**Franck** : Et parlez-lui de mon garage !
+
+**Suzanne** : Continuez, mes chéris, c'est très intéressant !
+
+*(Brigitte et Franck hurlent de peur et s'accrochent l'un à l'autre)*
+
+**Franck** : Maman ? Mais… t'es pas morte ?
+
+**Suzanne** : Morte ? J'étais une semaine à la mer !
+
+**Élodie** : Ben oui ! J'ai dit partie. Partie en vacances !
+
+**Brigitte** : Maman, on t'aime ! On était tellement tristes !
+
+**Suzanne** : Tellement tristes que vous avez déjà pris ma télé !
+
+**Brigitte** : On la gardait au chaud, ta télé, maman !
+
+**Suzanne** : La maison, je la donne à Élodie.
+
+*(Brigitte s'évanouit dans les bras de Franck)*
+
+**Franck** : Et… le garage ?
+
+> Question pour les commentaires : L'héritage, ça a déjà créé des histoires dans ta famille ?
