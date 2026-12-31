@@ -39,9 +39,9 @@ Inès découvre un message amoureux de « Marco plombier » sur le téléphone d
 
 **Yann** : Les filles, attendez, je peux tout vous expliquer !
 
-**Inès** : Vas-y, on t'écoute, Marco !
+**Inès** : Vas-y, on t'écoute ! Il est où, ton Marco ?
 
-**Carla** : C'est donc pour ça que t'es toujours en voyage !
+**Carla** : C'est donc ça, tes voyages pour le travail !
 
 **Samira** : Yann ? Pourquoi tu réponds plus, mon amour ?
 
