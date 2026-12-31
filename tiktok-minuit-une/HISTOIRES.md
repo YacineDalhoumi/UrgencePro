@@ -3,51 +3,51 @@
 Elles sont déjà dans le workflow. Il les filme dans cet ordre, une seule fois chacune.
 
 
-## 1. MON PLOMBIER S'APPELLE CARLA
+## 1. MARCO LE PLOMBIER
 
-Inès découvre un message amoureux sur le téléphone de Yann. Il jure que c'est son plombier, elle va vérifier.
+Inès découvre un message amoureux de « Marco plombier » sur le téléphone de Yann. Elle va à l'adresse du message, et c'est une femme qui ouvre.
 
 *[la cuisine d'un appartement moderne, le soir, lumière chaude, table dressée pour deux]*
 
-**Inès** : Yann, c'est qui, Carla avec un petit cœur ?
+**Inès** : C'est qui, « Marco plombier », avec un petit cœur ?
 
-**Yann** : Carla ? Mais… c'est mon plombier !
+**Yann** : Marco ? Ben… c'est mon plombier !
 
 **Inès** : Ton plombier t'écrit « tu me manques » à minuit ?
 
-*(Yann avale de travers et recrache son verre d'eau sur la table)*
+*(Yann, le verre d'eau à la bouche, avale de travers et recrache tout)*
 
 **Yann** : On est très proches, il a réparé tout l'immeuble !
 
-**Inès** : Parfait. Alors on va aller le voir tout de suite !
+**Inès** : Ça tombe bien, il t'a envoyé son adresse. J'y vais !
 
 **Yann** : Non ! Il dort, il se lève super tôt !
 
-**Inès** : Un plombier qui dort avec un petit cœur ? On y va !
+**Inès** : Il dort ? Il vient d'écrire « je t'attends » !
 
-*[le palier d'un immeuble, la nuit, une porte verte ouverte sur une entrée éclairée]*
+*[le palier d'un autre immeuble, la nuit, une porte verte ouverte sur une entrée éclairée]*
 
-**Inès** : Bonsoir. Je suis la femme de Yann !
+**Inès** : Bonsoir. Je cherche Marco, le plombier de Yann !
 
-**Carla** : Sa femme ? Mais non, sa femme, c'est moi !
+**Carla** : Y a pas de Marco ici. Moi, c'est Carla !
 
-**Inès** : Pardon ? On est mariés depuis cinq ans !
+**Inès** : Et Yann, vous le connaissez ?
 
-**Carla** : Et nous depuis quatre ! On a même un chien !
+**Carla** : Bien sûr que je le connais, c'est mon mari !
+
+**Inès** : Votre mari ? Mais c'est le mien, depuis cinq ans !
 
 **Yann** : Les filles, attendez, je peux tout vous expliquer !
 
-**Inès** : Vas-y, on t'écoute, monsieur le plombier !
+**Inès** : Vas-y, on t'écoute, Marco !
 
-**Carla** : Plombier ? Moi, il m'a dit qu'il était pilote !
-
-**Yann** : Mais je peux faire les deux ! J'ai plein de talents !
+**Carla** : C'est donc pour ça que t'es toujours en voyage !
 
 **Samira** : Yann ? Pourquoi tu réponds plus, mon amour ?
 
-*(Inès et Carla tournent la tête en même temps vers l'escalier, bouche ouverte)*
+*(Inès et Carla tournent la tête en même temps, bouche ouverte)*
 
-**Samira** : Quoi ? Moi, il m'a juré qu'il était veuf !
+**Samira** : C'est qui, ces dames ? Il m'a juré qu'il était veuf !
 
 *(Yann recule contre le mur, des miettes tombent de partout, il voudrait disparaître)*
 
@@ -100,7 +100,7 @@ Léa voit le mari de sa meilleure amie tenir la main d'une autre femme au restau
 
 **Manon** : Rousse ? Avec des grosses boucles d'oreilles ?
 
-**Léa** : Oui ! Tu la connais, cette voleuse de mari ?
+**Léa** : Je l'ai vue que de dos. Tu connais cette voleuse ?
 
 **Manon** : Mais c'est ma mère ! C'est son anniversaire !
 
@@ -190,7 +190,7 @@ Dylan doit cinq cents euros à Sofiane et jure qu'il n'a plus rien. Maya le trou
 
 **Dylan** : T'es un frère ! Je te rembourse tout lundi !
 
-**Maya** : Viens voir. C'est pas Dylan, sur cette photo ?
+**Maya** : On est lundi. Regarde où il est, ton Dylan !
 
 **Sofiane** : Il est à la plage ? Sur un jet-ski ?
 
@@ -237,19 +237,17 @@ Théo fait croire à son patron qu'il est mourant pour aller à la mer. Sur la p
 
 **Julie** : T'as même pas honte de mentir comme ça ?
 
-**Théo** : Il m'a cru ! Il m'a dit de rester au lit !
+**Théo** : Il m'a cru ! Il partait en réunion toute la journée !
 
 **Julie** : Et si quelqu'un te voit à la plage ?
 
 **Théo** : Un mardi ? Il y aura que des retraités !
 
-**Julie** : Moi, à ta place, je lui dirais la vérité.
-
-**Théo** : La vérité, c'est que j'ai pas vu la mer depuis trois ans !
+**Théo** : Et puis j'ai pas vu la mer depuis trois ans !
 
 **Julie** : Et si ton patron l'apprend, tu fais quoi ?
 
-**Théo** : Mon patron ? Il sort jamais de son bureau !
+**Théo** : Mon patron ? Il a jamais mis un pied dans le sable !
 
 *[une grande plage ensoleillée, sable doré, serviettes colorées, mer calme]*
 
@@ -274,6 +272,8 @@ Théo fait croire à son patron qu'il est mourant pour aller à la mer. Sur la p
 **Théo** : Marché conclu ! Je vous mets de la crème dans le dos ?
 
 **Sylvie** : Eh bien, messieurs ! Elle se passe bien, cette réunion ?
+
+**Gilbert** : Madame la directrice ? Euh… on allait commencer !
 
 *(Théo et Gilbert, le visage plein de crème, se figent, les yeux énormes)*
 
@@ -330,7 +330,7 @@ Premier rendez-vous parfait, jusqu'à l'addition : Lucas sort sa calculatrice. E
 
 **Lucas** : Même avec les sièges chauffants ?
 
-**Paul** : Monsieur ! Vous pouvez me rendre mes clés, s'il vous plaît ?
+**Paul** : Monsieur ! Vous êtes parti avec mes clés de voiture !
 
 *(Lucas glisse lentement le long de la voiture, Emma éclate de rire derrière lui)*
 
