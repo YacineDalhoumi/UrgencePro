@@ -807,7 +807,7 @@ Lucie trouve un deuxième téléphone caché chez Romain. Elle rappelle le seul 
 
 **Lucie** : Ta mère ? T'as un téléphone secret pour ta mère ?
 
-**Romain** : Elle appelle toutes les dix minutes ! Je te protégeais !
+**Romain** : Elle appelle toutes les demi-heures ! Je te protégeais !
 
 **Lucie** : Me protéger ? Mais j'ai cru que tu me trompais !
 
@@ -1658,7 +1658,7 @@ Myriam trouve des factures d'hôtel dans la veste de Thierry. Elle va à l'hôte
 
 **Myriam** : Dis-lui que c'est faux, toi !
 
-**Fanny** : Ben… petite, je dormais dans la baignoire à cause de toi.
+**Fanny** : Ben… quand on était petites, je dormais dans la baignoire !
 
 **Marcel** : Votre voisin est chambre treize. Il vous entend aussi !
 
@@ -1705,9 +1705,9 @@ Christelle n'en peut plus du bruit du voisin du dessus. Elle monte se plaindre �
 
 **Christelle** : À cause du bruit ? Mais alors, c'est qui ?
 
-*(Un énorme roulement de batterie éclate au-dessus d'elles, elles lèvent la tête vers le grenier)*
+*(Derrière elles, Pierrot recule sur la pointe des pieds, et deux baguettes de batterie tombent de sa manche)*
 
-**Christelle** : Pierrot !
+**Christelle** : Pierrot ! La batterie du grenier, c'est toi ?
 
 **Pierrot** : Je peux t'expliquer ! J'ai un rêve !
 
@@ -2471,7 +2471,7 @@ Marc repart d'une station-service sans sa femme Sonia. Il ne s'en rend compte qu
 
 *[la terrasse d'une maison de vacances face à la mer, fin de journée]*
 
-**Marc** : On va poser les valises, et je repars la chercher !
+**Marc** : On a fait demi-tour pour rien ! Elle était plus à la station !
 
 **Sonia** : Ah, vous voilà ! Vous avez mis le temps !
 
@@ -3098,7 +3098,7 @@ Magda fait tout chez elle. Un matin, elle se met en grève. Son mari et son fils
 
 **Huguette** : J'étouffais, là-dedans ! Trois jours que je frotte !
 
-**Noé** : Papa la payait vingt euros par jour pour se cacher !
+**Noé** : Papa payait mamie vingt euros par jour pour se cacher !
 
 **Magda** : Vingt euros ? Mais c'est du vol !
 
@@ -3296,7 +3296,7 @@ Julien et Mina échangent leurs téléphones pendant une journée, pour prouver 
 
 **Mina** : Mon amant ? Et toi, tu lui caches quoi ?
 
-**Julien** : On va le voir ensemble ! Tout de suite !
+**Julien** : On va le voir ensemble ! Ce soir, à vingt heures !
 
 *[une salle des fêtes décorée de ballons rouges et dorés, soir]*
 
@@ -4569,7 +4569,7 @@ Un couple achète une maison incroyablement pas chère. L'ancien propriétaire r
 
 *(Fernand lâche une clé à ruban rouge et s'enfuit en courant)*
 
-**Maxime** : Il est parti sans son manteau !
+**Maxime** : Il court drôlement vite, pour son âge !
 
 **Cassandre** : On s'en fiche ! On est chez nous, loin de tout le monde !
 
@@ -5268,7 +5268,7 @@ Agathe organise un rendez-vous à l'aveugle pour ses parents divorcés, chacun d
 
 Edwige installe une caméra pour surveiller son chien. Elle découvre ce que fait son mari la journée.
 
-*[un bureau avec un ordinateur, matin]*
+*[un bureau avec un ordinateur, après-midi]*
 
 **Tatiana** : Tu regardes quoi, encore ?
 
@@ -5479,7 +5479,7 @@ Pour prouver qu'elle sait se taire, Pénélope parie avec son mari de ne plus pa
 
 **Norman** : T'aurais laissé partir la maison entière !
 
-**Pénélope** : Bien sûr ! C'est moi qui ai demandé à Hubert de venir !
+**Pénélope** : Bien sûr ! C'est moi qui ai écrit à Hubert de revenir !
 
 **Hubert** : Et la plante, je la garde ?
 
@@ -5638,7 +5638,7 @@ Ludivine est sûre que son bébé est un génie. Elle l'emmène voir une spécia
 
 **Ondine** : Monsieur, vos lèvres ont bougé !
 
-**Ludivine** : C'était toi ? Depuis le début ?
+**Ludivine** : C'était toi ? Et le « bonsoir » en anglais, aussi ?
 
 **Joachim** : Tu étais si heureuse ! J'ai pas pu m'arrêter !
 
