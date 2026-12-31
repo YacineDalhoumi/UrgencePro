@@ -180,6 +180,7 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 
 ## Bon à savoir
 
+- **La banque contient 100 histoires**, soit 50 jours à 2 vidéos par jour. Tu peux les lire dans HISTOIRES.md.
 - **Ajouter des histoires** : ouvre le nœud « Banque d'histoires » et colle les nouvelles juste avant la dernière ligne, au même format. Pour en retirer une, efface-la de son `#` jusqu'au `#` suivant. Le nombre d'histoires restantes est noté dans la colonne `details` de la table.
 - **Avec `HISTOIRES` = `GROK`**, l'IA invente des histoires du quotidien sur 4 thèmes en alternance : Couple et tromperie, Famille, Argent entre amis, Travail et mensonges. Un « spectateur » relit chaque histoire et la fait corriger si elle est confuse. C'est moins fiable que la banque.
 - **Contrôle visuel** : avant de payer la vidéo, chaque image est comparée à la fiche des personnages. Un personnage raté (mauvaise couleur, ornement oublié, visage coupé…) est refait une fois. Le contrôle regarde aussi si les plans se suivent : même lieu, même heure, objets qui ne disparaissent pas. Si le contrôle ne répond pas, la vidéo continue sans lui.
