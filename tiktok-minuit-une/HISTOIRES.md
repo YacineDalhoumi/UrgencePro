@@ -24,7 +24,7 @@ Elles sont déjà dans le workflow. Il les filme dans cet ordre, une seule fois 
 18. **MON EX EST AU MARIAGE** : Le jour du mariage de Sarah, son ex se lève pendant la cérémonie. Tout le monde croit qu'il vient la reprendre.
 19. **L'ENTRETIEN D'EMBAUCHE** : Dans l'ascenseur, Audrey se dispute avec une inconnue pour une place. C'est elle qui doit lui faire passer son entretien.
 20. **TATA CRITIQUE TOUT** : Tante Ginette critique tout le monde pendant le goûter. Sa nièce Camille décide de lui répondre enfin.
-21. **LA COLOC PARFAITE** : Iris trouve une colocataire parfaite, mais ses affaires disparaissent une à une. Elle installe un piège.
+21. **LA COLOC PARFAITE** : Iris trouve une colocataire parfaite, mais ses affaires disparaissent une à une. Ensemble, elles installent un piège.
 22. **MON MEILLEUR AMI ET MA SŒUR** : Valentin découvre que son meilleur ami Oscar sort avec sa sœur. Il pose un ultimatum : l'amitié ou l'amour.
 23. **LE FAUX PROFIL** : Karine crée un faux profil sur un site de rencontre pour piéger son mari. Il accepte tout de suite un rendez-vous.
 24. **EN VISIO SANS PANTALON** : Étienne travaille de chez lui en chemise et caleçon. Pendant une réunion en vidéo, il doit se lever.
@@ -56,17 +56,17 @@ Elles sont déjà dans le workflow. Il les filme dans cet ordre, une seule fois 
 50. **PAPA A UN SECRET** : Les enfants de Lucien, veuf, croient qu'il devient fou : il sort tous les soirs en costume. Ils le suivent.
 51. **LE RÉGIME À DEUX** : Fatou et Marco font un régime ensemble et se surveillent. Chacun mange en cachette.
 52. **COINCÉS DANS L'ASCENSEUR** : Deux ex qui se détestent restent coincés dans un ascenseur. Ils finissent par se dire la vérité.
-53. **JE SAIS TOUT** : Pour rire, Farid envoie « je sais tout » à son meilleur ami. Tout le monde se met à lui avouer des secrets.
+53. **JE SAIS TOUT** : Pour rire, Farid envoie « je sais tout » à tous ses contacts. Tout le monde se met à lui avouer des secrets.
 54. **JOUR DE GRÈVE À LA MAISON** : Magda fait tout chez elle. Un matin, elle se met en grève. Son mari et son fils essaient de s'en sortir.
 55. **ELLE A INVITÉ SON EX À NOËL** : Le soir de Noël, Vanessa découvre que sa mère a invité son ex, Loïc. Elle vient justement avec son nouveau copain.
 56. **L'ENVELOPPE VIDE** : Au mariage, Bilal a donné une enveloppe vide par erreur. Il essaie de la récupérer avant que les mariés l'ouvrent.
 57. **LE PERMIS DE CONDUIRE** : Berthe, soixante-dix-huit ans, passe son permis pour la douzième fois. L'examinateur tremble déjà.
 58. **ON A ÉCHANGÉ NOS TÉLÉPHONES** : Julien et Mina échangent leurs téléphones pendant une journée, pour prouver leur confiance. Chacun découvre un secret.
-59. **LE COLIS DU VOISIN** : Lionel garde un colis pour son voisin absent. Il tient deux jours, puis il l'ouvre.
+59. **LE COLIS DU VOISIN** : Lionel garde un colis pour son voisin absent. Il ne tient même pas cinq minutes avant de l'ouvrir.
 60. **MON FILS NE PARTIRA JAMAIS** : Les parents de Benoît, trente-huit ans, font tout pour qu'il quitte la maison. Rien ne marche.
 61. **IL PARTAGE L'ESSENCE** : Boris emmène ses amis en week-end et leur fait tout payer : l'essence, l'air, la musique. Ils se vengent.
 62. **LE DENTISTE A PEUR** : Rosalie a très peur du dentiste. Mais son dentiste a encore plus peur qu'elle.
-63. **IL RIT DANS SON SOMMEIL** : Paul parle d'une certaine Brigitte en dormant. Sa femme Alma l'enregistre et cherche qui c'est.
+63. **IL RIT DANS SON SOMMEIL** : Paul parle d'une certaine Brigitte en dormant. Sa femme Alma le suit pour découvrir qui c'est.
 64. **IL S'EST TROMPÉ DE MAISON** : Alban, très fatigué, rentre chez lui, mange, se douche et s'endort. Ce n'est pas sa maison.
 65. **LA RECETTE DE MAMIE** : Toute la famille veut la recette secrète du gâteau de mamie Rose. Elle accepte de la donner à sa petite-fille.
 66. **UN PRÊT ENTRE SŒURS** : Lila a prêté sa plus belle robe à sa sœur Zélie. Zélie la rend dans un état bizarre et invente des excuses.
@@ -76,11 +76,11 @@ Elles sont déjà dans le workflow. Il les filme dans cet ordre, une seule fois 
 70. **IL N'EST PAS DE LA FAMILLE** : À la grande réunion de famille, un homme embrasse tout le monde, mais personne ne sait qui il est.
 71. **LE FAUX COACH** : Damien paie très cher un coach qui promet de le rendre riche. Il cherche à savoir comment le coach a fait fortune.
 72. **IL A PEUR DE DIRE JE T'AIME** : Après trois ans, Diego n'a jamais dit « je t'aime » à Lena. Elle lui donne jusqu'à minuit.
-73. **ELLE LIKE TOUTES SES PHOTOS** : Manu remarque qu'un inconnu aime toutes les photos de sa femme Hélène. Il l'invite pour le confronter.
+73. **IL AIME TOUTES SES PHOTOS** : Manu remarque qu'un inconnu aime toutes les photos de sa femme Hélène. Il l'invite pour le confronter.
 74. **LA RÉUNION DE PARENTS** : Deux pères se disputent à la réunion de l'école : leurs fils se sont battus. Chacun défend son enfant.
 75. **LA CHAMBRE D'AMIS** : Le beau-frère de Céline devait rester deux jours. Trois mois plus tard, il est toujours là.
 76. **ON FAIT MOITIÉ-MOITIÉ** : Deux amies ouvrent un salon de thé ensemble. L'une travaille tout le temps, l'autre donne son avis.
-77. **LA MÉTÉO DE BERNARDO** : Bernardo, monsieur météo, ne prévoit que du soleil pour plaire au public. Une cliente furieuse vient le voir.
+77. **LA MÉTÉO DE BERNARDO** : Bernardo, monsieur météo, ne prévoit que du soleil pour plaire au public. Une mariée trempée par l'orage vient le voir.
 78. **LE CADEAU POUR L'AUTRE** : Yasmine trouve un bijou caché, puis reçoit un aspirateur pour son anniversaire. Elle cherche à qui est le bijou.
 79. **LE FAUX MÉDECIN DE L'AVION** : Dans l'avion, on demande un médecin. Pour impressionner sa voisine, Tristan lève la main.
 80. **LE JUMEAU** : Agnès croise son mari au marché avec une autre femme. Il jure que ce n'était pas lui.
@@ -96,8 +96,8 @@ Elles sont déjà dans le workflow. Il les filme dans cet ordre, une seule fois 
 90. **LA PHOTO DE FAMILLE** : Les Morin essaient de faire une photo de famille parfaite. Chacun a une exigence, et tout dérape.
 91. **IL A TROUVÉ MON PORTEFEUILLE** : Un homme honnête rapporte son portefeuille à Mélanie. Elle le soupçonne quand même d'avoir pris de l'argent.
 92. **LA SÉANCE DE VOYANCE** : Coralie paie une voyante pour connaître son avenir. La voyante sait beaucoup trop de choses.
-93. **RENDEZ-VOUS À L'AVEUGLE** : Deux divorcés acceptent un rendez-vous à l'aveugle organisé par leur fille. Ils découvrent qu'ils étaient mariés ensemble.
-94. **LA CAMÉRA DE SURVEILLANCE** : Edwige installe une caméra pour surveiller sa nounou de chien. Elle découvre ce que fait son mari la journée.
+93. **RENDEZ-VOUS À L'AVEUGLE** : Agathe organise un rendez-vous à l'aveugle pour ses parents divorcés, chacun de son côté. Ils découvrent que l'inconnu, c'est leur ex.
+94. **LA CAMÉRA DE SURVEILLANCE** : Edwige installe une caméra pour surveiller son chien. Elle découvre ce que fait son mari la journée.
 95. **LE BÉBÉ RESSEMBLE AU VOISIN** : À la maternité, tout le monde trouve que le bébé ressemble au voisin. Le papa, Jérôme, commence à douter.
 96. **LE VIDE-GRENIER** : Régis vend les vieilles affaires de sa femme Marguerite au vide-grenier sans lui dire. Il vend une vieille boîte pour cinq euros.
 97. **LE CONCOURS DE SILENCE** : Pour prouver qu'elle sait se taire, Pénélope parie avec son mari de ne plus parler jusqu'au soir.
@@ -233,9 +233,9 @@ Un matin, Chloé trouve sa belle-mère dans l'appartement. Son mari lui avait do
 
 **Monique** : Debout là-dedans, il est déjà sept heures !
 
-**Chloé** : Mais on est dimanche ! Vous êtes sérieuse, là ?
+**Chloé** : Monique ? Mais on est dimanche ! Vous êtes sérieuse, là ?
 
-**Chloé** : Monique ? Mais comment vous êtes entrée ?
+**Chloé** : Et d'abord, comment vous êtes entrée ?
 
 **Monique** : Avec mes clés ! C'est mon fils qui me les a données !
 
@@ -292,7 +292,7 @@ Dylan doit cinq cents euros à Sofiane et jure qu'il n'a plus rien. Maya le trou
 
 **Dylan** : T'es un frère ! Je te rembourse tout lundi !
 
-**Maya** : On est lundi. Regarde où il est, ton Dylan !
+**Maya** : Lundi, c'était hier. Regarde où il est, ton Dylan !
 
 **Sofiane** : Il est à la plage ? Sur un jet-ski ?
 
@@ -402,7 +402,7 @@ Premier rendez-vous parfait, jusqu'à l'addition : Lucas sort sa calculatrice. E
 
 **Emma** : T'en as mangé la moitié, de mon dessert !
 
-**Emma** : Pardon ? Mais c'est toi qui m'as invitée !
+**Emma** : Et puis, c'est toi qui m'as invitée !
 
 **Lucas** : Je t'ai invitée à venir, pas à manger !
 
@@ -522,13 +522,13 @@ Nadia sent un parfum de femme sur Hugo. Elle le suit un soir, et découvre qu'il
 
 **Nadia** : Je le savais ! Lâche cette femme tout de suite !
 
-**Hugo** : Nadia ? Mais comment t'as trouvé cette salle ?
+*(Hugo, en plein pas de danse, sursaute, trébuche et tombe assis par terre)*
 
-*(Hugo, en plein pas de danse, trébuche et tombe assis par terre)*
+**Hugo** : Nadia ? Mais comment t'as trouvé cette salle ?
 
 **Hugo** : Chérie ? C'est pas du tout ce que tu crois !
 
-**Nadia** : Trois semaines que tu me mens ! C'est qui, elle ?
+**Nadia** : C'est ça, ton travail ? C'est qui, elle ?
 
 **Hugo** : C'est ma prof de danse ! C'était une surprise !
 
@@ -579,7 +579,7 @@ En réunion, Yannick présente l'idée de sa collègue Diane comme si c'était l
 
 **Yannick** : Moi ! J'y travaille jour et nuit depuis des mois !
 
-*(Yannick brandit un dossier jaune et regarde Diane avec un sourire de vainqueur)*
+*(Yannick brandit un paquet de feuilles et regarde Diane avec un sourire de vainqueur)*
 
 **Yannick** : Des chaussures en pain ! Quand on a faim, on les mange !
 
@@ -634,9 +634,9 @@ Au repas de famille, Lina demande à sa mère qui est son enfant préféré. La 
 
 **Suzie** : C'est aucun de vous deux !
 
-**Lina** : Alors c'est qui ? On a un frère caché ?
-
 **Hugo** : Comment ça, aucun ? Mais on est que deux !
+
+**Lina** : Alors c'est qui ? On a un frère caché ?
 
 **Suzie** : Mon préféré, il fait la vaisselle, lui !
 
@@ -740,7 +740,7 @@ Le jour de ses quarante ans, Solange croit que tout le monde l'a oubliée. Elle 
 
 **Bettina** : Rien quoi ? Bon, j'y vais !
 
-**Solange** : Et il commande un gâteau géant pour ses collègues ? J'annule tout !
+**Solange** : Et ça ? Un gâteau géant, sûrement pour ses collègues ? J'annule tout !
 
 *[un salon plongé dans la pénombre, ballons au plafond, soir]*
 
@@ -817,13 +817,13 @@ Lucie trouve un deuxième téléphone caché chez Romain. Elle rappelle le seul 
 
 *(On frappe très fort à la porte, Lucie et Romain sursautent ensemble)*
 
-**Josiane** : Coucou ! Ça répondait pas, alors je suis venue !
+**Josiane** : Coucou ! Tu m'as pas dit si t'avais mangé, alors je suis venue !
 
 **Lucie** : Mais… vous habitez à trois heures d'ici !
 
 **Josiane** : Plus maintenant. J'ai loué juste en face !
 
-*(Romain se laisse tomber sur le canapé, le téléphone gris vibre encore dans sa main)*
+*(Romain se laisse tomber sur le canapé et enfouit sa tête dans un coussin)*
 
 > Question pour les commentaires : Un deuxième téléphone caché, tu réagis comment ?
 
@@ -846,13 +846,13 @@ Les employés se moquent de leur patron dans un groupe de messages. Nico découv
 
 **Aurélie** : C'est qui, « Sergio du 92 » ?
 
-**Nico** : Je sais pas. Il met toujours le plus gros « ha ha ha » !
+**Nico** : Je sais pas. Mais il fait toujours les pires blagues !
 
 **Nico** : Sergio… Serge… Oh non. C'est le patron !
 
 **Aurélie** : Depuis quand il lit tout ?
 
-**Nico** : Depuis le premier jour ! C'est moi qui l'ai ajouté !
+**Nico** : Depuis le premier jour ! Il a tout vu, même le cochon !
 
 **Serge** : Nico. Aurélie. Dans mon bureau !
 
@@ -903,7 +903,7 @@ Pauline annonce à sa famille qu'elle ne mangera plus de viande. Son père le pr
 
 **Gérard** : Mais on t'a élevée avec du boudin, ma fille !
 
-**Gérard** : Quarante ans que je suis boucher ! Quarante ans !
+**Gérard** : J'ai été boucher pendant quarante ans ! Quarante ans !
 
 **Mathilde** : Gérard, pense à ton cœur !
 
@@ -931,7 +931,7 @@ Pauline annonce à sa famille qu'elle ne mangera plus de viande. Son père le pr
 
 **Pauline** : Et le rôti du dimanche ?
 
-**Gérard** : Tofu, sauce soja, et beaucoup de peinture alimentaire !
+**Gérard** : Tofu, sauce soja, et beaucoup de colorant !
 
 **Mathilde** : Trente ans que je te mens aussi, Gérard !
 
@@ -1035,7 +1035,7 @@ Deux invitées arrivent au même mariage avec exactement la même robe. Aucune n
 
 *(Elles se figent : quelqu'un pleure derrière une porte)*
 
-**Ursula** : Ella ? C'est toi, la mariée ? Qu'est-ce qu'il se passe ?
+**Ursula** : Ella ? Mais c'est toi, la mariée ! Pourquoi tu pleures ?
 
 **Ella** : J'ai honte ! Je peux pas sortir comme ça !
 
@@ -1196,7 +1196,7 @@ Tante Ginette critique tout le monde pendant le goûter. Sa nièce Camille déci
 
 *[l'entrée de la maison, porte rouge et escalier en bois, fin d'après-midi]*
 
-**Camille** : Ça suffit ! Prends ton manteau, tata !
+**Camille** : Ça suffit ! Prends ton sac, tata !
 
 **Arthur** : Je vous raccompagne, madame ! Avec grand plaisir !
 
@@ -1225,7 +1225,7 @@ Tante Ginette critique tout le monde pendant le goûter. Sa nièce Camille déci
 
 ## 21. LA COLOC PARFAITE
 
-Iris trouve une colocataire parfaite, mais ses affaires disparaissent une à une. Elle installe un piège.
+Iris trouve une colocataire parfaite, mais ses affaires disparaissent une à une. Ensemble, elles installent un piège.
 
 *[une cuisine de colocation avec des étiquettes de couleur sur le frigo, matin]*
 
@@ -1249,9 +1249,9 @@ Iris trouve une colocataire parfaite, mais ses affaires disparaissent une à une
 
 **Wendy** : On met une cloche sur le frigo. Cette nuit, on saura !
 
-*[le même couloir, avec une trappe ouverte au plafond, nuit]*
+*[le couloir du même appartement, avec une trappe ouverte au plafond, nuit]*
 
-*(La cloche dorée sonne très fort dans le noir, Iris et Wendy sautent du lit)*
+*(La cloche dorée a sonné : Iris et Wendy surgissent dans le couloir sombre)*
 
 **Iris** : La cloche ! Prends ton balai !
 
@@ -1263,7 +1263,7 @@ Iris trouve une colocataire parfaite, mais ses affaires disparaissent une à une
 
 **Iris** : Monsieur Octave ? Mais vous êtes notre propriétaire !
 
-**Octave** : Chut ! Ma femme croit que je suis en voyage !
+**Octave** : Bonsoir… Faites comme si j'étais pas là !
 
 **Wendy** : Vous habitez dans notre plafond ? Depuis quand ?
 
@@ -1316,7 +1316,7 @@ Valentin découvre que son meilleur ami Oscar sort avec sa sœur. Il pose un ult
 
 *(Valentin baisse la tête, puis lui tend la main lentement)*
 
-**Valentin** : T'as du courage. Je préfère toi qu'un inconnu !
+**Valentin** : T'as du courage. Je préfère que ce soit toi qu'un inconnu !
 
 **Oscar** : C'est vrai ? T'es d'accord ?
 
@@ -1359,7 +1359,7 @@ Karine crée un faux profil sur un site de rencontre pour piéger son mari. Il a
 
 **Zoé** : Il te donne rendez-vous demain, avec une rose rouge !
 
-**Karine** : Et moi, je lui donne une dernière chance !
+**Karine** : Une rose ? Moi, il m'en a jamais offert !
 
 **Karine** : Parfait. J'y serai, et il va comprendre sa douleur !
 
@@ -1866,7 +1866,7 @@ Pour séduire la prof de sport, Benji ment sur son niveau. Il se retrouve inscri
 
 *(Benji s'approche d'une énorme barre, les genoux qui tremblent)*
 
-**Laetitia** : Vas-y, Benji ! Montre-leur !
+**Laetitia** : Allez-y, Benji ! Montrez-leur !
 
 *(Benji tire de toutes ses forces : la barre ne bouge pas, son pantalon craque)*
 
@@ -1884,7 +1884,7 @@ Pour séduire la prof de sport, Benji ment sur son niveau. Il se retrouve inscri
 
 **Benji** : Des glaces ? À quel parfum ?
 
-**Tarek** : Bon. Et moi, qui me paie mes cours du mois dernier ?
+**Tarek** : Bon. Et mes cours du mois dernier, qui me les rembourse ?
 
 > Question pour les commentaires : Tu as déjà menti sur ton niveau en sport ?
 
@@ -2035,7 +2035,7 @@ Nora et Simon annoncent le prénom de leur futur bébé. Toute la famille est ho
 
 **Nora** : Surtout pas ! Encore cinq minutes, et ils sont mûrs !
 
-**Simon** : Cinq minutes ? Ma mère pleure déjà !
+**Simon** : Cinq minutes ? Ta mère pleure déjà !
 
 **Odette** : Ma chérie, on t'en supplie. Tout sauf Gontran-Kevin !
 
@@ -2086,7 +2086,7 @@ Célia, serveuse, reçoit un pourboire de mille euros d'un client. Le lendemain,
 
 **Célia** : Un souci ? C'était pas bon ?
 
-**Hubert** : Je voulais laisser cent euros. J'ai mis un zéro de trop !
+**Hubert** : Je voulais laisser cent euros. J'ai pris la mauvaise enveloppe !
 
 **Célia** : Oh. Et vous voulez que je vous les rende ?
 
@@ -2135,9 +2135,9 @@ Chantal raconte un petit secret à une amie. En une journée, l'histoire devient
 
 **Maurice** : Moi ? Je suis une tombe !
 
-*(Maurice se retourne et chuchote à l'oreille de toute une file de clients)*
-
 *[la place du marché avec des étals colorés, fin de journée]*
+
+*(Maurice, derrière son étal, se penche et chuchote à l'oreille d'un client, toute une file écoute)*
 
 **Maurice** : Bonsoir, ma bonne dame ! Vous connaissez la nouvelle ?
 
@@ -2300,7 +2300,7 @@ Océane découvre que sa mère raconte toute sa vie dans des vidéos vues par de
 
 **Enzo** : Dans la rue, on m'a demandé si je connaissais « le Désastre » !
 
-**Océane** : Je vais la tuer. Enfin, je vais lui parler !
+**Océane** : Ça s'arrête aujourd'hui. Je vais lui parler !
 
 *[une cuisine rose très éclairée, comme un studio, après-midi]*
 
@@ -2465,7 +2465,7 @@ Marc repart d'une station-service sans sa femme Sonia. Il ne s'en rend compte qu
 
 **Lola** : T'as compté la glacière !
 
-**Marc** : Elle va me tuer. Appelle-la !
+**Marc** : Elle va être furieuse. Appelle-la vite !
 
 **Lola** : Son téléphone sonne… dans la boîte à gants !
 
@@ -2999,7 +2999,7 @@ Deux ex qui se détestent restent coincés dans un ascenseur. Ils finissent par 
 
 ## 53. JE SAIS TOUT
 
-Pour rire, Farid envoie « je sais tout » à son meilleur ami. Tout le monde se met à lui avouer des secrets.
+Pour rire, Farid envoie « je sais tout » à tous ses contacts. Tout le monde se met à lui avouer des secrets.
 
 *[un canapé rouge dans un salon en désordre, soir]*
 
@@ -3076,7 +3076,7 @@ Magda fait tout chez elle. Un matin, elle se met en grève. Son mari et son fils
 
 **Magda** : Je serai sur le canapé. Pendant trois jours !
 
-*[la même cuisine, pleine de vaisselle et de mousse, soir]*
+*[la même cuisine, brillante de propreté, un gâteau sur la table et un grand placard, soir]*
 
 **Magda** : Troisième jour. Voyons les dégâts !
 
@@ -3119,11 +3119,11 @@ Le soir de Noël, Vanessa découvre que sa mère a invité son ex, Loïc. Elle v
 
 **Idriss** : J'ai apporté du chocolat. C'est bien, le chocolat ?
 
-**Marlène** : Ma chérie ! Oh. Et lui, c'est le taxi ?
+**Marlène** : Ma chérie ! Oh. Et ce jeune homme, c'est qui ?
 
-**Idriss** : Non, madame. Moi, c'est l'homme qui aime votre fille !
+**Idriss** : Bonsoir, madame ! Je suis l'homme qui aime votre fille !
 
-**Vanessa** : Maman, c'est Idriss ! Mon copain !
+**Vanessa** : Maman, c'est Idriss ! Je t'en ai parlé dix fois !
 
 **Marlène** : Ah… C'est embêtant. J'ai déjà quelqu'un à table.
 
@@ -3288,7 +3288,7 @@ Julien et Mina échangent leurs téléphones pendant une journée, pour prouver 
 
 **Mina** : C'est qui, « Pascal, vingt heures, surtout rien dire » ?
 
-**Julien** : Et toi, c'est qui, « Pascal, viens seule ce soir » ?
+**Julien** : Et toi, c'est qui, « Pascal, venez seule ce soir » ?
 
 **Mina** : Attends. On connaît le même Pascal ?
 
@@ -3329,7 +3329,7 @@ Julien et Mina échangent leurs téléphones pendant une journée, pour prouver 
 
 ## 59. LE COLIS DU VOISIN
 
-Lionel garde un colis pour son voisin absent. Il tient deux jours, puis il l'ouvre.
+Lionel garde un colis pour son voisin absent. Il ne tient même pas cinq minutes avant de l'ouvrir.
 
 *[l'entrée d'un appartement avec un gros carton au milieu, matin]*
 
@@ -3359,7 +3359,7 @@ Lionel garde un colis pour son voisin absent. Il tient deux jours, puis il l'ouv
 
 *[la porte du voisin, paillasson vert, soir]*
 
-**Bénédicte** : Tu vas lui rendre et t'excuser !
+**Bénédicte** : Il est rentré ! Tu vas lui rendre et t'excuser !
 
 **Achille** : Bonsoir ! Alors, ce colis ?
 
@@ -3369,7 +3369,7 @@ Lionel garde un colis pour son voisin absent. Il tient deux jours, puis il l'ouv
 
 **Bénédicte** : Il l'a lue. Il ose pas le dire !
 
-**Achille** : J'avais écrit : « Bonjour, Lionel, je savais que tu l'ouvrirais » !
+**Achille** : J'avais écrit : « Bonjour, Lionel, je savais que vous l'ouvririez » !
 
 **Lionel** : Mais comment vous saviez ?
 
@@ -3459,7 +3459,7 @@ Boris emmène ses amis en week-end et leur fait tout payer : l'essence, l'air, l
 
 **Karim** : Et respirer, c'est gratuit, ou il faut un ticket ?
 
-*(Karim et Élise se regardent dans le rétroviseur, outrés)*
+*(Karim et Élise se regardent sur la banquette arrière, outrés)*
 
 **Élise** : On chante, pour se détendre ?
 
@@ -3557,7 +3557,7 @@ Rosalie a très peur du dentiste. Mais son dentiste a encore plus peur qu'elle.
 
 ## 63. IL RIT DANS SON SOMMEIL
 
-Paul parle d'une certaine Brigitte en dormant. Sa femme Alma l'enregistre et cherche qui c'est.
+Paul parle d'une certaine Brigitte en dormant. Sa femme Alma le suit pour découvrir qui c'est.
 
 *[une chambre avec un grand lit bleu et une lampe de chevet, nuit]*
 
@@ -3567,7 +3567,7 @@ Paul parle d'une certaine Brigitte en dormant. Sa femme Alma l'enregistre et che
 
 **Alma** : Brigitte ? C'est qui, Brigitte ?
 
-**Paul** : Viens, Brigitte… ta femme… elle saura rien…
+**Paul** : Viens, Brigitte… ma femme… elle saura rien…
 
 **Alma** : Réveille-toi ! Qu'est-ce que je saurai pas ?
 
@@ -3591,7 +3591,7 @@ Paul parle d'une certaine Brigitte en dormant. Sa femme Alma l'enregistre et che
 
 **Gisèle** : Du pain ? Ah ça, oui ! Pour elle, tous les jours !
 
-**Alma** : Tous les matins ? Et il lui fait quoi ?
+**Alma** : Et il fait quoi, avec elle ?
 
 **Gisèle** : Il lui chante des chansons. Il l'embrasse sur la tête !
 
@@ -3707,7 +3707,7 @@ Toute la famille veut la recette secrète du gâteau de mamie Rose. Elle accepte
 
 **Capucine** : Le carton ? Quel carton ?
 
-*(Rose sort d'un placard un gâteau encore dans son emballage plastique)*
+*(Rose sort d'un placard un gâteau encore dans sa boîte en carton du supermarché, sans texte)*
 
 **Capucine** : Tu l'achètes ? Au supermarché ?
 
@@ -3736,7 +3736,7 @@ Lila a prêté sa plus belle robe à sa sœur Zélie. Zélie la rend dans un ét
 
 **Lila** : Différente comment ?
 
-**Zélie** : Disons qu'elle a pris confiance en elle !
+**Zélie** : Disons qu'elle est devenue… plus discrète !
 
 **Lila** : Il y a une tache ?
 
@@ -4105,7 +4105,7 @@ Après trois ans, Diego n'a jamais dit « je t'aime » à Lena. Elle lui donne j
 > Question pour les commentaires : « Je t'aime » : tu le dis facilement ?
 
 
-## 73. ELLE LIKE TOUTES SES PHOTOS
+## 73. IL AIME TOUTES SES PHOTOS
 
 Manu remarque qu'un inconnu aime toutes les photos de sa femme Hélène. Il l'invite pour le confronter.
 
@@ -4115,7 +4115,7 @@ Manu remarque qu'un inconnu aime toutes les photos de sa femme Hélène. Il l'in
 
 **Hélène** : Aucune idée. Pourquoi ?
 
-**Manu** : Il a mis un cœur sur toutes tes photos ! Toutes !
+**Manu** : Il a mis un cœur sur toutes tes photos ! Sauf celles avec moi !
 
 **Hélène** : Ben, il a bon goût !
 
@@ -4141,7 +4141,7 @@ Manu remarque qu'un inconnu aime toutes les photos de sa femme Hélène. Il l'in
 
 **Roger** : C'est vous qui voulez vous battre ?
 
-**Manu** : Vous ? C'est vous, « Beau Gosse 75 » ?
+**Manu** : Papi Roger ? C'est vous, « Beau Gosse 75 » ?
 
 **Roger** : Soixante-quinze, c'est mon âge. Beau gosse, ça se voit !
 
@@ -4304,7 +4304,7 @@ Deux amies ouvrent un salon de thé ensemble. L'une travaille tout le temps, l'a
 
 **Noémie** : Et moi, j'ai la porte !
 
-*(Britney regarde la porte, puis ses clients imaginaires, et comprend)*
+*(Britney regarde la porte, puis ses tables vides, et comprend)*
 
 **Aristide** : Bonjour ! Je peux entrer ?
 
@@ -4327,7 +4327,7 @@ Deux amies ouvrent un salon de thé ensemble. L'une travaille tout le temps, l'a
 
 ## 77. LA MÉTÉO DE BERNARDO
 
-Bernardo, monsieur météo, ne prévoit que du soleil pour plaire au public. Une cliente furieuse vient le voir.
+Bernardo, monsieur météo, ne prévoit que du soleil pour plaire au public. Une mariée trempée par l'orage vient le voir.
 
 *[un studio de télévision avec un grand fond bleu, soir]*
 
@@ -4367,7 +4367,7 @@ Bernardo, monsieur météo, ne prévoit que du soleil pour plaire au public. Une
 
 **Bernardo** : Merci ? Pour l'orage ?
 
-**Gaëlle** : Mon fiancé s'est enfui avec le seul parapluie !
+**Gaëlle** : Mon fiancé s'est enfui avec le seul bon parapluie !
 
 **Bernardo** : Il vous a laissée toute seule ?
 
@@ -4538,13 +4538,13 @@ Agnès croise son mari au marché avec une autre femme. Il jure que ce n'était 
 
 **Robert** : Non. Ça, c'était moi.
 
-**Michel** : J'ai appelé Robert. Il était déjà en costume, il a eu l'idée !
+**Michel** : J'avais peur de tout rater. Alors j'ai envoyé Robert !
 
 *(Agnès regarde la photo de mariage, puis la moustache de Robert)*
 
 **Agnès** : Donc, mon mari, c'est vous ?
 
-**Robert** : Oui ! Et je viens pour les trente ans de vaisselle !
+**Robert** : Oui ! Alors, ma femme, on mange quoi ce soir ?
 
 > Question pour les commentaires : Tu le verrais, si on échangeait ton mari ?
 
@@ -5117,7 +5117,7 @@ Un homme honnête rapporte son portefeuille à Mélanie. Elle le soupçonne quan
 
 **Carole** : Personne marche une heure pour rien !
 
-*(Mélanie compte ses billets, puis recompte, et fronce les sourcils)*
+*(Mélanie compte son argent, puis recompte, et fronce les sourcils)*
 
 **Mélanie** : Monsieur, il y a un problème avec l'argent !
 
@@ -5211,9 +5211,9 @@ Coralie paie une voyante pour connaître son avenir. La voyante sait beaucoup tr
 
 ## 93. RENDEZ-VOUS À L'AVEUGLE
 
-Deux divorcés acceptent un rendez-vous à l'aveugle organisé par leur fille. Ils découvrent qu'ils étaient mariés ensemble.
+Agathe organise un rendez-vous à l'aveugle pour ses parents divorcés, chacun de son côté. Ils découvrent que l'inconnu, c'est leur ex.
 
-*[deux portes de salle de bains, un miroir et une lumière rose, soir]*
+*[une petite salle de bains avec un miroir et une lumière rose, soir]*
 
 **Agathe** : Maman, ce soir, tu rencontres un homme parfait !
 
@@ -5223,7 +5223,7 @@ Deux divorcés acceptent un rendez-vous à l'aveugle organisé par leur fille. I
 
 **Muriel** : Et il sait danser ? Ton père dansait comme un meuble !
 
-*(Agathe court dans le couloir et ouvre une autre porte)*
+*(Agathe sort de chez sa mère, court dans la rue et sonne à la porte de son père)*
 
 **Agathe** : Papa, ta cravate ! Elle va t'adorer !
 
@@ -5266,7 +5266,7 @@ Deux divorcés acceptent un rendez-vous à l'aveugle organisé par leur fille. I
 
 ## 94. LA CAMÉRA DE SURVEILLANCE
 
-Edwige installe une caméra pour surveiller sa nounou de chien. Elle découvre ce que fait son mari la journée.
+Edwige installe une caméra pour surveiller son chien. Elle découvre ce que fait son mari la journée.
 
 *[un bureau avec un ordinateur, matin]*
 
@@ -5606,7 +5606,7 @@ Ludivine est sûre que son bébé est un génie. Elle l'emmène voir une spécia
 
 **Joachim** : Il a six mois. Il a roté, chérie !
 
-**Ludivine** : Un rot en trois syllabes ! C'est un génie !
+**Ludivine** : Un rot en quatre syllabes ! C'est un génie !
 
 *(Le bébé pose un cube sur sa tête et tombe sur le côté)*
 
@@ -5630,7 +5630,7 @@ Ludivine est sûre que son bébé est un génie. Elle l'emmène voir une spécia
 
 **Ondine** : Bébé, combien font deux et deux ?
 
-*(Le bébé la regarde, et on entend une toute petite voix dire « quatre »)*
+**Joachim** : Quatre !
 
 **Ludivine** : Vous avez entendu ? Quatre !
 

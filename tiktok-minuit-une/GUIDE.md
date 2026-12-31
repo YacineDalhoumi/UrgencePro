@@ -154,7 +154,8 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 | `en_cours` | en fabrication, ou arrêtée par un plantage. Le coût maximal reste réservé dans le budget du jour |
 | `test_prive` | publiée en privé (mode TEST) |
 | `publie` | publiée en public (mode AUTO) |
-| `echec` | arrêtée. La raison est dans `details` |
+| `echec` | arrêtée avant l'envoi à TikTok. La raison est dans `details`. L'histoire reste disponible |
+| `a_verifier` | envoyée à TikTok, mais sans confirmation. Regarde sur TikTok si elle est en ligne. L'histoire ne sera jamais refilmée |
 
 `lien` peut rester vide : TikTok met parfois des heures à donner l'adresse, et une vidéo privée peut ne pas en avoir.
 
@@ -181,6 +182,7 @@ Tarifs lus sur les fiches officielles des modèles le 28 décembre 2026. Calcul 
 ## Bon à savoir
 
 - **La banque contient 100 histoires**, soit 50 jours à 2 vidéos par jour. Tu peux les lire dans HISTOIRES.md.
+- **Jamais deux fois la même histoire** : elle est réservée dans la table `minuit_une_historique` avant la première dépense. Ne supprime pas cette table et ne change pas `TABLE_HISTORIQUE`, sinon le workflow oublie ce qu'il a déjà filmé. Ne change pas non plus le titre d'une histoire déjà filmée. Une vidéo faite en mode TEST compte comme filmée.
 - **Ajouter des histoires** : ouvre le nœud « Banque d'histoires » et colle les nouvelles juste avant la dernière ligne, au même format. Pour en retirer une, efface-la de son `#` jusqu'au `#` suivant. Le nombre d'histoires restantes est noté dans la colonne `details` de la table.
 - **Avec `HISTOIRES` = `GROK`**, l'IA invente des histoires du quotidien sur 4 thèmes en alternance : Couple et tromperie, Famille, Argent entre amis, Travail et mensonges. Un « spectateur » relit chaque histoire et la fait corriger si elle est confuse. C'est moins fiable que la banque.
 - **Contrôle visuel** : avant de payer la vidéo, chaque image est comparée à la fiche des personnages. Un personnage raté (mauvaise couleur, ornement oublié, visage coupé…) est refait une fois. Le contrôle regarde aussi si les plans se suivent : même lieu, même heure, objets qui ne disparaissent pas. Si le contrôle ne répond pas, la vidéo continue sans lui.
