@@ -76,6 +76,7 @@ Le reste est déjà réglé :
 | `MODELE_IMAGE` | `grok-imagine-image-2.0` | `grok-imagine-image` coûte moitié moins |
 | `RESOLUTION` | `720p` | |
 | `MAX_VIDEOS_PAR_JOUR` | `2` | compte les vidéos publiées en mode AUTO |
+| `HASHTAGS` | `#viral #fyp #pourtoi #ia #trend` | ajoutés à toutes les publications. 5 maximum : TikTok limite le nombre de hashtags |
 | `BUDGET_MAX_JOUR_USD` | `10` | compte aussi les tests et les échecs |
 | `TARIFS` | tarifs xAI | à modifier seulement si xAI change ses prix |
 
